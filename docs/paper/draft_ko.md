@@ -94,7 +94,7 @@ ID3 [2] 계열은 Gini 대신 엔트로피를 사용한다. 최적 의사결정�
 
 Choi et al. [1]은 강화학습의 탐색–활용(exploration–exploitation) 균형 [9]에서 착안해, 분할 선택 단계에 통제된 무작위성을 주는 SPS를 제안하였다. SPS의 분할 규칙은 식 (3)과 같다.
 
-$$\text{Split} = \begin{cases} \text{Random Split}, & \text{확률 } p \\ \arg\max_{j,s} \Delta(j,s), & \text{확률 } 1-p \end{cases} \tag{3}$$
+$$\text{Split} = \begin{cases} \text{Random Split}, & \text{확률 } p \cr \arg\max_{j,s} \Delta(j,s), & \text{확률 } 1-p \end{cases} \tag{3}$$
 
 무작위 분할을 할 때는 변수를 균일하게 고르고, 그 변수의 정렬된 값에서 인접한 두 값의 중점 중 하나를 균일하게 골라 분할점으로 쓴다 [1]. 일부 노드만 무작위 분할을 따르므로 "sparse"라는 이름이 붙었다. SPS는 가지치기나 사후 벌점과 달리 트리 성장 과정에서 직접 구조에 영향을 준다.
 
@@ -215,13 +215,13 @@ $\lambda$(L2)는 작은 자식 노드의 이득을 줄이고, $\mu$는 이득이
 
 **축소 이득.** 지니 이득에 자식 노드 크기에 따른 축소 계수 $R_\gamma$를 곱한다.
 
-$$\text{Gain}_\gamma = \Delta(j, s)\,R_\gamma(s),\qquad R_\gamma(s) = \frac{n_R}{n}\cdot\frac{n_L}{n_L+\gamma} + \frac{n_L}{n}\cdot\frac{n_R}{n_R+\gamma} \tag{9}$$
+$$\text{Gain}_\gamma = \Delta(j, s)\thinspace R_\gamma(s),\qquad R_\gamma(s) = \frac{n_R}{n}\cdot\frac{n_L}{n_L+\gamma} + \frac{n_L}{n}\cdot\frac{n_R}{n_R+\gamma} \tag{9}$$
 
 $\gamma = 0$이면 $R_\gamma = 1$이고, 자식 노드가 작을수록 이득이 줄어든다. 이 점수를 쓰는 CART를 축소 이득 CART라 한다.
 
 **편향 보정 축소 이득.** 지니 이득은 자식 노드의 클래스 비율을 표본으로 추정하므로, 자식 노드가 작을수록 실제보다 크게 추정된다 [38]. 고정된 분할과 다항 표본 가정에서 그 편향의 기댓값은 $w_L w_R\left(\frac{1-\lVert\mathbf p_L\rVert^2}{n_L} + \frac{1-\lVert\mathbf p_R\rVert^2}{n_R}\right)$이고($w_L$, $w_R$는 자식 표본 비율, $\mathbf p_L$, $\mathbf p_R$는 자식의 클래스 비율), 이를 표본으로 추정한 $\hat B = w_L w_R\left(\frac{\text{Gini}_L}{n_L-1} + \frac{\text{Gini}_R}{n_R-1}\right)$을 빼면 불편추정량이 된다. 이 보정항을 식 (9)와 결합한 식 (10)의 점수를 쓰는 트리를 RBC-CART라 한다.
 
-$$\text{Gain}_{\gamma,\eta}(s) = \Delta(j, s)\,R_\gamma(s) - \eta \hat B(s) \tag{10}$$
+$$\text{Gain}_{\gamma,\eta}(s) = \Delta(j, s)\thinspace R_\gamma(s) - \eta \hat B(s) \tag{10}$$
 
 $\gamma = \eta = 0$이면 지니 이득과 같다.
 
@@ -257,7 +257,7 @@ $\gamma = \eta = 0$이면 지니 이득과 같다.
 - **Adaptive SPS**: 정렬된 변수별 최고 이득에서 $G_{(1)}$과 $G_{(2)}$만 추가로 읽는다.
 - **Selective SPS**: 허용 후보를 고르는 $O(\sum_j |T_j|)$ 비교가 추가된다.
 - **정규화된 분할 점수**: 후보마다 클래스 수에 비례하는 연산만 추가되므로 노드 비용의 차수는 CART와 같다.
-- **LLDT**: 노드마다 가상 자식에서 추가로 평가하는 분할 수는 $O(K_c q n) = O(K_c n \sqrt{d})$이다. 가상 자식에서 모든 변수를 평가하는 Top-$K_c$ Look-ahead의 $O(K_c d n)$보다 작다.
+- **LLDT**: 노드마다 가상 자식에서 추가로 평가하는 분할 수는 $O(K_c q n) = O(K_c n \sqrt{d})$이다. 가상 자식에서 모든 변수를 평가하는 $\text{Top-}K_c$ Look-ahead의 $O(K_c d n)$보다 작다.
 
 따라서 Adaptive, Selective, ASPT와 정규화된 분할 점수는 점근적 학습 복잡도를 바꾸지 않는다. 다만 무작위 분할이 트리 모양을 바꾸면 전체 노드 수와 평가 후보 수가 달라질 수 있다. 그래서 학습 시간과 분할 평가 횟수(split evaluation count)를 실험으로 측정한다(IV-F). Look-ahead는 다음 단계 후보까지 평가하므로 비용이 늘어난다. 그 증가 폭은 IV-K에서 측정한다.
 
@@ -401,7 +401,7 @@ Adaptive + Look-ahead, Selective + Look-ahead 조합은 이번 연구에서 제�
 | 학습 안정성 | seed별 평균의 표준편차(std_seed), 전체 실행의 표준편차(std_runs) |
 | 모델 복잡도 | 트리 깊이, 잎 수, 노드 수 |
 | 계산 효율 | 학습 시간(wall·CPU), 샘플당 추론 시간, 분할 평가 횟수, 최대 메모리, 모델 크기 |
-| 탐색 행동 | 실제 무작위 분할 횟수, 노드별 $m$·$p_{\text{node}}$ |
+| 탐색 행동 | 실제 무작위 분할 횟수, 노드별 $m$, $p_{\text{node}}$ |
 
 다중 분류(Steel)에서 Recall과 PR-AUC는 클래스별 값의 매크로 평균이고, FNR과 FPR은 정의하지 않는다. Train–Test Gap은 학습과 시험의 Macro-F1 차이로 정의하여, 핵심 지표와 같은 척도로 과적합을 측정한다.
 
@@ -651,7 +651,7 @@ Adaptive SPS는 상위 두 변수의 이득 차이 $m$이 작은(우열이 모�
 
 **ASPT v2.** 신호만 바꿔서는 성능이 개선되지 않았으므로, CV-Clip 확률에 무작위 분할 후보의 품질 제한을 더한 ASPT v2를 구성하였다. 무작위 분할을 할 때 이득이 $\alpha G_{\max}$ 이상인 후보만 고르며(식 (6)), 후보 선택 규칙은 Selective SPT와 같다. $\alpha$는 설계용 3종에서 같은 규칙으로 {0.3, 0.5, 0.7}과 이득에 비례해 후보를 고르는 변형 2종 중에서 골랐다($\alpha$ = 0.7).
 
-**하이퍼파라미터를 탐색하는 조건의 평가.** 위의 선정과, ASPT v2가 평가 7종에서 기존 Adaptive SPT보다 1.28%p 높았던 예비 결과는 모두 하이퍼파라미터를 고정한 조건이다. 그래서 최종 비교(표 11)과 같은 조건, 즉 깊이·최소 잎·$p_{\max}$를 학습 fold 내부 검증으로 고르는 조건에서 다시 평가하였다(표 18). v1의 값은 최종 비교 결과를 인용하였다.
+**하이퍼파라미터를 탐색하는 조건의 평가.** 위의 선정과, ASPT v2가 평가 7종에서 기존 Adaptive SPT보다 1.28%p 높았던 예비 결과는 모두 하이퍼파라미터를 고정한 조건이다. 그래서 최종 비교(표 11)과 같은 조건, 즉 깊이, 최소 잎, $p_{\max}$를 학습 fold 내부 검증으로 고르는 조건에서 다시 평가하였다(표 18). v1의 값은 최종 비교 결과를 인용하였다.
 
 **표 18. v2 모델의 시험 Macro-F1 (하이퍼파라미터 탐색 조건)**
 
