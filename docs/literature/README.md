@@ -1,6 +1,6 @@
 # 최근 트리 연구 검토: 우리 연구에 쓸 아이디어
 
-12/11 미팅에서 교수님이 요청하신 "최근 5~6년 트리 연구 5~6편에서 결합할 아이디어 찾기" 정리. 2026-12-11 작성.
+12/11 미팅에서 교수님이 요청하신 "최근 5∼6년 트리 연구 5∼6편에서 결합할 아이디어 찾기" 정리. 2026-12-11 작성.
 
 - [born-again-tree-review.md](born-again-tree-review.md): 팀원 조사 원문 (Born-Again Tree Ensembles와 최근 최적 트리 연구 6편)
 - 이 문서: 원문 검토와 추가 조사
@@ -27,7 +27,7 @@
 | 논문 | 내용 | 우리 연구와의 연결 |
 |---|---|---|
 | **Top-k** (Blanc, Lange, Pabbaraju, Sullivan, Tan, Tiwari, NeurIPS 2023) [논문](https://papers.NeurIPS.cc/paper_files/paper/2023/hash/fddad60891bdf85aac8041f80ed022df-Abstract-Conference.html), [arXiv](https://www.arxiv.org/abs/2310.01551) | 노드마다 1위 분할만 보지 않고 상위 k개 변수를 모두 후보로 탐색함. 탐욕 트리(ID3, C4.5, CART)와 최적 트리 알고리즘을 모두 이겼고 확장성도 좋다고 보고함. k를 하나 늘리는 것만으로 정확도가 크게 달라지는 데이터 분포가 있음을 증명함 | 우리와 가장 가까운 연구. 우리는 상위 후보 중 하나를 무작위로 고르고, Top-k는 체계적으로 모두 봄. → **Top-k VTE로 구현함** (위쪽에서 상위 k개 분할 조합을 모두 시도하고 검증으로 선택) |
-| **TAO** (Carreira-Perpiñán & Tavallali, NeurIPS 2018) [논문](https://papers.neurips.cc/paper_files/paper/2018/file/185c29dc24325934ee377cfda20e414c-Paper.pdf) | 이미 만든 트리의 구조는 고정하고, 노드의 분할 변수·임계값을 번갈아 다시 최적화함. 학습 오차가 늘지 않음을 보장함. 후속 비교 연구에서 거의 모든 데이터셋에서 정확도가 높았음 ([Zharmagambetov et al.](https://arxiv.org/pdf/1911.03054)) | 우리 트리를 만든 뒤 후처리로 다듬는 단계로 붙일 수 있음. 2018년이라 5~6년 범위를 조금 넘음 |
+| **TAO** (Carreira-Perpiñán & Tavallali, NeurIPS 2018) [논문](https://papers.neurips.cc/paper_files/paper/2018/file/185c29dc24325934ee377cfda20e414c-Paper.pdf) | 이미 만든 트리의 구조는 고정하고, 노드의 분할 변수·임계값을 번갈아 다시 최적화함. 학습 오차가 늘지 않음을 보장함. 후속 비교 연구에서 거의 모든 데이터셋에서 정확도가 높았음 ([Zharmagambetov et al.](https://arxiv.org/pdf/1911.03054)) | 우리 트리를 만든 뒤 후처리로 다듬는 단계로 붙일 수 있음. 2018년이라 5∼6년 범위를 조금 넘음 |
 | **UnbiasedGBM** (2023) [arXiv](https://ar5iv.labs.arxiv.org/html/2305.10696) | 같은 데이터로 분할 이득을 재고 최고 분할을 고르면 편향이 생긴다고 지적함. 따로 떼어 둔 데이터로 분할이 일반화되는지 평가함 | VTE·해결 방안 A처럼 "검증 데이터로 받아들일지 정하는" 방식의 이론적 근거로 인용 가능 |
 
 ## 3. 진행 상황

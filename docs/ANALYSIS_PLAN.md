@@ -70,7 +70,7 @@
 ## v2 최종 비교 (`configs/exp_v2_final.yaml`) — 2026-12-10 추가, 실행 전 고정
 질문: 고운 보고서(STEP 33, 하이퍼파라미터 고정)에서 본 ASPT v2의 개선이 최종 비교와 같은 조건(내부 검증으로 하이퍼파라미터 선택)에서도 유지되는가?
 
-- 모델과 코드 (고운 STEP 30~33, 파일은 수정 없이 가져옴)
+- 모델과 코드 (고운 STEP 30∼33, 파일은 수정 없이 가져옴)
   - Adaptive SPS v2 = `adaptive_v2:AdaptiveSPTv2(method="cv_clip", top_ratio=0.3)`. m = 상위 30%(최소 2개) 변수별 최고 이득의 변동계수를 [0,1]로 자른 값. 확률식 p = p_max(1 − m)은 그대로.
   - ASPT v2 = `adaptive_v3:QualityAdaptiveSPT(quality_mode="threshold", quality_alpha=0.7)`. CV-Clip 확률 + 무작위 분할 때 이득이 0.7·G_best 이상인 후보만 선택. 후보 선택 규칙은 기존 Selective·ASPT와 같고, 다른 점은 m 신호와 α(0.8 → 0.7)이다.
   - SHA256: adaptive_v2.py 7ff1e426…, adaptive_v3.py 4cf7be05…, matched_v3.py 5891752b…
@@ -129,7 +129,7 @@
 ## VTE: 검증 기반 상위 탐색 (`configs/vte_select.yaml` → 2단계 config) — 2026-12-11 추가, 실행 전 고정
 질문: 위쪽에서만 무작위 탐색을 하고, 끝까지 키운 트리를 검증 데이터로 확인해 좋은 경우만 받아들이면 CART보다 나아지는가? (근거: docs/analysis/tree_compare, 설계: docs/design/validated_top_exploration.md)
 
-- 모델: `src/aspt/vte.py`. 후보 0 = CART, 후보 1~K = 깊이 < d_top에서만 확률 0.5로 Selective(α 0.8) 무작위 분할. 학습 fold 안에서 다시 80/20으로 나눠 검증 Macro-F1이 CART보다 높은 후보만 받아들임(δ = 0). CART를 고르면 결과가 CART와 같음(확인함).
+- 모델: `src/aspt/vte.py`. 후보 0 = CART, 후보 1∼K = 깊이 < d_top에서만 확률 0.5로 Selective(α 0.8) 무작위 분할. 학습 fold 안에서 다시 80/20으로 나눠 검증 Macro-F1이 CART보다 높은 후보만 받아들임(δ = 0). CART를 고르면 결과가 CART와 같음(확인함).
 - **1단계: 변형 선정**
   - 대상: 설계용 3종의 **내부 검증 Macro-F1만**. 시험 데이터는 보지 않음.
   - 후보: d_top {1, 2} × K {5, 10} = 4개. 모두 깊이 3 × 최소 잎 3 = 9개 조합(CART와 같은 예산).
@@ -157,7 +157,7 @@
 
 - 모델: `src/aspt/rbc.py` (팀원 노트북 셀 7·9·10을 `scripts/build_rbc.py`로 원문 그대로 조립). 공통 조건용 `RBCCARTTunable`은 기본값에서 팀원 `RBCCART`와 같고, γ = η = 0이면 CART와 같음(확인함).
 - 재현 확인: 고정 조건(`configs/rbc_reproduce.yaml`)에서 팀원 보고서 STEP 5-4의 데이터셋별 CART·RBC_G5 값과 비교.
-- **설계 중복**: RBC는 10종 전체를 보고 설계됨(팀원 보고서 STEP 5-3~5-4). 따라서 이 10종 결과는 독립 평가가 아니며 보조 근거로만 씀. 독립 근거는 팀원의 OpenML 26종 평가.
+- **설계 중복**: RBC는 10종 전체를 보고 설계됨(팀원 보고서 STEP 5-3∼5-4). 따라서 이 10종 결과는 독립 평가가 아니며 보조 근거로만 씀. 독립 근거는 팀원의 OpenML 26종 평가.
 - 조건: 최종 비교와 같음. 깊이 {3,5,8} × 최소 잎 {2,5,10} × γ {0, 1, 5} = 27개 조합. η = 1, β = 0 고정(팀원 최종 설정).
 - 비교 (10종, 보정 없이 보고): RBC vs CART, RBC vs 축소 CART(exp_shrink_final 인용). 승패, 평균 차이, 양측 Wilcoxon p.
 - 깊이 맞춤: `scripts/depth_matched.py`에 RBC(γ 선택, η = 1) 추가. CART가 고른 깊이·최소 잎에서 RBC vs CART.
@@ -176,7 +176,7 @@
 ## 독립 평가 (`configs/exp_independent.yaml`, 보조 `configs/exp_independent_fixed.yaml`) — 2026-12-11 팀 합의로 확정, 실행 전 고정
 질문: 분할 점수의 정규화(축소 이득, RBC-CART)가 설계에 쓰지 않은 데이터셋에서도 CART보다 나은가?
 
-- 데이터: 팀원 Selective v2.5 STEP 6-1~6-2B의 OpenML-CC18 26종. 성능을 보지 않고 선정했고 기존 10종과 겹치지 않음. 모든 모델이 처음 보는 데이터.
+- 데이터: 팀원 Selective v2.5 STEP 6-1∼6-2B의 OpenML-CC18 26종. 성능을 보지 않고 선정했고 기존 10종과 겹치지 않음. 모든 모델이 처음 보는 데이터.
   - 로더: `aspt_bench.datasets` 의 `oml_<id>`(sklearn `fetch_openml`, 수치형만, 결측 유지, 클래스는 원래 레이블의 문자열 정렬 순서). 데이터 지문은 `docs/analysis/independent/dataset_manifest.json`(팀원 노트북과 같은 계산식) → 팀원 manifest와 대조.
   - 분할: `group_auto`. 특성 벡터가 같은 행을 묶은 StratifiedGroupKFold(5, shuffle, seed), 중복이 없으면 StratifiedKFold(팀원과 같은 규칙). 그룹 분할 16종, 학습·시험 간 중복 0(확인함). 내부 검증도 그룹 단위.
 - 모델 (하이퍼파라미터는 최종 비교와 같은 탐색 조건): CART, SPT, 축소 이득 CART(γ 선택), RBC-CART(RBC_G5: γ 5, η 1 고정, 재선정 결과)
