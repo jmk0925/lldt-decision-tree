@@ -1,0 +1,4 @@
+model_a,model_b,n_datasets,a_higher,mean_diff,p_mean,a_lower_std,p_std_seed
+cart,lldt,10,5,0.0012328822080897195,0.6953125,8,0.16015625
+cart,random_la,10,5,0.0007358062124794507,0.845703125,6,0.322265625
+lldt,random_la,10,4,-0.0004970759956102688,0.625,4,0.921875

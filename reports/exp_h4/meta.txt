@@ -1,0 +1,4 @@
+experiment: exp_h4
+published_by: jmk0926
+published_at: 2026-12-15 17:20:41 +0900
+code_commit: 1581d82  (main 브랜치의 이 커밋 코드로 실행)
