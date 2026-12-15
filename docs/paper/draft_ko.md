@@ -2,6 +2,10 @@
 
 **Revisiting Probabilistic Splits for Single Decision Trees: From Node-Adaptive Exploration to Split-Score Regularization**
 
+김유진, 한지빈, 정고운 (가천대학교 스마트팩토리전공)
+
+YUJIN KIM, JIVIN HAN, AND GOUN JEONG (Smart Factory Major, Gachon University, Seongnam, Republic of Korea)
+
 > 초안 v0.8 (2026-12-15). 형식은 Choi et al., IEEE Access 2026 [1]을 따른다.
 
 ---

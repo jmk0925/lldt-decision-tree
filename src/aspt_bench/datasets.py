@@ -396,6 +396,46 @@ def make_synthetic(kind: str, n: int = 2000, noise: float = 0.0, n_noise_feature
                    f"합성 {kind} (n={n}, noise={noise}, noise_features={n_noise_features}, seed={seed})")
 
 
+def make_synthetic_xor(pos_ratio: float, n_noise_features: int, n: int = 2000, flip: float = 0.1,
+                       seed: int = 0, name: str = "syn_xor") -> Dataset:
+    """합성 데이터 실험(exp_synthetic) 생성기. 조건마다 XOR 구조는 같고 불균형과 무관 변수만 바꾼다.
+
+    - 정답 구조: x0, x1 ~ U(-1, 1), y = (x0 > 0) XOR (x1 > 0). 단일 변수의 이득이 0에 가까운 구조.
+    - 불균형: 정답 레이블 기준으로 양성 비율이 정확히 pos_ratio가 되도록 큰 표본에서 추출.
+    - 레이블 잡음: 그다음 양성의 flip 비율만큼을 음성으로, 같은 개수의 음성을 양성으로 바꾼다.
+      관측 양성 비율은 pos_ratio로 유지되고, XOR 양성 영역에서는 여전히 양성이 다수이다
+      (잡음을 먼저 넣고 불균형으로 뽑으면 양성 영역에서도 음성이 다수가 되어 Bayes 분류기가 모두 음성이 됨).
+    - 무관 변수: x2(항상 포함)와 n_noise_features개의 U(-1, 1) 변수.
+    """
+    rng = np.random.default_rng(seed)
+    pool = n * 20
+    X = rng.uniform(-1, 1, size=(pool, 2))
+    y = ((X[:, 0] > 0) ^ (X[:, 1] > 0)).astype(np.int64)
+    n_pos = int(round(n * pos_ratio))
+    keep = np.concatenate([rng.choice(np.flatnonzero(y == 1), n_pos, replace=False),
+                           rng.choice(np.flatnonzero(y == 0), n - n_pos, replace=False)])
+    keep.sort()
+    X, y = X[keep], y[keep].copy()
+    k = int(round(flip * n_pos))
+    y[rng.choice(np.flatnonzero(y == 1), k, replace=False)] = -1
+    y[rng.choice(np.flatnonzero(y == 0), k, replace=False)] = 1
+    y[y == -1] = 0
+    X = np.hstack([X, rng.uniform(-1, 1, size=(n, 1 + n_noise_features))])
+    df = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
+    return Dataset(name, df, y, ["neg", "pos"], 1, "synthetic",
+                   f"합성 XOR (n={n}, 양성 {pos_ratio:.1%}, 레이블 잡음 {flip:.0%}, "
+                   f"무관 변수 {1 + n_noise_features}개, seed={seed})")
+
+
+# 합성 데이터 실험의 네 조건: 기준 → 불균형만 → 고차원만 → 둘 다(SECOM 유사: 불량 6.6%)
+SYNTHETIC_XOR_CONDITIONS = {
+    "syn_base": (0.5, 0),
+    "syn_imbalanced": (0.066, 0),
+    "syn_highdim": (0.5, 200),
+    "syn_secom_like": (0.066, 200),
+}
+
+
 # --------------------------------------------------------------------------- 레지스트리
 _REGISTRY: dict[str, Callable[[], Dataset]] = {
     # 제조·산업 5종
@@ -424,6 +464,8 @@ _REGISTRY: dict[str, Callable[[], Dataset]] = {
 }
 for _k in ("linear", "xor", "mixed", "imbalanced_xor", "noisy"):
     _REGISTRY[f"synth_{_k}"] = functools.partial(make_synthetic, _k)
+for _name, (_ratio, _k) in SYNTHETIC_XOR_CONDITIONS.items():
+    _REGISTRY[_name] = functools.partial(make_synthetic_xor, _ratio, _k, name=_name)
 
 # ---------------------------------------------------------------------------
 # 독립 평가용 OpenML-CC18 26종 (팀원 Selective v2.5 STEP 6-1~6-2B와 같은 목록·같은 처리)
