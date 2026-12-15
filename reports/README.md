@@ -10,6 +10,7 @@
 | [exp3_robustness](exp3_robustness/report.md) | jmk0926 | 2026-12-15 17:48:57 +0900 | 1581d82 | 자동 실행(run_queue) |
 | [exp_final](exp_final/report.md) | jmk0925 | 2026-12-09 18:51:53 +0900 | a0fdd86 | 자동 실행(run_queue) |
 | [exp_h4](exp_h4/report.md) | jmk0926 | 2026-12-15 17:20:41 +0900 | 1581d82 |  |
+| [exp_highp](exp_highp/report.md) | jmk0926 | 2026-12-15 18:32:36 +0900 | 46edfbf | 자동 실행(run_queue) |
 | [exp_independent_fixed](exp_independent_fixed/report.md) | yujin | 2026-12-11 18:10:57 +0900 | 5735378 | 자동 실행(run_queue) |
 | [exp_independent](exp_independent/report.md) | yujin | 2026-12-11 18:08:14 +0900 | 5735378 | 자동 실행(run_queue) |
 | [exp_rbc_final](exp_rbc_final/report.md) | yujin | 2026-12-11 17:03:14 +0900 | e521e04 | 자동 실행(run_queue) |
