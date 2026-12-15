@@ -213,8 +213,8 @@ tr.hi td{background:var(--pale)}
  <div class="g c57" style="gap:44px">
   <div>
    <div class="h3" data-a>연구질문</div>
-   <div class="rq" data-a><b>Main RQ</b><span>노드별 분할 특성에 따라 무작위 분할의 확률과 후보 품질을 조절하면, 고정 확률 SPT보다 <b style="color:var(--blue)">성능과 학습 안정성</b>이 좋아지는가?</span></div>
-   <div class="rq" data-a><b>RQ2</b><span>어떤 <b style="color:var(--blue)">노드 특성</b>(이득 차이, 최고 이득, 표본 수, 깊이, 불순도, 불균형)이 탐색 효과와 관련 있는가?</span></div>
+   <div class="rq" data-a><b>Main RQ</b><span>노드별 탐색이나 분할 점수 정규화로 분할 선택을 바꾸면, CART와 고정 확률 SPT보다 <b style="color:var(--blue)">성능과 학습 안정성</b>이 좋아지는가?</span></div>
+   <div class="rq" data-a><b>RQ2</b><span>탐색 효과는 <b style="color:var(--blue)">어떤 노드</b>에서 나타나는가? 노드 특성(이득 차이, 최고 이득, 표본 수, 불순도, 불균형)과 위치(깊이)</span></div>
    <div class="rq" data-a><b>RQ3</b><span>클래스 불균형과 결손이 있는 <b style="color:var(--blue)">제조 데이터</b>에서도 유효한가?</span></div>
    <div class="rq" data-a><b>RQ4</b><span>기존 단일 트리 대비 <b style="color:var(--blue)">계산 비용</b>은 얼마나 늘어나는가? (기술 통계)</span></div>
   </div>
@@ -223,7 +223,7 @@ tr.hi td{background:var(--pale)}
    <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b style="color:var(--blue)">제안 1</b><span><b>노드별 탐색</b>: ASPT(탐색 확률 조절 + 후보 제한), ASPT_LLDT(+ 제한적 Look-ahead)</span></div>
    <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b style="color:var(--blue)">제안 2</b><span><b>분할 점수 정규화</b>: 축소 이득 CART, RBC-CART</span></div>
    <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b>기준</b><span>CART, 고정 확률 SPT [1], Random Forest(참고)</span></div>
-   <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b>절제</b><span>Adaptive·Selective 단독, 탐색량을 맞춘 SPT, 무작위 후보 Look-ahead, 깊이 고정 비교</span></div>
+   <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b>절제</b><span>Adaptive·Selective 단독, 탐색량을 맞춘 SPT, 무작위 후보 Look-ahead, 탐색 확률 0.5 이상, 깊이 고정 비교</span></div>
    <p class="note" data-a>유의수준 0.05, 다중 비교는 Holm 보정. 검정 단위는 데이터셋. 분석 계획은 실행 전에 정함.</p>
   </div>
  </div>
