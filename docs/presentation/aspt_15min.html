@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASPT 15분 발표</title>
+<meta name="claude:search" content="단일 의사결정나무의 적응형 확률 분할(Adaptive SPS, Selective SPS, ASPT, LLDT), 무작위성 검증, 트리 구조 분석, 분할 점수 정규화(축소 이득, RBC-CART)와 독립 데이터 26종 평가를 다룬 15분 졸업 발표용 16:9 슬라이드 덱. 슬라이더와 버튼으로 탐색 확률, 후보 하한, 축소 계수를 바꾸고 결과를 CART 대비 차이로 비교하며, 숨길 수 있는 조작 막대와 발표 대본, 타이머가 있다. 흰 바탕에 선명한 블루를 쓴 학술 발표 디자인이다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE work: 학술 졸업 발표. 장식 없이 정돈하고, 결과는 과장 없이 CART 대비 차이로 보인다
+   IDEA 학회 발표 슬라이드: 흰 바탕, 굵은 제목, 핵심 결과만 옅은 블루 면으로 묶는다
+   PICTURE 장마다 원고 수치를 그대로 그린 그림 하나(XOR, 두 노드, 0 기준 차이 막대, 신뢰구간)
+   COLOUR 흰 바탕, 글자 #161a22, 선명한 블루 #2457d6, 옅은 블루 #e9effd, 회색 #c3c9d3, 손해 #d64f36
+   TYPE Pretendard 하나, 제목 36px 800, 본문 22~23px, 보조 18px, 그래프 표기 16~17px
+   LAYOUT 1280×720 고정 무대를 화면에 맞춰 키우고, 조작 막대는 아래로 마우스를 가져갈 때만 보인다 */
+:root{color-scheme:light;--pg:#e9ecf1;--ink:#161a22;--sub:#3f4754;--mute:#6b7381;--line:#e1e5ec;--blue:#2457d6;--blue2:#7d9cf0;--blue3:#b8c9f6;--pale:#eef3fe;--grey:#c3c9d3;--neg:#d64f36;--negp:#fbe5df}
+:root[data-theme=dark]{--pg:#15181e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--pg);color:var(--ink);font:22px/1.5 "Pretendard","Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 여백 활용 */
+#t9{font-size:20px!important}#t9 td{padding:15px 8px}
+.rgb{height:120px}
+.gr{padding:16px 0}.gb .ax{height:26px}
+.fp{height:92px}
+#s16t{font-size:19px!important}#s16t td{padding:11px 8px}
+#path{height:360px}
+
+#path{height:330px}
+#v2d{--rh:74px!important}
+#t20{--rh:72px!important}
+.rgb{height:96px;font-size:21px}
+.rgb .ax{height:40px}
+#lk{height:300px}
+#l8{--rh:52px!important}
+.pd{grid-template-columns:repeat(10,16px);gap:5px;min-height:110px}.pd i{width:16px;height:16px}
+#rv{font-size:96px!important}
+#vte{height:300px!important}
+#vtb{--rh:76px!important}
+.dots{grid-template-columns:repeat(10,24px);gap:7px}.dots i{width:24px;height:24px}
+.ra{padding:22px 0}.ra p{font-size:21.5px}
+#cb td{padding:16px 8px}#cb{font-size:20px!important}
+#mt svg{height:52px}
+.hy{padding:12px 0;font-size:19px}.rq{padding:16px 0}
+.sl .s2{font-size:18.5px}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;transform:translate(-50%,-50%) scale(var(--s,1))}
+.sl{position:absolute;inset:0;background:#fff;overflow:hidden;padding:38px 60px 54px;box-shadow:0 6px 30px rgb(20 30 50/.10);opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.sl.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.sl.back{transform:translateX(-28px)}
+.hd{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.hd h2{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.ft{position:absolute;left:60px;right:60px;bottom:18px;display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+[data-a]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*75ms + .12s)}
+.sl.on [data-a]{opacity:1;transform:none}
+.fill{height:100%;width:var(--w);border-radius:3px}
+.sl.on .fill{animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--j,0)*60ms + .25s)}
+@keyframes grow{from{width:0}}
+.g{display:grid;gap:30px}
+.c2{grid-template-columns:1fr 1fr}.c57{grid-template-columns:5fr 7fr}.c75{grid-template-columns:7fr 5fr}.c48{grid-template-columns:4fr 8fr}.c66{grid-template-columns:6fr 6fr}
+.t{font-size:23px;line-height:1.55}
+.t b,.s2 b{color:var(--blue)}
+.s2{font-size:18px;color:var(--sub);line-height:1.55}
+.h3{font-size:20px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.key{background:var(--pale);border-radius:12px;padding:18px 22px}
+.big{font-size:46px;font-weight:800;letter-spacing:-.025em;line-height:1.05;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big.neg{color:var(--neg)}.big.k{color:var(--ink)}
+.kl{font-size:17px;color:var(--sub);margin-bottom:4px}
+.tag{display:inline-block;font-size:15px;font-weight:600;color:var(--sub);border:1.5px solid var(--grey);border-radius:6px;padding:1px 9px;white-space:nowrap}
+.tag.r{color:var(--blue);border-color:var(--blue)}
+.seg{display:inline-flex;gap:3px;background:#f1f3f7;border-radius:999px;padding:3px;flex-wrap:nowrap}
+.seg button{border:0;background:none;font:inherit;font-size:16px;color:var(--sub);padding:5px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:8em 1fr 3.6em;align-items:center;gap:12px;font-size:18px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--blue) var(--p),#dfe4ec var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 1px 4px rgb(0 0 0/.2)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#dfe4ec}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{font-weight:700;font-size:16px;color:var(--sub);text-align:center;padding:8px 8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+tr.hi td{background:var(--pale)}
+/* 0 기준 차이 막대 */
+.dv{display:grid;grid-template-columns:var(--lw,9.5em) 1fr 6.2em;gap:12px;align-items:center;height:var(--rh,42px);font-size:18px}
+.dv .ax{position:relative;height:24px}
+.dv .ax::before{content:"";position:absolute;left:var(--z);top:-10px;bottom:-10px;border-left:1.5px solid var(--ink);opacity:.55}
+.dv .bar{position:absolute;top:0;bottom:0;border-radius:3px}
+.dv .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dvx{display:grid;grid-template-columns:var(--lw,9.5em) 1fr 6.2em;gap:12px;font-size:18px;color:var(--mute)}
+.dvx div span{font-size:15px}
+.dvx div{position:relative;height:20px}
+.dvx div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hb{display:grid;grid-template-columns:var(--lw,9em) 1fr 5em;align-items:center;gap:12px;margin:8px 0;font-size:18px}
+.hb .tr{height:22px;background:#f1f3f7;border-radius:3px}
+.hb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:16px;color:var(--mute);margin-top:8px}
+</style>
+
+<main id="stage">
+
+<!-- 1 표지 -->
+<style>
+.cv{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center;height:100%;padding:0 10px}
+.cv .ey{font-size:19px;font-weight:600;color:var(--blue)}
+.cv h1{font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1.18;margin-top:16px}
+.cv .en{font-size:19px;color:var(--sub);margin-top:16px}
+.cv .who{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink);display:flex;gap:28px;align-items:baseline;font-size:20px}
+.cv .who [contenteditable]{outline:none;min-width:6em;border-bottom:1px dashed var(--grey)}
+.cv .who [contenteditable]:empty::before{content:attr(data-ph);color:var(--mute)}
+#ctree .e{fill:none;stroke-width:3.5;stroke-linecap:round}
+.sl.on #ctree .e{stroke-dasharray:1;animation:draw .8s ease both;animation-delay:calc(var(--d)*.16s + .3s)}
+.sl.on #ctree circle{animation:popc .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*.16s + .5s)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes popc{from{transform:scale(0)}}
+#ctree circle{transform-box:fill-box;transform-origin:center}
+</style>
+<section class="sl" data-t="15" data-sec="표지">
+ <div class="cv">
+  <div>
+   <p class="ey" data-a>졸업 프로젝트 최종 발표</p>
+   <h1 data-a>단일 의사결정나무에서<br>적응형 확률 분할의 한계와<br>분할 점수 정규화</h1>
+   <p class="en" data-a>Revisiting Probabilistic Splits for Single Decision Trees: From Node-Adaptive Exploration to Split-Score Regularization</p>
+   <div class="who" data-a><span>김유진 · 한지빈 · 정고운</span><span style="color:var(--sub)">가천대학교 스마트팩토리전공</span><span style="color:var(--mute);margin-left:auto">2026. 12.</span></div>
+  </div>
+  <svg id="ctree" viewBox="0 0 440 440" style="width:100%;height:440px" data-a></svg>
+ </div>
+</section>
+
+<!-- 2 필요성 -->
+<style>
+#path{width:100%;height:300px}
+</style>
+<section class="sl" data-t="25" data-sec="연구 배경">
+ <header class="hd"><h2>제조 품질관리에서 단일 의사결정나무의 필요성</h2></header>
+ <div class="g c57" style="gap:44px">
+  <div>
+   <p class="t" data-a>불량 판정의 근거를 공정 엔지니어가 확인하고 공정 조건과 연결해야 한다. 단일 트리는 예측 근거를 <b>분할 규칙의 경로</b>로 그대로 보여 준다.</p>
+   <svg id="path" viewBox="0 0 470 300" data-a style="margin-top:14px"></svg>
+   <span class="tag" data-a>개념도</span>
+  </div>
+  <div>
+   <table data-a>
+    <thead><tr><th></th><th>단일 의사결정나무</th><th>앙상블</th></tr></thead>
+    <tbody>
+     <tr><td>판단 근거</td><td>개별 경로 확인 가능</td><td>여러 트리의 예측 종합</td></tr>
+     <tr><td>추론 비용</td><td>낮음</td><td>상대적으로 높음</td></tr>
+     <tr><td>해석</td><td>분할 기준이 곧 설명</td><td>추가 분석 필요</td></tr>
+    </tbody>
+   </table>
+   <div class="g c2" data-a style="gap:16px;margin-top:22px">
+    <div class="key"><div class="kl">Random Forest 대비 추론</div><div class="big">약 19배<span style="font-size:24px"> 빠름</span></div></div>
+    <div class="key"><div class="kl">Random Forest 대비 노드 수</div><div class="big">약 1/300</div></div>
+   </div>
+   <p class="note" data-a>본 연구 실험 환경, 데이터셋 10종 중앙값(자체 CART 기준).</p>
+   <p class="s2" data-a style="margin-top:14px">그러나 단일 트리는 과적합에 취약해 주로 앙상블의 기본 학습기로 쓰인다. 본 연구는 <b>단일 트리 자체</b>의 분할 방식을 개선 대상으로 삼는다.</p>
+  </div>
+ </div>
+ <div class="ft"><span>연구 배경</span><span>2</span></div>
+</section>
+
+<!-- 3 XOR · SPS -->
+<style>
+#xor{width:380px;height:380px;touch-action:none}
+#xor .ln{cursor:ew-resize}
+</style>
+<section class="sl" data-t="35" data-sec="연구 배경">
+ <header class="hd"><h2>탐욕적 분할의 한계와 고정 확률 SPS</h2></header>
+ <div class="g" style="grid-template-columns:5.6fr 6.4fr;gap:36px">
+  <div>
+   <p class="t" data-a>CART는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고른다. XOR처럼 변수 하나만 보면 이득이 0인 구조에서는 <b>첫 분할을 고를 근거</b>가 없다.</p>
+   <div class="key" data-a style="margin-top:18px">
+    <div class="h3" style="margin-bottom:6px">선행연구: Sparse Probabilistic Split <span class="tag">Choi et al., 2026</span></div>
+    <p style="font-size:19px">확률 p로 무작위 분할, 1 − p로 탐욕적 분할. 모든 노드에 <b style="color:var(--blue)">같은 p</b>를 쓴다. 단일 트리(SPT)는 3종 중 1종에서만 CART보다 나았고, 일관된 개선은 앙상블에서 나타났다.</p>
+   </div>
+   <p class="note" data-a>본 구현은 이득이 0이어도 분할을 허용하므로 CART도 XOR를 나눌 수는 있다. 문제는 첫 분할의 근거이다.</p>
+  </div>
+  <div data-a style="display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:center">
+   <svg id="xor" viewBox="0 0 380 380"></svg>
+   <div>
+    <span class="tag">개념 예시</span>
+    <div class="seg" id="xs" style="margin-top:14px;flex-direction:column;border-radius:14px;align-items:stretch"><button data-v="0" aria-pressed="true">네 점</button><button data-v="1">세로선</button><button data-v="2">가로선 추가</button></div>
+    <div class="kl" style="margin-top:18px">현재 단계의 이득 Δ</div><div class="big" id="xg" style="font-size:40px">—</div>
+    <div class="kl" style="margin-top:14px">두 번 나눈 뒤 불순도</div><div class="big k" id="xi" style="font-size:40px">0.500</div>
+   </div>
+  </div>
+ </div>
+ <div class="ft"><span>연구 배경</span><span>3</span></div>
+</section>
+
+<!-- 4 RQ · H -->
+<style>
+.hy b{white-space:nowrap}
+.rq{display:grid;grid-template-columns:5.6em 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rq b{font-size:19px;color:var(--blue)}
+.rq span{font-size:20px}
+.hy{display:grid;grid-template-columns:2.6em 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:18px;align-items:baseline}
+.hy b{font-size:19px}
+</style>
+<section class="sl" data-t="30" data-sec="연구 설계">
+ <header class="hd"><h2>연구질문과 최종 후보 모델</h2></header>
+ <div class="g c57" style="gap:44px">
+  <div>
+   <div class="h3" data-a>연구질문</div>
+   <div class="rq" data-a><b>Main RQ</b><span>노드별 분할 특성에 따라 무작위 분할의 확률과 후보 품질을 조절하면, 고정 확률 SPT보다 <b style="color:var(--blue)">성능과 학습 안정성</b>이 좋아지는가?</span></div>
+   <div class="rq" data-a><b>RQ2</b><span>어떤 <b style="color:var(--blue)">노드 특성</b>(이득 차이, 최고 이득, 표본 수, 깊이, 불순도, 불균형)이 탐색 효과와 관련 있는가?</span></div>
+   <div class="rq" data-a><b>RQ3</b><span>클래스 불균형과 결손이 있는 <b style="color:var(--blue)">제조 데이터</b>에서도 유효한가?</span></div>
+   <div class="rq" data-a><b>RQ4</b><span>기존 단일 트리 대비 <b style="color:var(--blue)">계산 비용</b>은 얼마나 늘어나는가? (기술 통계)</span></div>
+  </div>
+  <div>
+   <div class="h3" data-a>최종 후보와 비교 기준</div>
+   <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b style="color:var(--blue)">제안 1</b><span><b>노드별 탐색</b>: ASPT(탐색 확률 조절 + 후보 제한), ASPT_LLDT(+ 제한적 Look-ahead)</span></div>
+   <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b style="color:var(--blue)">제안 2</b><span><b>분할 점수 정규화</b>: 축소 이득 CART, RBC-CART</span></div>
+   <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b>기준</b><span>CART, 고정 확률 SPT [1], Random Forest(참고)</span></div>
+   <div class="hy" style="grid-template-columns:3.6em 1fr" data-a><b>절제</b><span>Adaptive·Selective 단독, 탐색량을 맞춘 SPT, 무작위 후보 Look-ahead, 깊이 고정 비교</span></div>
+   <p class="note" data-a>유의수준 0.05, 다중 비교는 Holm 보정. 검정 단위는 데이터셋. 분석 계획은 실행 전에 정함.</p>
+  </div>
+ </div>
+ <div class="ft"><span>연구 설계</span><span>4</span></div>
+</section>
+
+<!-- 6 정책 -->
+<style>
+.nd2 svg{width:100%;height:170px;display:block}
+.nd2 .tp{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+</style>
+<section class="sl" data-t="45" data-sec="제안 방법">
+ <header class="hd"><h2>제안 1 · 노드별 탐색 확률과 탐색 후보</h2></header>
+ <div class="g" style="grid-template-columns:5.3fr 6.7fr;gap:34px">
+  <div>
+   <div class="key" data-a style="padding:18px 22px">
+    <div class="kl">① 1위·2위 변수의 이득 격차</div>
+    <div style="font-size:31px;font-weight:800;letter-spacing:-.01em">m = (G₁ − G₂) / G₁</div>
+    <div class="kl" style="margin-top:12px">② 이 노드에서 무작위로 분할할 확률</div>
+    <div style="font-size:31px;font-weight:800;letter-spacing:-.01em">p<sub>node</sub> = p<sub>max</sub> × (1 − m)</div>
+   </div>
+   <div data-a style="margin-top:14px;font-size:19.5px;line-height:1.65">
+    <div>격차가 크면(m → 1) 1위가 확실하므로 <b style="color:var(--blue)">탐색을 줄인다</b></div>
+    <div>격차가 작으면(m → 0) 후보가 비슷하므로 <b style="color:var(--blue)">탐색을 늘린다</b></div>
+   </div>
+   <p class="s2" data-a style="margin-top:8px"><b>Selective</b>: 탐색할 때 최고 이득의 α배 이상인 후보만 허용(α = 0.8). <b>ASPT</b> = 두 정책 결합.</p>
+   <div data-a style="margin-top:6px;display:grid;gap:0">
+    <div class="ctl"><label for="pm">상한 p<sub>max</sub></label><input id="pm" type="range" min="0" max="1" step="0.05" value="0.3"><output id="pmo"></output></div>
+    <div class="ctl"><label for="al">후보 하한 α</label><input id="al" type="range" min="0" max="1" step="0.05" value="0.8"><output id="alo"></output></div>
+   </div>
+   <p class="note" data-a style="margin-top:2px">G₁, G₂: 서로 다른 두 변수의 최고 지니 이득. 본 실험의 p<sub>max</sub>는 선행연구 범위인 0.1·0.2·0.3 중 검증으로 선택.</p>
+  </div>
+  <div data-a>
+   <div class="h3"><span>두 노드의 계산</span><span class="tag">계산 예시</span></div>
+   <div class="g c2" style="gap:16px">
+    <div class="nd2"><div class="tp"><b style="font-size:20px">노드 A</b><span class="s2" style="font-size:16px">G₁ 0.45 · G₂ 0.12</span></div><svg id="nA"></svg><div class="tp"><span style="font-size:19px">m = <b id="mA"></b></span><span class="big" id="pA" style="font-size:40px"></span></div><div class="s2" id="eA" style="text-align:right"></div></div>
+    <div class="nd2"><div class="tp"><b style="font-size:20px">노드 B</b><span class="s2" style="font-size:16px">G₁ 0.45 · G₂ 0.43</span></div><svg id="nB"></svg><div class="tp"><span style="font-size:19px">m = <b id="mB"></b></span><span class="big" id="pB" style="font-size:40px"></span></div><div class="s2" id="eB" style="text-align:right"></div></div>
+   </div>
+   <p class="s2" style="margin-top:14px">막대는 변수 x₁∼x₄의 분할 후보 이득. 노드 A는 1위가 뚜렷해 거의 CART처럼, 노드 B는 1·2위가 비슷해 더 자주 탐색한다. 붉은 기준선(α × G₁) 아래 후보는 Selective의 무작위 선택에서 빠진다.</p>
+  </div>
+ </div>
+ <div class="ft"><span>제안 방법</span><span>5</span></div>
+</section>
+
+<!-- 14 축소 이득 -->
+<style>
+.pd{display:grid;grid-template-columns:repeat(10,12px);gap:4px;justify-content:center;min-height:80px;align-content:start}
+.pd i{width:12px;height:12px;border-radius:50%}
+</style>
+<section class="sl" data-t="50" data-sec="분할 점수 정규화">
+ <header class="hd"><h2>제안 2 · 소표본 분할의 이득 축소와 편향 보정</h2></header>
+ <div class="g c75" style="gap:40px">
+  <div data-a>
+   <div class="h3"><div class="seg" id="shp"><button data-v="50" aria-pressed="true">50 대 50</button><button data-v="2">98 대 2</button></div><span class="tag">계산 예시 · 표본 100개</span></div>
+   <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:10px">
+    <div style="text-align:center"><div class="kl">왼쪽 자식</div><div class="pd" id="pl"></div><b id="nl" style="font-size:20px"></b></div>
+    <div style="text-align:center;padding:0 10px"><div class="kl">축소 계수 R<sub>γ</sub></div><div class="big" id="rv" style="font-size:78px"></div><div class="s2" id="rt"></div></div>
+    <div style="text-align:center"><div class="kl">오른쪽 자식</div><div class="pd" id="pr"></div><b id="nr" style="font-size:20px"></b></div>
+   </div>
+   <div style="display:grid;gap:2px;margin-top:16px">
+    <div class="ctl"><label for="snl">작은 쪽 n<sub>L</sub></label><input id="snl" type="range" min="1" max="50" step="1" value="50"><output id="snlo"></output></div>
+    <div class="ctl"><label for="sg">γ</label><input id="sg" type="range" min="0" max="10" step="0.5" value="5"><output id="sgo"></output></div>
+   </div>
+  </div>
+  <div>
+   <p class="t" data-a>작은 자식 노드에서는 표본으로 추정한 지니 이득이 <b>실제보다 커질 수 있다.</b></p>
+   <div data-a style="margin-top:18px"><div class="h3">축소 이득 CART</div><p style="font-size:18px">R<sub>γ</sub> = (n<sub>R</sub>/n)·n<sub>L</sub>/(n<sub>L</sub>+γ) + (n<sub>L</sub>/n)·n<sub>R</sub>/(n<sub>R</sub>+γ)</p><p class="s2">자식 표본 수가 적을수록 이득을 더 줄인다.</p></div>
+   <div data-a style="margin-top:18px"><div class="h3">RBC-CART</div><p style="font-size:18px">점수 = 지니 이득 × R<sub>γ</sub> − η × 추정 편향</p><p class="s2">표본 편향의 추정값을 뺀다. γ = 5, η = 1.</p></div>
+   <p class="s2" data-a style="margin-top:16px">목적은 트리를 작게 만드는 것이 아니라, 우연히 좋아 보이는 분할을 <b>덜 고르게</b> 하는 것이다.</p>
+  </div>
+ </div>
+ <div class="ft"><span>제안 방법</span><span>6</span></div>
+</section>
+
+<!-- 7 데이터·절차 -->
+<style>
+.dl{display:grid;gap:0}
+.dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:19px}
+.dl span{color:var(--mute);font-size:16px}
+.inn{display:flex;height:40px;border-radius:6px;overflow:hidden;font-size:16px;color:#fff;font-weight:600}
+.inn div{display:grid;place-items:center}
+.stair{display:grid;gap:5px}
+.stair div{display:grid;grid-template-columns:3.6em repeat(6,1fr);gap:4px;font-size:15px;color:var(--mute);align-items:center}
+.stair i{height:22px;border-radius:3px;background:#eef1f6}
+.stair i.a{background:var(--blue3)}.stair i.b{background:var(--blue)}
+</style>
+<section class="sl" data-t="25" data-sec="실험 설계">
+ <header class="hd"><h2>데이터셋 10종과 공통 평가 절차</h2></header>
+ <div class="g c2" style="gap:44px">
+  <div class="g c2" style="gap:22px;align-content:start">
+   <div data-a><div class="h3">제조·산업 5종</div><div class="dl"><div>SECOM<span>불량 6.6%</span></div><div>Wine Quality<span>37.4%</span></div><div>Steel Plates<span>7클래스</span></div><div>Seismic Bumps<span>6.6%</span></div><div>Hydraulic<span>49.0%</span></div></div></div>
+   <div data-a><div class="h3">일반 분류 5종</div><div class="dl"><div>Breast Cancer<span>37.3%</span></div><div>Ionosphere<span>35.9%</span></div><div>Sonar<span>46.6%</span></div><div>QSAR Biodeg.<span>33.7%</span></div><div>Diabetic Ret.<span>53.1%</span></div></div></div>
+   <p class="s2" data-a style="grid-column:1/-1">설계는 Wine, Breast Cancer, SECOM 3종에서만 하고 나머지 7종은 평가에 썼다. 마지막에는 설계에 쓰지 않은 OpenML 26종으로 다시 평가했다. 효과가 나타나는 조건은 합성 XOR 4조건으로 확인했다.</p>
+  </div>
+  <div>
+   <div data-a><div class="h3">9종: 층화 5폴드 × 시드 3 = 15회</div>
+    <div class="inn"><div style="flex:64;background:var(--blue2)">학습 64%</div><div style="flex:16;background:#6b7790">검증 16%</div><div style="flex:20;background:var(--blue)">시험 20%</div></div>
+    <p class="s2" style="margin-top:6px">학습 폴드의 20%로 깊이·최소 잎·확률을 고른다.</p></div>
+   <div data-a style="margin-top:20px"><div class="h3">SECOM만 예외: 시간순 전진 분할</div>
+    <div class="stair" id="stair"></div>
+    <p class="s2" style="margin-top:6px">과거 구간으로 학습해 바로 다음 구간을 예측한다.</p></div>
+   <p class="note" data-a>주 지표: 시험 Macro-F1, 시드 간 표준편차. 검정: Friedman, Wilcoxon(데이터셋 단위), Holm 보정.</p>
+  </div>
+ </div>
+ <div class="ft"><span>실험 설계</span><span>7</span></div>
+</section>
+
+<!-- 16 독립 평가 -->
+<style>
+.fn{display:grid;gap:7px}
+.fn div{height:46px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-size:16.5px}
+.fn b{font-size:22px}
+.fp{display:grid;grid-template-columns:8.6em 1fr;gap:14px;align-items:center;height:70px;font-size:18px}
+.fp .ax{position:relative;height:100%}
+.fp .ci{position:absolute;top:50%;height:4px;transform:translateY(-50%);border-radius:2px;background:var(--blue)}
+.fp .pt{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--blue)}
+.fp.sp .pt{background:var(--neg);box-shadow:0 0 0 1.5px var(--neg)}
+.fp .lb{position:absolute;top:4px;font-size:16px;font-weight:800;white-space:nowrap;transform:translateX(-50%)}
+.sl.on .fp .ci{animation:grow .9s cubic-bezier(.2,.7,.2,1) both .4s}
+.zl{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--ink);opacity:.5}
+</style>
+<section class="sl" data-t="70" data-sec="독립 평가">
+ <header class="hd"><h2>주 결과 · 설계에 쓰지 않은 OpenML 26종</h2></header>
+ <div class="g" style="grid-template-columns:3.6fr 8.4fr;gap:34px">
+  <div>
+   <div class="fn" id="fn"></div>
+   <p class="s2" data-a style="margin-top:12px">모델 점수를 보지 않고 조건으로 선정. 같은 입력이 반복된 <b>16종</b>은 그룹으로 묶어 학습·시험에 나뉘지 않게 했다.</p>
+   <p class="note" data-a>주 비교 2개와 통계 방법은 실행 전에 정했다. 잎 수·학습 시간은 CART 대비, 데이터셋별 중앙값.</p>
+  </div>
+  <div data-a>
+   <div class="h3"><span>CART 대비 차이와 95% 부트스트랩 신뢰구간</span><span class="tag">CART 평균 0.7328</span></div>
+   <div id="fp" style="position:relative"></div>
+   <div class="dvx" style="grid-template-columns:8.6em 1fr;gap:14px"><span></span><div id="fpx"></div></div>
+   <table id="s16t" style="margin-top:12px;font-size:17px">
+    <thead><tr><th>모델</th><th>평균</th><th>차이</th><th>승–패</th><th>Holm p</th><th>잎 수</th><th>학습</th></tr></thead>
+    <tbody><tr class="hi"><td><b>축소 이득 CART</b></td><td>0.7341</td><td>+0.12%p</td><td>17–9</td><td>0.134</td><td>1.04배</td><td>1.09배</td></tr>
+    <tr class="hi"><td><b>RBC-CART</b></td><td>0.7339</td><td>+0.11%p</td><td>12–14</td><td>0.708</td><td>1.04배</td><td>1.38배</td></tr>
+    <tr><td>SPT <span style="color:var(--mute);font-size:14px">보조</span></td><td>0.7259</td><td style="color:var(--neg);font-weight:700">−0.70%p</td><td>6–20</td><td>0.011<span style="font-size:13px"> (보정 전)</span></td><td>1.01배</td><td>—</td></tr></tbody>
+   </table>
+  </div>
+ </div>
+ <div class="ft"><span>실험 결과</span><span>8</span></div>
+</section>
+
+<!-- A1 절제 탐색 -->
+<section class="sl" data-t="75" data-sec="절제 연구">
+ <header class="hd"><h2>절제 연구 · 노드별 탐색의 구성 요소</h2></header>
+ <div class="g c66" style="gap:40px">
+  <div data-a>
+   <div class="h3"><span>CART 대비 시험 Macro-F1 차이</span><span class="tag">10종 평균</span></div>
+   <div id="l8" style="--lw:8.6em;--rh:46px"></div>
+   <div id="l8x" class="dvx" style="--lw:8.6em"></div>
+   <p class="s2" style="margin-top:12px">단일 트리 8종 전체 차이는 유의하지 않았다(Friedman p = 0.524). LLDT는 이득 상위 3개 후보를 한 단계 아래까지 평가하는 제한적 Look-ahead이다.</p>
+  </div>
+  <div>
+   <div class="key" data-a>
+    <div class="h3" style="margin-bottom:4px"><span>탐색량을 맞추면</span><span class="tag r">Adaptive − Matched SPT</span></div>
+    <div class="g c2" style="gap:12px"><div><div class="kl">평균 Macro-F1</div><div class="big" style="font-size:38px">+0.23%p</div><div class="s2">p = 1.000</div></div><div><div class="kl">시드 간 표준편차</div><div class="big" style="font-size:38px">+0.01%p</div><div class="s2">p = 1.000</div></div></div>
+    <p class="s2" style="margin-top:6px">평균 탐색 확률이 같은 고정 확률 SPT와 차이가 없었다. 안정성 경향은 탐색을 덜 한 데서 왔다.</p>
+   </div>
+   <div class="key" data-a style="margin-top:14px">
+    <div class="h3" style="margin-bottom:4px"><span>같은 예산의 Look-ahead 후보</span><span class="tag r">평가 7종</span></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center"><div class="big" style="font-size:38px;color:var(--neg)">−0.07%p</div><p style="font-size:17.5px">상위 3개 대신 무작위 3개 후보를 평가한 Look-ahead 대비 LLDT. 2승 5패, p = 0.578.</p></div>
+   </div>
+   <p class="s2" data-a style="margin-top:12px">후보를 고르는 규칙보다 <b>어디서 탐색하느냐</b>가 더 중요했다(다음 장).</p>
+  </div>
+ </div>
+ <div class="ft"><span>절제 연구</span><span>9</span></div>
+</section>
+
+<!-- 15 정규화 효과·깊이 통제 -->
+<style>
+.gb{display:grid;grid-template-columns:8.8em 1fr 5.6em;gap:12px;align-items:center;font-size:18px}
+.gb .ax{position:relative;height:20px}
+.gb .ax::before{content:"";position:absolute;left:var(--z);top:-8px;bottom:-8px;border-left:1.5px solid var(--ink);opacity:.55}
+.gb .bar{position:absolute;top:0;bottom:0;border-radius:3px}
+.gb .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gr{padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+</style>
+<section class="sl" data-t="55" data-sec="절제 연구">
+ <header class="hd"><h2>절제 연구 · 정규화 효과와 깊이를 맞춘 비교</h2></header>
+ <div class="g c75" style="gap:40px">
+  <div data-a>
+   <div class="h3"><span>CART 대비 시험 Macro-F1 차이</span><span class="tag">평가 7종</span></div>
+   <div style="display:flex;gap:20px;font-size:16px;color:var(--sub);margin-bottom:4px"><span><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--blue);vertical-align:-2px"></i> 일반 탐색(깊이도 다시 선택)</span><span><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--blue3);vertical-align:-2px"></i> 깊이·최소 잎을 CART와 같게</span></div>
+   <div id="dm"></div>
+   <div id="dmx" class="dvx" style="--lw:8.8em;grid-template-columns:8.8em 1fr 5.6em"></div>
+   <p class="s2" style="margin-top:10px">축소 이득의 개선 중 약 절반은 분할 점수 자체의 효과로 남았고, λ-정규화의 개선은 대부분 깊이 선택에서 왔다. 모두 유의하지 않았다.</p>
+  </div>
+  <div>
+   <div class="key" data-a>
+    <div class="h3" style="margin-bottom:8px"><span>RBC-CART와 Sonar</span><div class="seg" id="sn"><button data-v="0" aria-pressed="true">7종</button><button data-v="1">Sonar 제외</button></div></div>
+    <div class="big" id="snv" style="font-size:64px">+0.46%p</div><div class="s2" id="snc" style="margin-top:4px">4승 3패, p = 0.578</div>
+   </div>
+   <p class="s2" data-a style="margin-top:14px">개선의 대부분이 Sonar 한 곳(+3.5%p)에서 나왔다. 또 RBC-CART의 후보군은 기존 10종 결과를 본 상태에서 구성되어 <b>설계 중복</b>이 남는다.</p>
+   <p class="t" data-a style="margin-top:14px;font-size:21px">이 때문에 주 결과는 설계에 쓰지 않은 <b>독립 26종</b>으로 판단했다.</p>
+  </div>
+ </div>
+ <div class="ft"><span>절제 연구</span><span>10</span></div>
+</section>
+
+<!-- 11 트리 구조 -->
+<section class="sl" data-t="45" data-sec="결과 해석">
+ <header class="hd"><h2>왜 CART와 예측이 비슷한가</h2></header>
+ <div class="g" style="grid-template-columns:4.3fr 7.7fr;gap:36px">
+  <div>
+   <div class="g c2" data-a style="gap:12px">
+    <div class="key" style="padding:14px 16px"><div class="kl">실제 무작위 분할 노드</div><div class="big" style="font-size:36px">15∼21%</div></div>
+    <div class="key" style="padding:14px 16px;background:#f4f5f8"><div class="kl">루트가 무작위인 트리</div><div class="big k" style="font-size:36px">10∼15%</div></div>
+   </div>
+   <p class="note" data-a>10종 × 15회의 분할 노드 기준(SPT·Adaptive·Selective·ASPT). 탐색 확률은 검증으로 0.1·0.2·0.3 중 골랐고, 0.1이 약 45%로 가장 많이 선택됐다.</p>
+   <div data-a style="margin-top:14px;display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center">
+    <svg viewBox="0 0 120 120" style="width:130px;height:130px"><circle cx="60" cy="60" r="46" fill="none" stroke="#e8ecf2" stroke-width="18"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--blue)" stroke-width="18" pathLength="100" stroke-dasharray="65 100" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-size="24" font-weight="800" fill="#161a22">65%</text></svg>
+    <p style="font-size:18.5px">무작위 분할의 <b style="color:var(--blue)">65%가 깊이 4 이상</b>. 표본이 적어 예측을 거의 바꾸지 않는다. 그래서 구조는 절반이 달라도 예측은 92∼94% 같다.</p></div>
+  </div>
+  <div data-a>
+   <div class="h3"><span>실행별 가장 얕은 무작위 분할 위치</span><div class="seg" id="t20m"><button data-v="0" aria-pressed="true">CART 대비 차이</button><button data-v="1">예측 일치율</button></div></div>
+   <div id="t20" style="--lw:10.5em;--rh:56px;margin-top:4px"></div>
+   <div id="t20x" class="dvx" style="--lw:10.5em"></div>
+   <p class="note">확률적 모델 4종 600회. 관찰된 평균적 경향이며 인과관계를 직접 검증한 것은 아니다.</p>
+   <p class="s2" style="margin-top:8px">탐색이 루트 근처에서 일어나면 예측이 크게 바뀌고 평균적으로 손해였다. 탐색 확률 0.5 이상은 <b>추가 실험 중</b>이다.</p>
+  </div>
+ </div>
+ <div class="ft"><span>결과 해석</span><span>11</span></div>
+</section>
+
+<!-- S 합성 XOR -->
+<style>
+#syt td,#syt th{padding:9px 6px}
+#syt td.p{color:var(--blue);font-weight:700}#syt td.n{color:var(--neg)}
+</style>
+<section class="sl" data-t="70" data-sec="결과 해석">
+ <header class="hd"><h2>합성 XOR 데이터로 본 효과의 조건</h2></header>
+ <div class="g" style="grid-template-columns:7.2fr 4.8fr;gap:36px">
+  <div data-a>
+   <div class="h3"><span>CART 대비 시험 Macro-F1 차이(%p)</span><span class="tag">조건별 15회 평균</span></div>
+   <table id="syt" style="font-size:18px">
+    <thead><tr><th></th><th>기본<br><span style="font-weight:400">균형 · 3변수</span></th><th>불균형<br><span style="font-weight:400">양성 6.6%</span></th><th>고차원<br><span style="font-weight:400">잡음 200개</span></th><th>SECOM 유사<br><span style="font-weight:400">둘 다</span></th></tr></thead>
+    <tbody>
+     <tr><td style="color:var(--sub)">CART 점수</td><td>0.830</td><td>0.782</td><td>0.479</td><td>0.491</td></tr>
+     <tr><td>SPT</td><td class="p">+0.6</td><td class="p">+4.0</td><td class="p">+0.8</td><td class="n">−0.3</td></tr>
+     <tr><td>Adaptive</td><td class="p">+2.5</td><td class="n">−1.5</td><td class="p">+1.2</td><td class="n">−0.7</td></tr>
+     <tr class="hi"><td><b>LLDT</b></td><td class="p">+4.3</td><td class="p">+9.3</td><td class="p">+0.5</td><td class="n">−0.5</td></tr>
+     <tr><td>축소 이득</td><td class="n">−1.3</td><td class="n">−2.7</td><td class="p">+0.7</td><td class="n">−0.5</td></tr>
+     <tr><td>RBC-CART</td><td class="n">−0.3</td><td class="p">+0.9</td><td class="p">+1.5</td><td class="n">−0.2</td></tr>
+     <tr><td style="color:var(--sub)">RF (참고)</td><td class="p">+5.4</td><td class="p">+3.6</td><td class="p">+4.0</td><td class="n">−0.8</td></tr>
+     <tr><td style="color:var(--sub)">CART FNR</td><td>0.15</td><td>0.48</td><td>0.50</td><td style="color:var(--neg);font-weight:700">0.98</td></tr>
+    </tbody>
+   </table>
+   <p class="note">표본 2,000개, 라벨 10% 반전. 층화 5폴드 × 시드 3. 기술 통계로만 해석한다.</p>
+  </div>
+  <div>
+   <div class="key" data-a><div class="kl">XOR 구조가 보이면</div><p style="font-size:19px">한 단계 앞을 보는 <b style="color:var(--blue)">LLDT가 가장 크게 개선</b>(+4.3, +9.3%p). 위쪽 분할을 잘 고르는 것이 핵심이라는 해석과 맞는다.</p></div>
+   <div class="key" data-a style="margin-top:12px;background:#f4f5f8"><div class="kl">잡음 변수가 많으면</div><p style="font-size:19px">모든 단일 트리가 우연 수준(≈0.48)으로 떨어졌다.</p></div>
+   <div class="key" data-a style="margin-top:12px;background:var(--negp)"><div class="kl">고차원 + 불균형</div><p style="font-size:19px">모든 모델이 불량을 98% 이상 놓쳤다. SECOM의 실패는 <b style="color:var(--neg)">두 조건이 겹친 결과</b>로 해석된다.</p></div>
+  </div>
+ </div>
+ <div class="ft"><span>결과 해석</span><span>12</span></div>
+</section>
+
+<!-- 18 제조 -->
+<style>
+.dots{display:grid;grid-template-columns:repeat(10,20px);gap:6px}
+.dots i{width:20px;height:20px;border-radius:50%;background:var(--blue);transition:background .3s;transition-delay:calc(var(--k)*5ms)}
+.dots i.m{background:#f2c2b6}
+</style>
+<section class="sl" data-t="55" data-sec="제조 적용">
+ <header class="hd"><h2>제조 불량 미탐지율과 단일 트리의 운영 비용</h2></header>
+ <div class="g" style="grid-template-columns:5fr 3.4fr 3.6fr;gap:30px">
+  <div data-a>
+   <div class="h3"><span>SECOM 불량 미탐지율(FNR)</span><span class="tag">100건 환산 개념도</span></div>
+   <div class="seg" id="fnm" style="margin-bottom:12px"></div>
+   <div style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center">
+    <div class="dots" id="dots"></div>
+    <div><div class="kl">놓친 불량</div><div class="big neg" id="fnv" style="font-size:44px"></div><div class="s2" style="font-size:16px;margin-top:6px"><span style="color:#e9a493">●</span> 놓침<br><span style="color:var(--blue)">●</span> 탐지</div></div>
+   </div>
+   <p class="s2" style="margin-top:10px">기본 임계값 0.5. 임계값을 조정해도 95% 이상이었다.</p>
+  </div>
+  <div data-a>
+   <div class="h3">CART 대비 비용 (ASPT_LLDT)</div>
+   <div class="hb" style="--lw:3.6em"><span>학습</span><div class="tr"><div class="fill" style="--w:77%;background:var(--blue)"></div></div><span class="v">1.54배</span></div>
+   <div class="hb" style="--lw:3.6em"><span>CART</span><div class="tr"><div class="fill" style="--w:50%;background:var(--grey)"></div></div><span class="v">1</span></div>
+   <div class="hb" style="--lw:3.6em;margin-top:18px"><span>추론</span><div class="tr"><div class="fill" style="--w:51.5%;background:var(--blue)"></div></div><span class="v">1.03배</span></div>
+   <div class="hb" style="--lw:3.6em"><span>CART</span><div class="tr"><div class="fill" style="--w:50%;background:var(--grey)"></div></div><span class="v">1</span></div>
+   <p class="s2" style="margin-top:12px">데이터셋별 중앙값. 추론은 정해진 경로만 따라가므로 거의 같다.</p>
+  </div>
+  <div data-a>
+   <div class="h3">결손 6유형 중 최대 하락</div>
+   <div class="key"><div class="kl">중요 변수 고장, CART</div><div class="big neg">−0.108</div><p class="s2" style="margin-top:6px">Macro-F1 변화. 단일 트리는 상위 분할 변수에 의존한다.</p></div>
+   <p class="s2" style="margin-top:12px">단일 트리 8종의 결손 반응은 비슷했다(Friedman p = 0.579). 유형별 값은 부록 C.</p>
+  </div>
+ </div>
+ <div class="ft"><span>제조 적용 · RQ3 · RQ4</span><span>13</span></div>
+</section>
+
+<!-- C 결론 -->
+<style>
+.cl{display:grid;grid-template-columns:2.2em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cl b.n{font-size:26px;color:var(--blue);font-weight:800}
+.cl p{font-size:20px}
+.fw li{margin:3px 0}
+</style>
+<section class="sl" data-t="85" data-sec="결론">
+ <header class="hd"><h2>결론과 향후 연구</h2></header>
+ <div class="g" style="grid-template-columns:7fr 5fr;gap:40px">
+  <div>
+   <div class="cl" data-a><b class="n">1</b><p>노드별 탐색 조절은 CART·SPT보다 유의하게 낫지 않았다. 실제 무작위 분할의 대부분이 <b style="color:var(--blue)">깊은 노드</b>에서 일어나 예측을 거의 바꾸지 않았다.</p></div>
+   <div class="cl" data-a><b class="n">2</b><p>성능을 좌우한 것은 <b style="color:var(--blue)">루트 근처의 선택</b>이었다. 루트가 무작위면 평균 −1.19%p, XOR에서는 Look-ahead가 +4∼9%p.</p></div>
+   <div class="cl" data-a><b class="n">3</b><p>분할 점수 정규화는 SPT의 손해 없이 CART와 같은 크기·추론 비용으로 26종 중 17종에서 앞섰지만(+0.12%p), <b style="color:var(--blue)">유의하지는 않았다</b>.</p></div>
+   <p class="s2" data-a style="margin-top:14px"><b style="color:var(--sub)">한계</b> · 탐색 확률 0.3 이하만 검증 · 정규화가 트리 크기를 줄이지 못함 · SECOM 불량 탐지 미해결</p>
+  </div>
+  <div data-a>
+   <div class="h3">향후 연구</div>
+   <ul class="fw" style="margin:0;padding-left:1.1em;font-size:19px;line-height:1.6">
+    <li>탐색 확률 0.5 이상, 탐색 위치를 루트 근처로 제한</li>
+    <li>루트 근처는 Look-ahead, 아래쪽은 탐욕적 분할(혼합 전략, SPLIT [2])</li>
+    <li>잎 수·깊이를 직접 줄이는 트리형 정규화</li>
+    <li>지니 외 분할 지표(엔트로피, Hellinger 거리)와 노드별 혼합</li>
+   </ul>
+   <p data-a style="margin-top:30px;font-size:26px;font-weight:800">감사합니다</p>
+  </div>
+ </div>
+ <div class="ft"><span>[2] V. Babbar, H. McTavish, C. Rudin, M. Seltzer, ICML 2025</span><span>14</span></div>
+</section>
+
+<!-- 부록 A -->
+<style>
+.qa{border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;font:inherit;color:inherit;padding:12px 16px;cursor:pointer;width:100%}
+.qa b{font-size:18px;display:block}
+.qa p{font-size:16.5px;color:var(--sub);max-height:0;overflow:hidden;transition:max-height .4s ease,margin .3s}
+.qa[aria-expanded=true]{border-color:var(--blue);background:var(--pale)}
+.qa[aria-expanded=true] p{max-height:220px;margin-top:6px}
+</style>
+<section class="sl" data-t="0" data-sec="부록">
+ <header class="hd"><h2>질의응답 근거</h2></header>
+ <div class="g c2" style="gap:12px" id="qa"></div>
+ <div class="ft"><span>부록</span><span>A</span></div>
+</section>
+
+<!-- 부록 B -->
+<section class="sl" data-t="0" data-sec="부록">
+ <header class="hd"><h2>단일 트리 8종의 시험 성능과 평균 순위</h2></header>
+ <div class="g c75" style="gap:40px">
+  <table data-a id="t11"></table>
+  <div data-a><p class="t" style="font-size:20px">평균 순위는 작을수록 좋다. 8종 전체 차이는 유의하지 않았다(Friedman χ² = 6.13, p = 0.524).</p><p class="s2" style="margin-top:12px">참고: Random Forest 평균 0.7757(앙상블, 비교 대상 아님).</p></div>
+ </div>
+ <div class="ft"><span>부록</span><span>B</span></div>
+</section>
+
+<!-- 부록 C -->
+<section class="sl" data-t="0" data-sec="부록">
+ <header class="hd"><h2>결손 유형별 Macro-F1 변화</h2></header>
+ <table data-a id="t12" style="font-size:17px"></table>
+ <p class="s2" data-a style="margin-top:14px">제조·산업 5종, 결손 없음 대비. 975개 조합에서 모든 모델이 같은 결손 마스크를 받았음을 해시로 확인했다. Random Forest의 하락은 단일 트리의 약 절반이었다.</p>
+ <div class="ft"><span>부록</span><span>C</span></div>
+</section>
+
+<!-- 9 신호 재설계 -->
+<section class="sl" data-t="0" data-sec="부록">
+ <header class="hd"><h2>이득 차이 신호의 한계와 재설계</h2></header>
+ <div class="g c2" style="gap:44px">
+  <div>
+   <table data-a id="t9" style="font-size:18px">
+    <tbody>
+     <tr><td style="width:6.2em;font-weight:700">기존 문제</td><td style="text-align:left">상위 두 변수가 비슷한 정보를 담으면(반지름·둘레) m이 0에 가까워진다. p<sub>node</sub> 중앙값 27.2%, 상한 30%</td></tr>
+     <tr><td style="font-weight:700">개선 시도</td><td style="text-align:left">상관 변수 제외(Distinct gap, Correlation skip), 이득 분포(CV, Gain ratio) 등 9종</td></tr>
+     <tr><td style="font-weight:700">최종 선정</td><td style="text-align:left"><b style="color:var(--blue)">CV-Clip</b>: 상위 30% 변수 이득의 변동계수</td></tr>
+     <tr><td style="font-weight:700">선정 기준</td><td style="text-align:left">설계용 3종의 내부 검증 Macro-F1</td></tr>
+    </tbody>
+   </table>
+   <div class="g c2" data-a style="gap:12px;margin-top:16px;font-size:18px">
+    <div class="key" style="padding:12px 16px"><b>Adaptive SPS v2</b><br><span class="s2">CV-Clip 신호를 쓰는 Adaptive</span></div>
+    <div class="key" style="padding:12px 16px"><b>ASPT v2</b><br><span class="s2">v2 + Selective(α = 0.7)</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="h3" data-a>ASPT v2 − Adaptive v1 <span class="tag">평가 7종</span></div>
+   <div id="v2d" data-a style="margin-top:8px"></div>
+   <p class="s2" data-a style="margin-top:12px">깊이를 5로 고정하면 개선됐지만, 각 모델이 깊이와 최소 잎을 내부 검증으로 고르게 하자 이점이 사라졌다. ASPT v1 대비로는 −0.25%p(1승 6패, p = 0.219).</p>
+   <div class="key" data-a style="margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center"><div class="big" style="font-size:40px">0.58</div><p style="font-size:17.5px">노드 특성 11개가 Look-ahead 개선 여부를 판별하는 최고 AUC(무작위 0.5). 노드 1,786개 기준.</p></div>
+  </div>
+ </div>
+ <div class="ft"><span>부록 · RQ2</span><span>D</span></div>
+</section>
+
+<!-- 10 Seed 검증 -->
+<style>
+.mt{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.mt svg{width:100%;height:40px}
+.sl.on .mt svg{animation:popc .4s ease both;animation-delay:calc(var(--k)*25ms + .3s)}
+</style>
+<section class="sl" data-t="0" data-sec="부록">
+ <header class="hd"><h2>모델 seed 30종을 이용한 무작위성 검증</h2></header>
+ <div class="g c57" style="gap:44px">
+  <div>
+   <div class="h3" data-a><span>같은 학습 데이터, seed만 다른 트리 30개</span><span class="tag">개념도</span></div>
+   <div class="mt" id="mt" data-a></div>
+   <div data-a style="margin-top:20px"><div class="kl">CART와 시험 예측 일치</div><div style="position:relative;height:30px;background:#f1f3f7;border-radius:4px"><b class="fill" style="display:block;position:absolute;left:0;top:0;bottom:0;--w:96%;background:var(--blue3)"></b><b class="fill" style="display:block;position:absolute;left:0;top:0;bottom:0;--w:93.5%;background:var(--blue)"></b></div><div class="s2" style="display:flex;justify-content:space-between;margin-top:4px"><span>0%</span><span>93.5~96.0%</span><span>100%</span></div></div>
+   
+  </div>
+  <div>
+   <div class="key" data-a><div class="kl">전체 평가</div><div class="big">270회</div></div>
+   <div class="key" data-a style="margin-top:12px"><div class="kl">데이터셋마다 서로 다른 트리 (seed 30개 중)</div><div class="big">27~30개</div></div>
+   <div class="key" data-a style="margin-top:12px"><div class="kl">CART와 예측 일치율</div><div class="big">93.5~96.0%</div></div>
+   <p class="t" data-a style="margin-top:16px;font-size:20px">검증한 조건에서 난수 처리 오류의 증거는 없었다. <b>구조 변화에 비해 예측 변화가 작았다.</b></p>
+   <p class="note" data-a>Adaptive SPS v2, ASPT v2.</p>
+  </div>
+ </div>
+ <div class="ft"><span>부록</span><span>E</span></div>
+</section>
+
+</main>
+
+<style>
+.cbar{position:fixed;left:50%;bottom:12px;transform:translate(-50%,10px);display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 4px 18px rgb(20 30 50/.14);z-index:5;font-size:15px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+body.ui .cbar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.cbar button{border:0;background:none;font:inherit;color:var(--ink);height:38px;min-width:38px;padding:0 12px;border-radius:999px;cursor:pointer}
+.cbar button:hover{background:var(--pale)}
+.cbar .cn{color:var(--sub);padding:0 8px;font-variant-numeric:tabular-nums}
+#tm{font-variant-numeric:tabular-nums}#tm.run{color:var(--blue);font-weight:700}#tm.over{color:var(--neg);font-weight:700}
+#pace{color:var(--mute);font-size:13.5px;padding:0 6px}#pace.late{color:var(--neg)}
+.notes{position:fixed;left:50%;bottom:66px;transform:translate(-50%,16px);width:min(980px,94vw);max-height:40vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgb(20 30 50/.18);padding:16px 22px;z-index:6;opacity:0;visibility:hidden;transition:.25s}
+.notes.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.notes h4{margin:0 0 6px;font-size:14px;color:var(--sub);font-weight:600}
+.notes p{font-size:17px;line-height:1.7;margin:0}
+.ov{position:fixed;inset:0;background:color-mix(in srgb,var(--pg) 95%,transparent);z-index:7;overflow:auto;padding:28px max(4vw,16px) 90px;opacity:0;visibility:hidden;transition:.25s}
+.ov.open{opacity:1;visibility:visible}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:1240px;margin:0 auto}
+.ovg button{aspect-ratio:16/9;border:0;border-radius:8px;background:#fff;box-shadow:0 2px 10px rgb(20 30 50/.08);text-align:left;padding:12px 14px;font:inherit;cursor:pointer;position:relative;outline:3px solid transparent}
+.ovg button.cur{outline-color:var(--blue)}
+.ovg b{display:block;font-size:14px;line-height:1.35;color:var(--ink)}
+.ovg i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:3px}
+.ovg span{position:absolute;left:12px;bottom:6px;font-size:22px;font-weight:800;color:var(--ink)}
+.ovg em{position:absolute;right:12px;bottom:10px;font-style:normal;font-size:12px;color:var(--mute)}
+.hint{position:fixed;right:14px;bottom:12px;font-size:12px;color:var(--mute);z-index:4;opacity:.0;transition:opacity .3s}
+body.ui .hint{opacity:.9}
+</style>
+<div class="notes" id="notes"><h4 id="nh"></h4><p id="nt"></p></div>
+<div class="ov" id="ov"><div class="ovg" id="ovg"></div></div>
+<nav class="cbar" aria-label="발표 조작">
+ <button id="pv" aria-label="이전">‹</button><span class="cn" id="cn">1 / 14</span><button id="nx" aria-label="다음">›</button>
+ <button id="tm" title="누르면 시작·정지, 두 번 누르면 초기화 (T)">15:00</button><span id="pace"></span>
+ <button id="nb" title="N">대본</button><button id="ob" title="G">목록</button><button id="pin" title="H">고정</button>
+</nav>
+<div class="hint">← → 이동 · N 대본 · G 목록 · T 타이머 · H 막대 고정</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=(x,d=2)=>Number(x).toFixed(d);
+const sg=(v,d=2)=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(d);
+const W=fn=>{try{fn()}catch(e){console.error(e)}};
+const seg=(el,cb)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;$$('button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);b.blur()});
+const segInit=(el,items,cur)=>{el.innerHTML=items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')};
+const rf=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+document.addEventListener('input',e=>{if(e.target.type==='range')rf(e.target)});
+document.addEventListener('pointerup',e=>{if(e.target.type==='range')setTimeout(()=>e.target.blur(),0)});
+document.addEventListener('change',e=>{if(e.target.type==='range')e.target.blur()});
+/* 0 기준 차이 막대 */
+const dv=(el,ax,items,lo,hi,ticks,unit='%p',d=2)=>{const P=v=>(v-lo)/(hi-lo)*100,z=P(0);
+ el.innerHTML=items.map((x,j)=>{const a=Math.min(P(x.v),z),w=Math.abs(P(x.v)-z);const c=x.c||(x.v<0?'var(--neg)':'var(--blue)');return`<div class="dv" style="--z:${z}%;--j:${j}"><span${x.b?' style="font-weight:700"':''}>${x.n}</span><div class="ax"><b class="bar fill" style="left:${a}%;--w:${Math.max(w,.5)}%;background:${c}"></b></div><span class="v" style="color:${x.v<0?'var(--neg)':'var(--blue)'}">${x.t??sg(x.v,d)+unit}</span></div>`}).join('');
+ if(ax)ax.innerHTML=`<span></span><div>${ticks.map(t=>`<span style="left:${P(t)}%">${t>0?'+':''}${t}</span>`).join('')}</div><span></span>`};
+const hb=(el,items,lo,hi)=>{el.innerHTML=items.map((x,j)=>`<div class="hb" style="--j:${j}"><span${x.b?' style="font-weight:700"':''}>${x.n}</span><div class="tr"><div class="fill" style="--w:${Math.max(1,Math.min(100,(x.v-lo)/(hi-lo)*100))}%;background:${x.c||'var(--blue)'}"></div></div><span class="v">${x.t??x.v}</span></div>`).join('')};
+
+/* 1 표지 트리 + 이름 */
+W(()=>{const s=$('#ctree');let o='';const pos=(l,i)=>[(i+.5)/2**l*440,40+l*95];const rnd=[0,0,1,0,0,0,1];
+ for(let l=0;l<4;l++)for(let i=0;i<2**l;i++){const[x,y]=pos(l,i);if(l<3){for(const c of[0,1]){const[x2,y2]=pos(l+1,2*i+c);o+=`<path class="e" pathLength="1" style="--d:${l}" d="M${x},${y} C${x},${(y+y2)/2} ${x2},${(y+y2)/2} ${x2},${y2}" stroke="${l<2?'#2457d6':'#b8c9f6'}"/>`}}}
+ for(let l=0;l<4;l++)for(let i=0;i<2**l;i++){const[x,y]=pos(l,i);const k=2**l-1+i;o+=`<circle style="--d:${l}" cx="${x}" cy="${y}" r="${l===3?8:l===0?16:12}" fill="${l===3?'#dfe4ec':rnd[k]?'#fff':'#2457d6'}" stroke="${rnd[k]?'#2457d6':'none'}" stroke-width="4"/>`}
+ s.innerHTML=o});
+
+/* 2 경로 개념도 */
+W(()=>{const s=$('#path');const N=[[235,30,'센서 A < 3.2'],[120,120,'센서 B ≥ 1.4'],[350,120,'정상'],[60,210,'정상'],[180,210,'불량']];
+ let o='';const E=[[0,1,1],[0,2,0],[1,3,0],[1,4,1]];
+ E.forEach(([a,b,h])=>{o+=`<line x1="${N[a][0]}" y1="${N[a][1]+20}" x2="${N[b][0]}" y2="${N[b][1]-20}" stroke="${h?'#2457d6':'#d3d9e3'}" stroke-width="${h?4:2.5}"/>`});
+ N.forEach(([x,y,t],i)=>{const leaf=i>=2;const hl=i===0||i===1||i===4;o+=`<rect x="${x-(leaf?44:70)}" y="${y-20}" width="${leaf?88:140}" height="40" rx="${leaf?20:8}" fill="${i===4?'#2457d6':hl?'#eef3fe':'#fff'}" stroke="${hl?'#2457d6':'#d3d9e3'}" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${i===4?'#fff':'#161a22'}">${t}</text>`});
+ o+=`<text x="10" y="286" font-size="17" fill="#3f4754">이 제품은 <tspan font-weight="700" fill="#2457d6">A &lt; 3.2, B ≥ 1.4</tspan> 이어서 불량으로 판정</text>`;s.innerHTML=o});
+
+/* 3 XOR */
+W(()=>{const svg=$('#xor');let st=0,lx=190;const P=[[0,0,'w'],[1,1,'w'],[0,1,'b'],[1,0,'b']];const X=v=>v?280:100,Y=v=>v?100:280;
+ const draw=()=>{if(st===2&&!(lx>100&&lx<280))lx=190;const inside=lx>100&&lx<280;
+  let h=`<rect x="20" y="20" width="340" height="340" rx="8" fill="#f7f8fb" stroke="#e1e5ec"/>`;
+  if(st===2)h+=`<rect x="20" y="20" width="${lx-20}" height="170" fill="#e3ebfd"/><rect x="${lx}" y="190" width="${360-lx}" height="170" fill="#e3ebfd"/><line x1="20" x2="360" y1="190" y2="190" stroke="#2457d6" stroke-width="3.5"/>`;
+  if(st>=1)h+=`<line x1="${lx}" x2="${lx}" y1="12" y2="368" stroke="#161a22" stroke-width="3.5"/><rect class="ln" x="${lx-16}" y="12" width="32" height="356" fill="transparent"/><circle class="ln" cx="${lx}" cy="190" r="11" fill="#fff" stroke="#161a22" stroke-width="3.5"/>`;
+  for(const[a,b,c]of P)h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="26" fill="${c==='w'?'#fff':'#161a22'}" stroke="#161a22" stroke-width="3.5"/>`;
+  svg.innerHTML=h;$('#xg').textContent=st===0?'—':inside?'0.000':'분할 없음';
+  $('#xi').textContent=st===2?'0.000':'0.500';$('#xi').style.color=st===2?'var(--blue)':''};
+ seg($('#xs'),v=>{st=+v;draw()});
+ let drag=false;const mv=e=>{const r=svg.getBoundingClientRect();lx=Math.max(30,Math.min(350,(e.clientX-r.left)/r.width*380));if(st===2)lx=Math.max(110,Math.min(270,lx));draw()};
+ svg.addEventListener('pointerdown',e=>{if(st<1||!e.target.classList.contains('ln'))return;drag=true;svg.setPointerCapture(e.pointerId)});
+ svg.addEventListener('pointermove',e=>{if(drag)mv(e)});svg.addEventListener('pointerup',()=>{drag=false});draw()});
+
+/* 6 두 노드 */
+W(()=>{const N={A:[[.45,.40,.31],[.12,.09],[.10,.06],[.05]],B:[[.45,.41,.33],[.43,.37],[.30,.22],[.10]]};const G={A:[.45,.12],B:[.45,.43]};
+ const draw=()=>{const p=+$('#pm').value,a=+$('#al').value,th=a*.45;$('#pmo').textContent=f(p,2);$('#alo').textContent=f(a,2);
+  for(const k of['A','B']){const s=$('#n'+k),W0=s.clientWidth||300,H=170,ml=6,mb=24,w=W0-ml-6,h=H-mb-10;const bars=N[k];const tot=bars.reduce((t,b)=>t+b.length,0)+bars.length-1;const bw=w/tot;let x=ml,o='';const Y=v=>10+(1-v/.5)*h;
+   bars.forEach((b,j)=>{const x0=x;b.forEach(g=>{const ok=g>=th-1e-9;o+=`<rect x="${x+bw*.12}" y="${Y(g)}" width="${bw*.76}" height="${Y(0)-Y(g)}" rx="2" fill="${ok?'#2457d6':'#d6dbe4'}" style="transition:fill .3s"/>`;x+=bw});o+=`<text x="${(x0+x)/2}" y="${H-4}" text-anchor="middle" font-size="16" fill="#6b7381">x${'₁₂₃₄'[j]}</text>`;x+=bw});
+   o+=`<line x1="${ml}" x2="${ml+w}" y1="${Y(th)}" y2="${Y(th)}" stroke="#d64f36" stroke-width="2.5"/><text x="${ml+w}" y="${Y(th)-6}" text-anchor="end" font-size="16" fill="#d64f36" font-weight="700">${f(th,2)}</text><line x1="${ml}" x2="${ml+w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#161a22" opacity=".4"/>`;
+   s.innerHTML=o;const m=Math.min(1,Math.max(0,(G[k][0]-G[k][1])/(G[k][0]+1e-6)));$('#m'+k).textContent=f(m,2);$('#p'+k).textContent=f(p*(1-m)*100,1)+'%';$('#e'+k).textContent=`p = ${f(p,2)} × (1 − ${f(m,2)})`}};
+ $('#pm').addEventListener('input',draw);$('#al').addEventListener('input',draw);const ro6=new ResizeObserver(draw);ro6.observe($('#nA'));draw()});
+
+/* 7 전진 분할 */
+W(()=>{$('#stair').innerHTML=[1,2,3,4,5].map(k=>`<div><span>fold ${k}</span>${[0,1,2,3,4,5].map(i=>`<i class="${i<k?'a':i===k?'b':''}"></i>`).join('')}</div>`).join('')+`<div><span></span><span style="grid-column:2/-1;font-size:14px">연한색 학습, 진한색 시험</span></div>`});
+
+/* 9 */
+W(()=>dv($('#v2d'),null,[{n:'깊이 5 고정',v:1.28},{n:'설정 선택',v:-.29}],-.6,1.6,[]));
+W(()=>{$('#v2d').style.cssText+=';--lw:7em;--rh:60px'});
+
+/* 10 미니 트리 */
+W(()=>{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;let h='';
+ for(let k=0;k<30;k++){let o=`<line x1="20" y1="6" x2="10" y2="20" stroke="#2457d6" stroke-width="2"/><line x1="20" y1="6" x2="30" y2="20" stroke="#2457d6" stroke-width="2"/>`;
+  for(const px of[10,30])for(const d of[-5,5]){const on=r()<.75;if(on)o+=`<line x1="${px}" y1="20" x2="${px+d}" y2="34" stroke="${r()<.25?'#d64f36':'#b8c9f6'}" stroke-width="2"/>`}
+  o+=`<circle cx="20" cy="6" r="4" fill="#2457d6"/><circle cx="10" cy="20" r="3.2" fill="#2457d6"/><circle cx="30" cy="20" r="3.2" fill="#2457d6"/>`;h+=`<svg viewBox="0 0 40 40" style="--k:${k}">${o}</svg>`}
+ $('#mt').innerHTML=h});
+
+/* 11 표 20 */
+W(()=>{const R=[['루트',81,-1.19,87.6],['깊이 1',152,-.79,90.0],['깊이 2',169,0,93.5],['깊이 3 이상',141,.16,95.0],['무작위 없음',57,-.12,99.1]];
+ const sh=m=>{if(m==0)dv($('#t20'),$('#t20x'),R.map(r=>({n:`${r[0]} <span style="font-size:15px;color:var(--mute)">${r[1]}회</span>`,v:r[2]})),-1.4,.6,[-1,-.5,0,.5]);
+  else{$('#t20').innerHTML=R.map((r,j)=>`<div class="dv" style="--z:0%;--j:${j}"><span>${r[0]} <span style="font-size:15px;color:var(--mute)">${r[1]}회</span></span><div class="ax" style="background:#f1f3f7;border-radius:3px"><b class="bar fill" style="left:0;--w:${r[3]}%;background:var(--blue)"></b></div><span class="v">${f(r[3],1)}%</span></div>`).join('');$('#t20x').innerHTML=`<span></span><div><span style="left:0;transform:none">0%</span><span style="left:50%">50%</span><span style="left:100%;transform:translateX(-100%)">100%</span></div><span></span>`}};
+ seg($('#t20m'),v=>sh(+v));sh(0)});
+
+/* 절제 탐색 */
+W(()=>{const D=[['ASPT_LLDT',.7394],['LLDT',.7391],['ASPT',.7381],['Selective',.7380],['Adaptive',.7368],['SPT',.7349]];
+ dv($('#l8'),$('#l8x'),D.map(d=>({n:d[0],v:(d[1]-.7403)*100,b:d[0]==='ASPT_LLDT'||d[0]==='ASPT'})),-.7,.3,[-.6,-.4,-.2,0,.2])});
+
+/* 14 축소 */
+W(()=>{const nl=$('#snl'),g=$('#sg'),n=100;
+ const draw=()=>{const a=+nl.value,G=+g.value,b=n-a;const R=b/n*a/(a+G)+a/n*b/(b+G);
+  $('#snlo').textContent=a;$('#sgo').textContent=f(G,1);$('#rv').textContent=f(R,2);$('#rt').textContent=`원래 이득의 약 ${Math.round(R*100)}% 반영`;
+  const dots=(k,c)=>Array.from({length:Math.min(k,50)},()=>`<i style="background:${c}"></i>`).join('')+(k>50?`<span style="grid-column:1/-1;font-size:15px;color:var(--mute)">외 ${k-50}개</span>`:'');
+  $('#pl').innerHTML=dots(a,'var(--blue)');$('#pr').innerHTML=dots(b,'var(--blue3)');$('#nl').textContent=`n = ${a}`;$('#nr').textContent=`n = ${b}`;
+  $$('#shp button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===a))};
+ nl.addEventListener('input',draw);g.addEventListener('input',draw);seg($('#shp'),v=>{nl.value=v;rf(nl);draw()});draw()});
+
+/* 15 깊이 통제 */
+W(()=>{const D=[['λ-정규화',.21,-.04],['축소 이득',.34,.17],['RBC-CART',.46,.60]];const lo=-.2,hi=.8,P=v=>(v-lo)/(hi-lo)*100,z=P(0);
+ const row=(v,c,j)=>{const a=Math.min(P(v),z),w=Math.abs(P(v)-z);return`<div class="gb" style="--z:${z}%;--j:${j}"><span></span><div class="ax"><b class="bar fill" style="left:${a}%;--w:${Math.max(w,.6)}%;background:${c}"></b></div><span class="v" style="color:${v<0?'var(--neg)':'var(--blue)'}">${sg(v)}%p</span></div>`};
+ $('#dm').innerHTML=D.map((d,i)=>`<div class="gr"><div style="font-size:19px;font-weight:700">${d[0]}</div>${row(d[1],'var(--blue)',i*2)}${row(d[2],d[2]<0?'var(--neg)':'var(--blue3)',i*2+1)}</div>`).join('');
+ $('#dmx').innerHTML=`<span></span><div>${[-.2,0,.2,.4,.6].map(t=>`<span style="left:${P(t)}%">${t>0?'+':''}${t}</span>`).join('')}</div><span></span>`;
+ const S=[[.46,'4승 3패, p = 0.578'],[-.04,'6종, 한 데이터셋의 영향을 본 보조 분석']];
+ seg($('#sn'),k=>{const v=S[+k][0];$('#snv').textContent=sg(v)+'%p';$('#snv').className='big'+(v<0?' neg':'');$('#snc').textContent=S[+k][1]})});
+
+/* 16 독립 평가 */
+W(()=>{const F=[['OpenML-CC18',72,100,'#8a94a6'],['수치형·표본·클래스 조건',null,88,'#6f86c4'],['중복·관련 데이터 제외',null,76,'#4d6fd0'],['독립 평가',26,64,'#2457d6']];
+ $('#fn').innerHTML=F.map((x,i)=>`<div data-a style="--i:${i};width:${x[2]}%;background:${x[3]}"><span>${x[0]}</span>${x[1]?`<b>${x[1]}종</b>`:''}</div>`).join('');
+ const R=[['축소 이득 CART',.12,-.06,.29,0],['RBC-CART',.11,-.32,.54,0],['SPT (보조)',-.70,null,null,1]];const lo=-.9,hi=.7,P=v=>(v-lo)/(hi-lo)*100;
+ $('#fp').innerHTML=R.map(r=>`<div class="fp${r[4]?' sp':''}"><span style="font-weight:700;font-size:18px">${r[0]}</span><div class="ax"><span class="zl" style="left:${P(0)}%"></span>${r[2]!=null?`<b class="ci fill" style="left:${P(r[2])}%;--w:${P(r[3])-P(r[2])}%"></b>`:''}<b class="pt" style="left:${P(r[1])}%"></b><span class="lb" style="left:${P(r[1])}%;color:${r[1]<0?'var(--neg)':'var(--blue)'}">${sg(r[1])}%p</span></div></div>`).join('');
+ $('#fpx').innerHTML=[-.8,-.4,0,.4].map(v=>`<span style="left:${P(v)}%">${v>0?'+':''}${v}</span>`).join('')});
+
+/* 18 FNR */
+W(()=>{const F=[['CART',.971],['SPT',.985],['Adaptive',.994],['Selective',.951]];segInit($('#fnm'),F.map((x,i)=>[i,x[0]]),0);
+ $('#dots').innerHTML=Array.from({length:100},(_,i)=>`<i style="--k:${i}"></i>`).join('');
+ const sh=k=>{const v=F[k][1],m=Math.round(v*100);$$('#dots i').forEach((d,i)=>d.classList.toggle('m',i<m));$('#fnv').textContent=f(v*100,1)+'%'};seg($('#fnm'),v=>sh(+v));sh(0)});
+
+/* 부록 */
+W(()=>{const Q=[['탐색 확률을 더 높이면 CART와 달라지지 않나요?','본 실험의 탐색 확률은 선행연구 범위인 0.1·0.2·0.3 중 검증으로 골랐고, 검증은 0.1을 약 45%로 가장 많이 선택했습니다. 실제 무작위 분할 노드는 15∼21%였습니다. 0.5 이상은 추가 실험 중입니다.'],['m이 크면 왜 탐색이 줄어드나요?','m은 1위와 2위 변수의 이득 격차입니다. 격차가 크면 1위 분할이 확실하므로 무작위로 바꿀 이유가 적습니다. 그래서 p = p_max × (1 − m)으로, m이 클수록 탐색 확률이 낮아집니다.'],['정규화했는데 잎이 왜 더 많나요?','작은 자식을 만드는 분할의 점수를 낮추므로 양쪽이 고르게 나뉘는 분할을 고르게 되고, 그만큼 깊이 한도까지 더 자랍니다. 26종에서 잎 수는 CART의 1.04배였습니다. 트리 크기를 줄이는 정규화는 향후 과제입니다.'],['10종, 7종, 26종은 어떻게 다른가요?','10종 중 Wine Quality, Breast Cancer, SECOM 3종으로 설계하고 나머지 7종으로 평가했습니다. 7종의 기존 결과가 알려져 있어서, 마지막에는 설계에 쓰지 않은 26종으로 다시 평가했습니다.'],['17승이면 축소 이득 CART가 더 좋다고 봐도 되나요?','승수는 차이의 크기를 반영하지 않습니다. 평균 +0.12%p, 신뢰구간에 0이 포함되고 Holm p = 0.134여서 우위가 확인되지 않았습니다. 동등성을 검증한 것도 아닙니다.'],['Matched SPT는 실제 탐색 횟수까지 맞춘 건가요?','아닙니다. Adaptive 트리의 분할 노드 p_node 평균을 고정 확률로 쓴 것이라, 맞춘 것은 설정 확률의 평균입니다.'],['150회 평가했는데 검정 표본은 왜 10개인가요?','한 데이터셋에서 폴드와 시드를 바꾼 결과는 표본을 공유합니다. 데이터셋별로 집계한 뒤 전체는 Friedman, 두 모델은 Wilcoxon 부호 순위 검정으로 비교했습니다.'],['위쪽 분할이 해롭다는 건 인과 관계인가요?','관찰된 평균적 경향입니다. 루트가 무작위인 실행 중에도 40%는 CART보다 나았습니다. 합성 XOR에서는 위쪽을 잘 고르는 Look-ahead가 가장 크게 개선했습니다.']];
+ $('#qa').innerHTML=Q.map((q,i)=>`<button class="qa" data-a style="--i:${i}" aria-expanded="${i===0}"><b>${q[0]}</b><p>${q[1]}</p></button>`).join('');
+ $('#qa').addEventListener('click',e=>{const b=e.target.closest('.qa');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+ const T=[['CART','0.7403','3.5'],['ASPT_LLDT','0.7394','3.6'],['LLDT','0.7391','3.9'],['ASPT','0.7381','4.9'],['Selective','0.7380','5.0'],['sklearn CART','0.7380','5.0'],['Adaptive','0.7368','4.7'],['SPT','0.7349','5.4']];
+ $('#t11').innerHTML=`<thead><tr><th>단일 트리</th><th>10종 평균 Macro-F1</th><th>평균 순위</th></tr></thead><tbody>${T.map((r,i)=>`<tr class="${i?'':'hi'}"><td>${i?r[0]:'<b>'+r[0]+'</b>'}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>`;
+ const K=['CART','SPT','Adaptive','Selective','ASPT','LLDT','ASPT_LLDT','sk CART','RF'];const R=[['무작위 셀 누락',[-.057,-.055,-.054,-.057,-.056,-.056,-.056,-.054,-.029]],['변수 단절',[-.074,-.068,-.067,-.074,-.074,-.067,-.067,-.073,-.036]],['시간 구간 장애',[-.013,-.016,-.013,-.015,-.014,-.013,-.015,-.012,-.003]],['센서 포화',[-.054,-.050,-.048,-.049,-.051,-.048,-.048,-.053,-.034]],['중요 변수 고장',[-.108,-.110,-.116,-.109,-.109,-.109,-.106,-.098,-.055]],['센서 그룹 고장',[-.073,-.079,-.069,-.065,-.064,-.055,-.049,-.072,-.016]],['전체 평균',[-.065,-.064,-.063,-.064,-.064,-.061,-.061,-.062,-.032]]];
+ $('#t12').innerHTML=`<thead><tr><th>결손 유형</th>${K.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr class="${i===4?'hi':''}"><td>${i===6?'<b>'+r[0]+'</b>':r[0]}</td>${r[1].map(v=>`<td>${f(v,3).replace('-','−')}</td>`).join('')}</tr>`).join('')}</tbody>`});
+
+/* 대본 */
+const SCRIPT=["안녕하세요. 단일 의사결정나무에서 무작위 분할을 노드마다 조절하는 방법과, 분할 점수를 정규화하는 방법을 발표하겠습니다.", "제조 현장에서는 불량 판정의 근거를 엔지니어가 확인해야 합니다. 단일 트리는 어떤 센서가 어떤 기준을 넘었는지 한 경로로 보여 주고, Random Forest보다 추론이 약 19배 빠릅니다. 다만 과적합에 약해서, 단일 트리 자체의 분할 방식을 개선하는 데 집중했습니다.", "CART는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고릅니다. XOR처럼 한 변수만 보면 이득이 0인 구조에서는 첫 분할을 고를 근거가 없습니다. 선행연구의 SPS는 확률 p로 무작위 분할을 섞어 이를 완화했지만, 모든 노드에 같은 확률을 쓰고 단일 트리에서는 효과가 일관되지 않았습니다.", "연구질문은 네 가지입니다. 노드별로 탐색을 조절하면 성능과 안정성이 좋아지는지, 어떤 노드 특성이 관련되는지, 제조 데이터에서도 유효한지, 비용은 얼마나 느는지입니다. 최종 후보는 두 갈래입니다. 노드별 탐색을 하는 ASPT 계열과, 분할 점수를 정규화하는 축소 이득 CART와 RBC-CART입니다. 구성 요소를 하나씩 뺀 비교는 절제 연구로 보여 드리겠습니다.", "제안 1입니다. 노드마다 1위와 2위 변수의 이득 격차 m을 계산합니다. 탐색 확률은 p_max 곱하기 1 빼기 m입니다. 그래서 m이 크면 탐색이 줄고, m이 작으면 탐색이 늘어납니다. 노드 A는 1위 0.45, 2위 0.12로 격차가 커서 m이 0.73이고, 탐색 확률은 8%로 거의 CART처럼 동작합니다. 노드 B는 0.45와 0.43으로 거의 같아 m이 0.04, 탐색 확률은 29%입니다. Selective는 탐색할 때 최고 이득의 80% 이상인 후보만 허용합니다. 둘을 합친 것이 ASPT입니다.", "제안 2입니다. 표본 100개를 98 대 2로 나누면, 2개뿐인 쪽이 우연히 순수해서 좋은 분할처럼 보일 수 있습니다. 축소 이득은 작은 자식의 이득을 줄여서, 같은 이득이라도 50 대 50은 91%, 98 대 2는 30%만 반영합니다. 여기에 표본 편향의 추정값을 빼는 것이 RBC-CART입니다. 목적은 트리를 작게 만드는 것이 아니라, 우연히 좋아 보이는 분할을 덜 고르게 하는 것입니다.", "실험은 제조·산업 5종과 일반 분류 5종에서 층화 5폴드를 세 시드로 반복했고, SECOM은 시간 순서를 지키는 전진 분할을 썼습니다. 설정은 학습 폴드 안의 검증으로 골랐습니다. 설계에는 3종만 썼고, 최종 판단은 설계에 쓰지 않은 OpenML 26종으로 했습니다.", "주 결과입니다. 설계에 쓰지 않은 26종에서 축소 이득 CART는 17승 9패, 평균 +0.12%p였지만 Holm 보정 후 p가 0.134로 유의하지 않았습니다. RBC-CART는 12승 14패였습니다. 반면 고정 확률 SPT는 20개에서 CART보다 낮았습니다. 정규화 모델의 잎 수는 CART의 1.04배로 크기는 거의 같았고, 학습은 1.1배에서 1.4배였습니다.", "절제 연구입니다. 노드별 탐색의 구성 요소는 모두 CART와 0.1%p 안쪽이었습니다. 탐색 확률의 평균을 맞춘 고정 확률 SPT와 비교하면 차이가 사라져서, 노드별 배분 자체의 이점은 확인되지 않았습니다. 같은 예산에서 상위 후보 대신 무작위 후보를 평가한 Look-ahead와도 차이가 없었습니다.", "정규화 쪽 절제입니다. 깊이와 최소 잎을 CART와 같게 고정하면 λ-정규화의 이점은 사라지고, 축소 이득은 절반 정도가 남았습니다. RBC-CART는 Sonar 한 곳의 영향이 커서, 주 결과는 독립 26종으로 판단했습니다.", "그럼 왜 CART와 예측이 비슷할까요. 실제로 무작위 분할이 일어난 노드는 15에서 21%였고, 루트가 무작위인 트리는 10에서 15%였습니다. 그런데 무작위 분할의 65%가 깊이 4 이상에 있어 영향받는 표본이 적습니다. 반대로 루트가 무작위인 실행은 평균 1.19%p 낮았습니다. 탐색 확률을 0.5 이상으로 높인 실험은 추가로 진행 중입니다.", "합성 XOR 데이터로 효과의 조건을 확인했습니다. XOR 구조가 드러나는 3변수 조건에서는 한 단계 앞을 보는 LLDT가 CART보다 4.3%p, 불균형에서는 9.3%p 높았습니다. 위쪽 분할을 잘 고르는 게 핵심이라는 해석과 맞습니다. 잡음 변수 200개를 더하면 모든 단일 트리가 우연 수준으로 떨어졌고, 불균형까지 겹치면 모든 모델이 불량을 98% 이상 놓쳤습니다. SECOM의 실패는 이 두 조건이 겹친 결과로 볼 수 있습니다.", "제조 관점입니다. SECOM에서 단일 트리는 불량을 95% 이상 놓쳤고, 임계값을 조정해도 같았습니다. 결손 실험에서는 중요 변수가 고장 났을 때 가장 크게 떨어졌습니다. 비용은 결합 모델의 학습이 CART의 1.54배, 추론은 거의 같았습니다.", "정리하겠습니다. 노드별 탐색 조절은 CART와 SPT보다 유의하게 낫지 않았고, 무작위 분할 대부분이 깊은 노드에서 일어나 예측을 거의 바꾸지 않았습니다. 성능을 좌우한 것은 루트 근처의 선택이었습니다. 분할 점수 정규화는 CART와 같은 크기와 비용으로 26종 중 17종에서 앞섰지만 유의하지는 않았습니다. 앞으로는 더 높은 탐색 확률과 루트 근처 탐색, 루트 근처만 Look-ahead를 쓰는 혼합 전략, 트리 크기를 줄이는 정규화, 지니 외의 분할 지표를 시도하겠습니다. 감사합니다.", "질의응답용 부록입니다.", "단일 트리 8종 전체 수치입니다.", "결손 유형별 전체 수치입니다.", "이득 차이 신호의 한계와 재설계 과정입니다.", "모델 seed 30종으로 난수 처리를 검증한 결과입니다."];
+
+/* 덱 */
+W(()=>{const st=$('#stage'),S=$$('.sl',st),N=S.length,NM=14;let cur=-1;
+ S.forEach(s=>$$('[data-a]',s).forEach((e,i)=>{if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',i)}));
+ const T=S.map(s=>+s.dataset.t);const cum=[];T.reduce((a,t,i)=>(cum[i]=a+t),0);
+ const mm=t=>{const a=Math.abs(Math.round(t));return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+ const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720)*.985;st.style.setProperty('--s',s)};addEventListener('resize',fit);fit();
+ let el=0,run=false,last=0;const tb=$('#tm');
+ const paint=()=>{const left=900-el;tb.textContent=(left<0?'+':'')+mm(left);tb.classList.toggle('over',left<0);$('#pace').classList.toggle('late',cur<NM&&el>cum[cur])};
+ const tick=()=>{if(!run)return;const n=performance.now();el+=(n-last)/1000;last=n;paint();requestAnimationFrame(tick)};
+ const tog=()=>{run=!run;tb.classList.toggle('run',run);if(run){last=performance.now();requestAnimationFrame(tick)}};
+ tb.addEventListener('click',tog);tb.addEventListener('dblclick',()=>{run=false;el=0;tb.classList.remove('run');paint()});
+ const go=i=>{i=Math.max(0,Math.min(N-1,i));if(i===cur)return;const back=i<cur;S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('back',j!==i&&back)});cur=i;
+  $('#cn').textContent=i<NM?`${i+1} / ${NM}`:`부록 ${String.fromCharCode(65+i-NM)}`;$('#pace').textContent=i<NM?`목표 ${mm(cum[i])} · ${T[i]}초`:'';
+  $('#nh').textContent=`${i<NM?i+1+'장':'부록'} · ${i===0?'표지':($('h2',S[i])||{}).textContent}${i<NM?' · '+T[i]+'초':''}`;$('#nt').textContent=SCRIPT[i]||'';
+  $$('#ovg button').forEach((b,j)=>b.classList.toggle('cur',j===i));paint();try{history.replaceState(null,'','#s'+(i+1))}catch(e){}};
+ $('#ovg').innerHTML=S.map((s,i)=>`<button data-go="${i}"><b>${i===0?'표지':($('h2',s)||{}).textContent}</b><i>${s.dataset.sec}</i><span>${i<NM?i+1:String.fromCharCode(65+i-NM)}</span>${i<NM?`<em>${T[i]}초</em>`:''}</button>`).join('');
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);$('#ov').classList.remove('open')}});
+ $('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
+ $('#nb').onclick=()=>$('#notes').classList.toggle('open');$('#ob').onclick=()=>$('#ov').classList.toggle('open');
+ let pinned=false,ht;const showUI=()=>{document.body.classList.add('ui');clearTimeout(ht);if(!pinned)ht=setTimeout(()=>{if(!pinned&&!$('#notes').classList.contains('open'))document.body.classList.remove('ui')},1800)};
+ const pin=()=>{pinned=!pinned;$('#pin').textContent=pinned?'숨기기':'고정';pinned?document.body.classList.add('ui'):showUI()};$('#pin').onclick=pin;
+ addEventListener('mousemove',e=>{if(e.clientY>innerHeight-110)showUI()});
+ document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;const k=e.key;
+  if(e.target.matches('input[type=range]')&&(k==='ArrowLeft'||k==='ArrowRight')){e.target.blur()}
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(NM-1);else if(k==='n'||k==='N'){$('#notes').classList.toggle('open');showUI()}else if(k==='g'||k==='G')$('#ov').classList.toggle('open');else if(k==='t'||k==='T'){tog();showUI()}else if(k==='h'||k==='H')pin();else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(err){}}else if(k==='Escape'){$('#ov').classList.remove('open');$('#notes').classList.remove('open')}});
+ let sx=null;st.addEventListener('pointerdown',e=>{if(e.target.closest('input,button,svg,[contenteditable],.qa'))return;sx=e.clientX});st.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>60)go(cur+(d<0?1:-1))});
+ $$('input[type=range]').forEach(rf);
+ const h=parseInt((location.hash||'').replace('#s',''));go(h>0&&h<=N?h-1:0);showUI();
+});
+}
+</script>
+</body>
+</html>
