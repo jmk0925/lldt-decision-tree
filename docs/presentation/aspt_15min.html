@@ -316,7 +316,7 @@ tr.hi td{background:var(--pale)}
   <div class="g c2" style="gap:22px;align-content:start">
    <div data-a><div class="h3">제조·산업 5종</div><div class="dl"><div>SECOM<span>불량 6.6%</span></div><div>Wine Quality<span>37.4%</span></div><div>Steel Plates<span>7클래스</span></div><div>Seismic Bumps<span>6.6%</span></div><div>Hydraulic<span>49.0%</span></div></div></div>
    <div data-a><div class="h3">일반 분류 5종</div><div class="dl"><div>Breast Cancer<span>37.3%</span></div><div>Ionosphere<span>35.9%</span></div><div>Sonar<span>46.6%</span></div><div>QSAR Biodeg.<span>33.7%</span></div><div>Diabetic Ret.<span>53.1%</span></div></div></div>
-   <p class="s2" data-a style="grid-column:1/-1">설계는 Wine, Breast Cancer, SECOM 3종에서만 하고 나머지 7종은 평가에 썼다. 마지막에는 설계에 쓰지 않은 OpenML 26종으로 다시 평가했다. 효과가 나타나는 조건은 합성 XOR 4조건으로 확인했다.</p>
+   <p class="s2" data-a style="grid-column:1/-1">설계는 Wine, Breast Cancer, SECOM 3종에서만 하고 나머지 7종은 평가에 썼다. 마지막에는 설계에 쓰지 않은 OpenML 26종으로 다시 평가했다.</p>
   </div>
   <div>
    <div data-a><div class="h3">9종: 층화 5폴드 × 시드 3 = 15회</div>
@@ -359,9 +359,9 @@ tr.hi td{background:var(--pale)}
    <div class="dvx" style="grid-template-columns:8.6em 1fr;gap:14px"><span></span><div id="fpx"></div></div>
    <table id="s16t" style="margin-top:12px;font-size:17px">
     <thead><tr><th>모델</th><th>평균</th><th>차이</th><th>승–패</th><th>Holm p</th><th>잎 수</th><th>학습</th></tr></thead>
-    <tbody><tr class="hi"><td><b>축소 이득 CART</b></td><td>0.7341</td><td>+0.12%p</td><td>17–9</td><td>0.134</td><td>1.04배</td><td>1.09배</td></tr>
-    <tr class="hi"><td><b>RBC-CART</b></td><td>0.7339</td><td>+0.11%p</td><td>12–14</td><td>0.708</td><td>1.04배</td><td>1.38배</td></tr>
-    <tr><td>SPT <span style="color:var(--mute);font-size:14px">보조</span></td><td>0.7259</td><td style="color:var(--neg);font-weight:700">−0.70%p</td><td>6–20</td><td>0.011<span style="font-size:13px"> (보정 전)</span></td><td>1.01배</td><td>—</td></tr></tbody>
+    <tbody><tr class="hi"><td><b>축소 이득 CART</b></td><td>0.7341</td><td>+0.12%p</td><td>17–9</td><td>0.134</td><td>1.04배</td><td>1.10배</td></tr>
+    <tr class="hi"><td><b>RBC-CART</b></td><td>0.7339</td><td>+0.11%p</td><td>12–14</td><td>0.708</td><td>1.15배</td><td>1.40배</td></tr>
+    <tr><td>SPT <span style="color:var(--mute);font-size:14px">보조</span></td><td>0.7259</td><td style="color:var(--neg);font-weight:700">−0.70%p</td><td>6–20</td><td>0.011<span style="font-size:13px"> (보정 전)</span></td><td>1.08배</td><td>—</td></tr></tbody>
    </table>
   </div>
  </div>
@@ -426,7 +426,7 @@ tr.hi td{background:var(--pale)}
 </section>
 
 <!-- 11 트리 구조 -->
-<section class="sl" data-t="45" data-sec="결과 해석">
+<section class="sl" data-t="75" data-sec="결과 해석">
  <header class="hd"><h2>왜 CART와 예측이 비슷한가</h2></header>
  <div class="g" style="grid-template-columns:4.3fr 7.7fr;gap:36px">
   <div>
@@ -438,50 +438,24 @@ tr.hi td{background:var(--pale)}
    <div data-a style="margin-top:14px;display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center">
     <svg viewBox="0 0 120 120" style="width:130px;height:130px"><circle cx="60" cy="60" r="46" fill="none" stroke="#e8ecf2" stroke-width="18"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--blue)" stroke-width="18" pathLength="100" stroke-dasharray="65 100" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-size="24" font-weight="800" fill="#161a22">65%</text></svg>
     <p style="font-size:18.5px">무작위 분할의 <b style="color:var(--blue)">65%가 깊이 4 이상</b>. 표본이 적어 예측을 거의 바꾸지 않는다. 그래서 구조는 절반이 달라도 예측은 92∼94% 같다.</p></div>
+   <div class="key" data-a style="margin-top:16px;padding:12px 14px;background:#f4f5f8">
+    <div class="kl">탐색 확률을 0.5 · 0.7 · 1.0으로 높이면 <br>(CART 대비, 평가 7종, 모두 CART보다 낮음)</div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:16.5px;margin-top:4px">
+     <span>전체 후보에서 무작위</span><b style="color:var(--neg)">−3.7 · −6.3 · −15.5%p</b>
+     <span>최고 이득 근처 후보만</span><b style="color:var(--neg)">−0.9 · −0.6 · −0.6%p</b>
+    </div>
+    <p class="note" style="margin-top:6px">실제 무작위 분할 노드 49∼100%. 탐색이 약해서 비슷했던 것이 아니라, 탐색을 늘리면 더 낮아졌다.</p>
+   </div>
   </div>
   <div data-a>
    <div class="h3"><span>실행별 가장 얕은 무작위 분할 위치</span><div class="seg" id="t20m"><button data-v="0" aria-pressed="true">CART 대비 차이</button><button data-v="1">예측 일치율</button></div></div>
    <div id="t20" style="--lw:10.5em;--rh:56px;margin-top:4px"></div>
    <div id="t20x" class="dvx" style="--lw:10.5em"></div>
    <p class="note">확률적 모델 4종 600회. 관찰된 평균적 경향이며 인과관계를 직접 검증한 것은 아니다.</p>
-   <p class="s2" style="margin-top:8px">탐색이 루트 근처에서 일어나면 예측이 크게 바뀌고 평균적으로 손해였다. 탐색 확률 0.5 이상은 <b>추가 실험 중</b>이다.</p>
+   <p class="s2" style="margin-top:8px">탐색이 루트 근처에서 일어나면 예측이 크게 바뀌고 평균적으로 손해였다.</p>
   </div>
  </div>
  <div class="ft"><span>결과 해석</span><span>11</span></div>
-</section>
-
-<!-- S 합성 XOR -->
-<style>
-#syt td,#syt th{padding:9px 6px}
-#syt td.p{color:var(--blue);font-weight:700}#syt td.n{color:var(--neg)}
-</style>
-<section class="sl" data-t="70" data-sec="결과 해석">
- <header class="hd"><h2>합성 XOR 데이터로 본 효과의 조건</h2></header>
- <div class="g" style="grid-template-columns:7.2fr 4.8fr;gap:36px">
-  <div data-a>
-   <div class="h3"><span>CART 대비 시험 Macro-F1 차이(%p)</span><span class="tag">조건별 15회 평균</span></div>
-   <table id="syt" style="font-size:18px">
-    <thead><tr><th></th><th>기본<br><span style="font-weight:400">균형 · 3변수</span></th><th>불균형<br><span style="font-weight:400">양성 6.6%</span></th><th>고차원<br><span style="font-weight:400">잡음 200개</span></th><th>SECOM 유사<br><span style="font-weight:400">둘 다</span></th></tr></thead>
-    <tbody>
-     <tr><td style="color:var(--sub)">CART 점수</td><td>0.830</td><td>0.782</td><td>0.479</td><td>0.491</td></tr>
-     <tr><td>SPT</td><td class="p">+0.6</td><td class="p">+4.0</td><td class="p">+0.8</td><td class="n">−0.3</td></tr>
-     <tr><td>Adaptive</td><td class="p">+2.5</td><td class="n">−1.5</td><td class="p">+1.2</td><td class="n">−0.7</td></tr>
-     <tr class="hi"><td><b>LLDT</b></td><td class="p">+4.3</td><td class="p">+9.3</td><td class="p">+0.5</td><td class="n">−0.5</td></tr>
-     <tr><td>축소 이득</td><td class="n">−1.3</td><td class="n">−2.7</td><td class="p">+0.7</td><td class="n">−0.5</td></tr>
-     <tr><td>RBC-CART</td><td class="n">−0.3</td><td class="p">+0.9</td><td class="p">+1.5</td><td class="n">−0.2</td></tr>
-     <tr><td style="color:var(--sub)">RF (참고)</td><td class="p">+5.4</td><td class="p">+3.6</td><td class="p">+4.0</td><td class="n">−0.8</td></tr>
-     <tr><td style="color:var(--sub)">CART FNR</td><td>0.15</td><td>0.48</td><td>0.50</td><td style="color:var(--neg);font-weight:700">0.98</td></tr>
-    </tbody>
-   </table>
-   <p class="note">표본 2,000개, 라벨 10% 반전. 층화 5폴드 × 시드 3. 기술 통계로만 해석한다.</p>
-  </div>
-  <div>
-   <div class="key" data-a><div class="kl">XOR 구조가 보이면</div><p style="font-size:19px">한 단계 앞을 보는 <b style="color:var(--blue)">LLDT가 가장 크게 개선</b>(+4.3, +9.3%p). 위쪽 분할을 잘 고르는 것이 핵심이라는 해석과 맞는다.</p></div>
-   <div class="key" data-a style="margin-top:12px;background:#f4f5f8"><div class="kl">잡음 변수가 많으면</div><p style="font-size:19px">모든 단일 트리가 우연 수준(≈0.48)으로 떨어졌다.</p></div>
-   <div class="key" data-a style="margin-top:12px;background:var(--negp)"><div class="kl">고차원 + 불균형</div><p style="font-size:19px">모든 모델이 불량을 98% 이상 놓쳤다. SECOM의 실패는 <b style="color:var(--neg)">두 조건이 겹친 결과</b>로 해석된다.</p></div>
-  </div>
- </div>
- <div class="ft"><span>결과 해석</span><span>12</span></div>
 </section>
 
 <!-- 18 제조 -->
@@ -516,7 +490,7 @@ tr.hi td{background:var(--pale)}
    <p class="s2" style="margin-top:12px">단일 트리 8종의 결손 반응은 비슷했다(Friedman p = 0.579). 유형별 값은 부록 C.</p>
   </div>
  </div>
- <div class="ft"><span>제조 적용 · RQ3 · RQ4</span><span>13</span></div>
+ <div class="ft"><span>제조 적용 · RQ3 · RQ4</span><span>12</span></div>
 </section>
 
 <!-- C 결론 -->
@@ -531,14 +505,14 @@ tr.hi td{background:var(--pale)}
  <div class="g" style="grid-template-columns:7fr 5fr;gap:40px">
   <div>
    <div class="cl" data-a><b class="n">1</b><p>노드별 탐색 조절은 CART·SPT보다 유의하게 낫지 않았다. 실제 무작위 분할의 대부분이 <b style="color:var(--blue)">깊은 노드</b>에서 일어나 예측을 거의 바꾸지 않았다.</p></div>
-   <div class="cl" data-a><b class="n">2</b><p>성능을 좌우한 것은 <b style="color:var(--blue)">루트 근처의 선택</b>이었다. 루트가 무작위면 평균 −1.19%p, XOR에서는 Look-ahead가 +4∼9%p.</p></div>
+   <div class="cl" data-a><b class="n">2</b><p>성능을 좌우한 것은 <b style="color:var(--blue)">루트 근처의 선택</b>이었다. 루트가 무작위면 평균 −1.19%p, 탐색 확률을 0.5 이상으로 높이면 더 낮아졌다.</p></div>
    <div class="cl" data-a><b class="n">3</b><p>분할 점수 정규화는 SPT의 손해 없이 CART와 같은 크기·추론 비용으로 26종 중 17종에서 앞섰지만(+0.12%p), <b style="color:var(--blue)">유의하지는 않았다</b>.</p></div>
-   <p class="s2" data-a style="margin-top:14px"><b style="color:var(--sub)">한계</b> · 탐색 확률 0.3 이하만 검증 · 정규화가 트리 크기를 줄이지 못함 · SECOM 불량 탐지 미해결</p>
+   <p class="s2" data-a style="margin-top:14px"><b style="color:var(--sub)">한계</b> · 정규화가 트리 크기를 줄이지 못함 · SECOM 불량 탐지 미해결</p>
   </div>
   <div data-a>
    <div class="h3">향후 연구</div>
    <ul class="fw" style="margin:0;padding-left:1.1em;font-size:19px;line-height:1.6">
-    <li>탐색 확률 0.5 이상, 탐색 위치를 루트 근처로 제한</li>
+    <li>탐색 확률이 아니라 위치를 제한(루트 근처 후보를 검증으로 채택)</li>
     <li>루트 근처는 Look-ahead, 아래쪽은 탐욕적 분할(혼합 전략, SPLIT [2])</li>
     <li>잎 수·깊이를 직접 줄이는 트리형 정규화</li>
     <li>지니 외 분할 지표(엔트로피, Hellinger 거리)와 노드별 혼합</li>
@@ -546,7 +520,7 @@ tr.hi td{background:var(--pale)}
    <p data-a style="margin-top:30px;font-size:26px;font-weight:800">감사합니다</p>
   </div>
  </div>
- <div class="ft"><span>[2] V. Babbar, H. McTavish, C. Rudin, M. Seltzer, ICML 2025</span><span>14</span></div>
+ <div class="ft"><span>[2] V. Babbar, H. McTavish, C. Rudin, M. Seltzer, ICML 2025</span><span>13</span></div>
 </section>
 
 <!-- 부록 A -->
@@ -664,7 +638,7 @@ body.ui .hint{opacity:.9}
 <div class="notes" id="notes"><h4 id="nh"></h4><p id="nt"></p></div>
 <div class="ov" id="ov"><div class="ovg" id="ovg"></div></div>
 <nav class="cbar" aria-label="발표 조작">
- <button id="pv" aria-label="이전">‹</button><span class="cn" id="cn">1 / 14</span><button id="nx" aria-label="다음">›</button>
+ <button id="pv" aria-label="이전">‹</button><span class="cn" id="cn">1 / 13</span><button id="nx" aria-label="다음">›</button>
  <button id="tm" title="누르면 시작·정지, 두 번 누르면 초기화 (T)">15:00</button><span id="pace"></span>
  <button id="nb" title="N">대본</button><button id="ob" title="G">목록</button><button id="pin" title="H">고정</button>
 </nav>
@@ -778,7 +752,7 @@ W(()=>{const F=[['CART',.971],['SPT',.985],['Adaptive',.994],['Selective',.951]]
  const sh=k=>{const v=F[k][1],m=Math.round(v*100);$$('#dots i').forEach((d,i)=>d.classList.toggle('m',i<m));$('#fnv').textContent=f(v*100,1)+'%'};seg($('#fnm'),v=>sh(+v));sh(0)});
 
 /* 부록 */
-W(()=>{const Q=[['탐색 확률을 더 높이면 CART와 달라지지 않나요?','본 실험의 탐색 확률은 선행연구 범위인 0.1·0.2·0.3 중 검증으로 골랐고, 검증은 0.1을 약 45%로 가장 많이 선택했습니다. 실제 무작위 분할 노드는 15∼21%였습니다. 0.5 이상은 추가 실험 중입니다.'],['m이 크면 왜 탐색이 줄어드나요?','m은 1위와 2위 변수의 이득 격차입니다. 격차가 크면 1위 분할이 확실하므로 무작위로 바꿀 이유가 적습니다. 그래서 p = p_max × (1 − m)으로, m이 클수록 탐색 확률이 낮아집니다.'],['정규화했는데 잎이 왜 더 많나요?','작은 자식을 만드는 분할의 점수를 낮추므로 양쪽이 고르게 나뉘는 분할을 고르게 되고, 그만큼 깊이 한도까지 더 자랍니다. 26종에서 잎 수는 CART의 1.04배였습니다. 트리 크기를 줄이는 정규화는 향후 과제입니다.'],['10종, 7종, 26종은 어떻게 다른가요?','10종 중 Wine Quality, Breast Cancer, SECOM 3종으로 설계하고 나머지 7종으로 평가했습니다. 7종의 기존 결과가 알려져 있어서, 마지막에는 설계에 쓰지 않은 26종으로 다시 평가했습니다.'],['17승이면 축소 이득 CART가 더 좋다고 봐도 되나요?','승수는 차이의 크기를 반영하지 않습니다. 평균 +0.12%p, 신뢰구간에 0이 포함되고 Holm p = 0.134여서 우위가 확인되지 않았습니다. 동등성을 검증한 것도 아닙니다.'],['Matched SPT는 실제 탐색 횟수까지 맞춘 건가요?','아닙니다. Adaptive 트리의 분할 노드 p_node 평균을 고정 확률로 쓴 것이라, 맞춘 것은 설정 확률의 평균입니다.'],['150회 평가했는데 검정 표본은 왜 10개인가요?','한 데이터셋에서 폴드와 시드를 바꾼 결과는 표본을 공유합니다. 데이터셋별로 집계한 뒤 전체는 Friedman, 두 모델은 Wilcoxon 부호 순위 검정으로 비교했습니다.'],['위쪽 분할이 해롭다는 건 인과 관계인가요?','관찰된 평균적 경향입니다. 루트가 무작위인 실행 중에도 40%는 CART보다 나았습니다. 합성 XOR에서는 위쪽을 잘 고르는 Look-ahead가 가장 크게 개선했습니다.']];
+W(()=>{const Q=[['탐색 확률을 더 높이면 CART와 달라지지 않나요?','본 실험의 탐색 확률은 선행연구 범위인 0.1·0.2·0.3 중 검증으로 골랐고, 검증은 0.1을 약 45%로 가장 많이 선택했습니다. 실제 무작위 분할 노드는 15∼21%였습니다. 확률을 0.5·0.7·1.0으로 고정하면 무작위 분할 노드가 49∼100%로 늘었지만, 전체 후보에서 고르면 CART보다 3.7∼15.5%p, 최고 이득 근처 후보에서 고르면 0.6∼0.9%p 낮았습니다. 탐색을 늘린다고 나아지지 않았습니다.'],['m이 크면 왜 탐색이 줄어드나요?','m은 1위와 2위 변수의 이득 격차입니다. 격차가 크면 1위 분할이 확실하므로 무작위로 바꿀 이유가 적습니다. 그래서 p = p_max × (1 − m)으로, m이 클수록 탐색 확률이 낮아집니다.'],['정규화했는데 잎이 왜 더 많나요?','작은 자식을 만드는 분할의 점수를 낮추므로 양쪽이 고르게 나뉘는 분할을 고르게 되고, 그만큼 깊이 한도까지 더 자랍니다. 26종에서 잎 수는 CART의 1.04∼1.15배였습니다. 트리 크기를 줄이는 정규화는 향후 과제입니다.'],['10종, 7종, 26종은 어떻게 다른가요?','10종 중 Wine Quality, Breast Cancer, SECOM 3종으로 설계하고 나머지 7종으로 평가했습니다. 7종의 기존 결과가 알려져 있어서, 마지막에는 설계에 쓰지 않은 26종으로 다시 평가했습니다.'],['17승이면 축소 이득 CART가 더 좋다고 봐도 되나요?','승수는 차이의 크기를 반영하지 않습니다. 평균 +0.12%p, 신뢰구간에 0이 포함되고 Holm p = 0.134여서 우위가 확인되지 않았습니다. 동등성을 검증한 것도 아닙니다.'],['Matched SPT는 실제 탐색 횟수까지 맞춘 건가요?','아닙니다. Adaptive 트리의 분할 노드 p_node 평균을 고정 확률로 쓴 것이라, 맞춘 것은 설정 확률의 평균입니다.'],['150회 평가했는데 검정 표본은 왜 10개인가요?','한 데이터셋에서 폴드와 시드를 바꾼 결과는 표본을 공유합니다. 데이터셋별로 집계한 뒤 전체는 Friedman, 두 모델은 Wilcoxon 부호 순위 검정으로 비교했습니다.'],['위쪽 분할이 해롭다는 건 인과 관계인가요?','관찰된 평균적 경향입니다. 루트가 무작위인 실행 중에도 40%는 CART보다 나았습니다. 탐색 확률을 높여 루트 근처 무작위 분할이 늘면 성능이 더 낮아진 것과도 방향이 같습니다.']];
  $('#qa').innerHTML=Q.map((q,i)=>`<button class="qa" data-a style="--i:${i}" aria-expanded="${i===0}"><b>${q[0]}</b><p>${q[1]}</p></button>`).join('');
  $('#qa').addEventListener('click',e=>{const b=e.target.closest('.qa');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
  const T=[['CART','0.7403','3.5'],['ASPT_LLDT','0.7394','3.6'],['LLDT','0.7391','3.9'],['ASPT','0.7381','4.9'],['Selective','0.7380','5.0'],['sklearn CART','0.7380','5.0'],['Adaptive','0.7368','4.7'],['SPT','0.7349','5.4']];
@@ -787,10 +761,10 @@ W(()=>{const Q=[['탐색 확률을 더 높이면 CART와 달라지지 않나요?
  $('#t12').innerHTML=`<thead><tr><th>결손 유형</th>${K.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr class="${i===4?'hi':''}"><td>${i===6?'<b>'+r[0]+'</b>':r[0]}</td>${r[1].map(v=>`<td>${f(v,3).replace('-','−')}</td>`).join('')}</tr>`).join('')}</tbody>`});
 
 /* 대본 */
-const SCRIPT=["안녕하세요. 단일 의사결정나무에서 무작위 분할을 노드마다 조절하는 방법과, 분할 점수를 정규화하는 방법을 발표하겠습니다.", "제조 현장에서는 불량 판정의 근거를 엔지니어가 확인해야 합니다. 단일 트리는 어떤 센서가 어떤 기준을 넘었는지 한 경로로 보여 주고, Random Forest보다 추론이 약 19배 빠릅니다. 다만 과적합에 약해서, 단일 트리 자체의 분할 방식을 개선하는 데 집중했습니다.", "CART는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고릅니다. XOR처럼 한 변수만 보면 이득이 0인 구조에서는 첫 분할을 고를 근거가 없습니다. 선행연구의 SPS는 확률 p로 무작위 분할을 섞어 이를 완화했지만, 모든 노드에 같은 확률을 쓰고 단일 트리에서는 효과가 일관되지 않았습니다.", "연구질문은 네 가지입니다. 노드별로 탐색을 조절하면 성능과 안정성이 좋아지는지, 어떤 노드 특성이 관련되는지, 제조 데이터에서도 유효한지, 비용은 얼마나 느는지입니다. 최종 후보는 두 갈래입니다. 노드별 탐색을 하는 ASPT 계열과, 분할 점수를 정규화하는 축소 이득 CART와 RBC-CART입니다. 구성 요소를 하나씩 뺀 비교는 절제 연구로 보여 드리겠습니다.", "제안 1입니다. 노드마다 1위와 2위 변수의 이득 격차 m을 계산합니다. 탐색 확률은 p_max 곱하기 1 빼기 m입니다. 그래서 m이 크면 탐색이 줄고, m이 작으면 탐색이 늘어납니다. 노드 A는 1위 0.45, 2위 0.12로 격차가 커서 m이 0.73이고, 탐색 확률은 8%로 거의 CART처럼 동작합니다. 노드 B는 0.45와 0.43으로 거의 같아 m이 0.04, 탐색 확률은 29%입니다. Selective는 탐색할 때 최고 이득의 80% 이상인 후보만 허용합니다. 둘을 합친 것이 ASPT입니다.", "제안 2입니다. 표본 100개를 98 대 2로 나누면, 2개뿐인 쪽이 우연히 순수해서 좋은 분할처럼 보일 수 있습니다. 축소 이득은 작은 자식의 이득을 줄여서, 같은 이득이라도 50 대 50은 91%, 98 대 2는 30%만 반영합니다. 여기에 표본 편향의 추정값을 빼는 것이 RBC-CART입니다. 목적은 트리를 작게 만드는 것이 아니라, 우연히 좋아 보이는 분할을 덜 고르게 하는 것입니다.", "실험은 제조·산업 5종과 일반 분류 5종에서 층화 5폴드를 세 시드로 반복했고, SECOM은 시간 순서를 지키는 전진 분할을 썼습니다. 설정은 학습 폴드 안의 검증으로 골랐습니다. 설계에는 3종만 썼고, 최종 판단은 설계에 쓰지 않은 OpenML 26종으로 했습니다.", "주 결과입니다. 설계에 쓰지 않은 26종에서 축소 이득 CART는 17승 9패, 평균 +0.12%p였지만 Holm 보정 후 p가 0.134로 유의하지 않았습니다. RBC-CART는 12승 14패였습니다. 반면 고정 확률 SPT는 20개에서 CART보다 낮았습니다. 정규화 모델의 잎 수는 CART의 1.04배로 크기는 거의 같았고, 학습은 1.1배에서 1.4배였습니다.", "절제 연구입니다. 노드별 탐색의 구성 요소는 모두 CART와 0.1%p 안쪽이었습니다. 탐색 확률의 평균을 맞춘 고정 확률 SPT와 비교하면 차이가 사라져서, 노드별 배분 자체의 이점은 확인되지 않았습니다. 같은 예산에서 상위 후보 대신 무작위 후보를 평가한 Look-ahead와도 차이가 없었습니다.", "정규화 쪽 절제입니다. 깊이와 최소 잎을 CART와 같게 고정하면 λ-정규화의 이점은 사라지고, 축소 이득은 절반 정도가 남았습니다. RBC-CART는 Sonar 한 곳의 영향이 커서, 주 결과는 독립 26종으로 판단했습니다.", "그럼 왜 CART와 예측이 비슷할까요. 실제로 무작위 분할이 일어난 노드는 15에서 21%였고, 루트가 무작위인 트리는 10에서 15%였습니다. 그런데 무작위 분할의 65%가 깊이 4 이상에 있어 영향받는 표본이 적습니다. 반대로 루트가 무작위인 실행은 평균 1.19%p 낮았습니다. 탐색 확률을 0.5 이상으로 높인 실험은 추가로 진행 중입니다.", "합성 XOR 데이터로 효과의 조건을 확인했습니다. XOR 구조가 드러나는 3변수 조건에서는 한 단계 앞을 보는 LLDT가 CART보다 4.3%p, 불균형에서는 9.3%p 높았습니다. 위쪽 분할을 잘 고르는 게 핵심이라는 해석과 맞습니다. 잡음 변수 200개를 더하면 모든 단일 트리가 우연 수준으로 떨어졌고, 불균형까지 겹치면 모든 모델이 불량을 98% 이상 놓쳤습니다. SECOM의 실패는 이 두 조건이 겹친 결과로 볼 수 있습니다.", "제조 관점입니다. SECOM에서 단일 트리는 불량을 95% 이상 놓쳤고, 임계값을 조정해도 같았습니다. 결손 실험에서는 중요 변수가 고장 났을 때 가장 크게 떨어졌습니다. 비용은 결합 모델의 학습이 CART의 1.54배, 추론은 거의 같았습니다.", "정리하겠습니다. 노드별 탐색 조절은 CART와 SPT보다 유의하게 낫지 않았고, 무작위 분할 대부분이 깊은 노드에서 일어나 예측을 거의 바꾸지 않았습니다. 성능을 좌우한 것은 루트 근처의 선택이었습니다. 분할 점수 정규화는 CART와 같은 크기와 비용으로 26종 중 17종에서 앞섰지만 유의하지는 않았습니다. 앞으로는 더 높은 탐색 확률과 루트 근처 탐색, 루트 근처만 Look-ahead를 쓰는 혼합 전략, 트리 크기를 줄이는 정규화, 지니 외의 분할 지표를 시도하겠습니다. 감사합니다.", "질의응답용 부록입니다.", "단일 트리 8종 전체 수치입니다.", "결손 유형별 전체 수치입니다.", "이득 차이 신호의 한계와 재설계 과정입니다.", "모델 seed 30종으로 난수 처리를 검증한 결과입니다."];
+const SCRIPT=["안녕하세요. 단일 의사결정나무에서 무작위 분할을 노드마다 조절하는 방법과, 분할 점수를 정규화하는 방법을 발표하겠습니다.", "제조 현장에서는 불량 판정의 근거를 엔지니어가 확인해야 합니다. 단일 트리는 어떤 센서가 어떤 기준을 넘었는지 한 경로로 보여 주고, Random Forest보다 추론이 약 19배 빠릅니다. 다만 과적합에 약해서, 단일 트리 자체의 분할 방식을 개선하는 데 집중했습니다.", "CART는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고릅니다. XOR처럼 한 변수만 보면 이득이 0인 구조에서는 첫 분할을 고를 근거가 없습니다. 선행연구의 SPS는 확률 p로 무작위 분할을 섞어 이를 완화했지만, 모든 노드에 같은 확률을 쓰고 단일 트리에서는 효과가 일관되지 않았습니다.", "연구질문은 네 가지입니다. 노드별로 탐색을 조절하면 성능과 안정성이 좋아지는지, 어떤 노드 특성이 관련되는지, 제조 데이터에서도 유효한지, 비용은 얼마나 느는지입니다. 최종 후보는 두 갈래입니다. 노드별 탐색을 하는 ASPT 계열과, 분할 점수를 정규화하는 축소 이득 CART와 RBC-CART입니다. 구성 요소를 하나씩 뺀 비교는 절제 연구로 보여 드리겠습니다.", "제안 1입니다. 노드마다 1위와 2위 변수의 이득 격차 m을 계산합니다. 탐색 확률은 p_max 곱하기 1 빼기 m입니다. 그래서 m이 크면 탐색이 줄고, m이 작으면 탐색이 늘어납니다. 노드 A는 1위 0.45, 2위 0.12로 격차가 커서 m이 0.73이고, 탐색 확률은 8%로 거의 CART처럼 동작합니다. 노드 B는 0.45와 0.43으로 거의 같아 m이 0.04, 탐색 확률은 29%입니다. Selective는 탐색할 때 최고 이득의 80% 이상인 후보만 허용합니다. 둘을 합친 것이 ASPT입니다.", "제안 2입니다. 표본 100개를 98 대 2로 나누면, 2개뿐인 쪽이 우연히 순수해서 좋은 분할처럼 보일 수 있습니다. 축소 이득은 작은 자식의 이득을 줄여서, 같은 이득이라도 50 대 50은 91%, 98 대 2는 30%만 반영합니다. 여기에 표본 편향의 추정값을 빼는 것이 RBC-CART입니다. 목적은 트리를 작게 만드는 것이 아니라, 우연히 좋아 보이는 분할을 덜 고르게 하는 것입니다.", "실험은 제조·산업 5종과 일반 분류 5종에서 층화 5폴드를 세 시드로 반복했고, SECOM은 시간 순서를 지키는 전진 분할을 썼습니다. 설정은 학습 폴드 안의 검증으로 골랐습니다. 설계에는 3종만 썼고, 최종 판단은 설계에 쓰지 않은 OpenML 26종으로 했습니다.", "주 결과입니다. 설계에 쓰지 않은 26종에서 축소 이득 CART는 17승 9패, 평균 +0.12%p였지만 Holm 보정 후 p가 0.134로 유의하지 않았습니다. RBC-CART는 12승 14패였습니다. 반면 고정 확률 SPT는 20개에서 CART보다 낮았습니다. 잎 수는 축소 이득 CART가 1.04배, RBC-CART가 1.15배였고, 학습은 1.1배에서 1.4배였습니다.", "절제 연구입니다. 노드별 탐색의 구성 요소는 모두 CART와 0.1%p 안쪽이었습니다. 탐색 확률의 평균을 맞춘 고정 확률 SPT와 비교하면 차이가 사라져서, 노드별 배분 자체의 이점은 확인되지 않았습니다. 같은 예산에서 상위 후보 대신 무작위 후보를 평가한 Look-ahead와도 차이가 없었습니다.", "정규화 쪽 절제입니다. 깊이와 최소 잎을 CART와 같게 고정하면 λ-정규화의 이점은 사라지고, 축소 이득은 절반 정도가 남았습니다. RBC-CART는 Sonar 한 곳의 영향이 커서, 주 결과는 독립 26종으로 판단했습니다.", "그럼 왜 CART와 예측이 비슷할까요. 실제로 무작위 분할이 일어난 노드는 15에서 21%였고, 루트가 무작위인 트리는 10에서 15%였습니다. 그런데 무작위 분할의 65%가 깊이 4 이상에 있어 영향받는 표본이 적습니다. 반대로 루트가 무작위인 실행은 평균 1.19%p 낮았습니다. 그렇다면 탐색이 약해서 비슷했던 것일까요. 탐색 확률을 0.5, 0.7, 1.0으로 고정해 보니 무작위 분할 노드는 49에서 100%로 늘었지만, 전체 후보에서 고르면 CART보다 3.7, 6.3, 15.5%p 낮았고 7개 데이터셋 모두에서 졌습니다. 최고 이득 근처 후보에서만 고르면 손해는 1%p 미만이었지만 이득도 없었습니다. 탐색을 늘리는 것으로는 개선되지 않았습니다.", "제조 관점입니다. SECOM에서 단일 트리는 불량을 95% 이상 놓쳤고, 임계값을 조정해도 같았습니다. 결손 실험에서는 중요 변수가 고장 났을 때 가장 크게 떨어졌습니다. 비용은 결합 모델의 학습이 CART의 1.54배, 추론은 거의 같았습니다.", "정리하겠습니다. 노드별 탐색 조절은 CART와 SPT보다 유의하게 낫지 않았고, 무작위 분할 대부분이 깊은 노드에서 일어나 예측을 거의 바꾸지 않았습니다. 성능을 좌우한 것은 루트 근처의 선택이었습니다. 분할 점수 정규화는 CART와 같은 크기와 비용으로 26종 중 17종에서 앞섰지만 유의하지는 않았습니다. 탐색 확률을 높이면 오히려 낮아졌습니다. 앞으로는 탐색 위치를 루트 근처로 제한하는 방법, 루트 근처만 Look-ahead를 쓰는 혼합 전략, 트리 크기를 줄이는 정규화, 지니 외의 분할 지표를 시도하겠습니다. 감사합니다.", "질의응답용 부록입니다.", "단일 트리 8종 전체 수치입니다.", "결손 유형별 전체 수치입니다.", "이득 차이 신호의 한계와 재설계 과정입니다.", "모델 seed 30종으로 난수 처리를 검증한 결과입니다."];
 
 /* 덱 */
-W(()=>{const st=$('#stage'),S=$$('.sl',st),N=S.length,NM=14;let cur=-1;
+W(()=>{const st=$('#stage'),S=$$('.sl',st),N=S.length,NM=13;let cur=-1;
  S.forEach(s=>$$('[data-a]',s).forEach((e,i)=>{if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',i)}));
  const T=S.map(s=>+s.dataset.t);const cum=[];T.reduce((a,t,i)=>(cum[i]=a+t),0);
  const mm=t=>{const a=Math.abs(Math.round(t));return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
