@@ -2,16 +2,19 @@
 
 **Revisiting Probabilistic Splits for Single Decision Trees: From Node-Adaptive Exploration to Split-Score Regularization**
 
-> 초안 v0.7 (2026-12-13). 형식은 Choi et al., IEEE Access 2026 [1]을 따른다.
-> 표시 규칙: 【설계 후 작성】 실험 설계가 끝나야 쓸 수 있는 부분(V-J 합성 데이터 검증).
+> 초안 v0.8 (2026-12-15). 형식은 Choi et al., IEEE Access 2026 [1]을 따른다.
 
 ---
 
 ## 초록 (ABSTRACT)
 
-의사결정나무는 각 노드에서 불순도 감소가 가장 큰 분할을 고르는 탐욕적 방식으로 학습되므로, 국소적으로 최적인 분할이 전체 트리 구조에서는 최적이 아닐 수 있다. Sparse Probabilistic Split(SPS)은 고정된 확률로 무작위 분할을 수행하여 이 한계를 완화하지만, 모든 노드에 같은 확률을 적용하고 이득이 낮은 후보도 고를 수 있다. 본 연구는 노드별 분할 특성에 따라 무작위 분할의 확률을 정하는 Adaptive SPS와, 일정 수준 이상의 이득을 가진 후보에서만 무작위 분할을 수행하는 Selective SPS를 제안하고, 두 정책의 결합과 제한적 Look-ahead까지 포함한 단일 트리를 데이터셋 10종에서 공통 평가 환경으로 비교하였다. 노드별 확률 조절과 후보 제한은 고정 확률 SPS와 CART를 넘지 못했으며, 탐색량을 통제한 비교와 노드 단위 분석, 트리 구조 비교를 통해 그 원인이 탐색이 유익한 노드를 노드 특성으로 미리 알 수 없고, 위쪽 노드의 무작위 분할은 해롭고 아래쪽의 무작위 분할은 예측을 거의 바꾸지 않는 데 있음을 밝혔다. 이 분석을 바탕으로 무작위 탐색 대신 분할 점수 자체를 정규화하는 방법(축소 이득, 지니 이득의 편향 보정)을 검토하고, 설계에 쓰지 않은 OpenML 데이터셋 26종에서 최종 후보를 독립적으로 평가하였다. 독립 평가에서 고정 확률 SPS는 CART보다 유의하게 낮았고(−0.70%p, 6승 20패), 정규화된 분할 점수는 그 손해를 없애 CART와 같거나 약간 높은 성능(+0.12%p, 17승 9패, 유의하지 않음)을 CART 대비 1.1∼1.3배의 학습 비용으로 냈다. 이 결과는 단일 트리에서 무작위 탐색의 빈도와 범위를 조절하는 것보다 분할 점수의 추정 오차를 줄이는 것이 일반화에 더 직접적임을 시사한다.
+의사결정나무는 각 노드에서 불순도 감소가 가장 큰 분할을 고르는 탐욕적 방식으로 학습되므로, 국소적으로 최적인 분할이 전체 트리 구조에서는 최적이 아닐 수 있다. Sparse Probabilistic Split(SPS)은 고정된 확률로 무작위 분할을 수행하여 이 한계를 완화하지만, 모든 노드에 같은 확률을 적용하고 이득이 낮은 후보도 고를 수 있다. 본 연구는 노드별 분할 특성에 따라 무작위 분할의 확률을 정하는 Adaptive SPS와, 일정 수준 이상의 이득을 가진 후보에서만 무작위 분할을 수행하는 Selective SPS를 제안하고, 두 정책의 결합과 제한적 Look-ahead까지 포함한 단일 트리를 데이터셋 10종에서 공통 평가 환경으로 비교하였다. 노드별 확률 조절과 후보 제한은 고정 확률 SPS와 CART를 넘지 못했으며, 탐색량을 통제한 비교와 노드 단위 분석, 트리 구조 비교를 통해 그 원인이 탐색이 유익한 노드를 노드 특성으로 미리 알 수 없고, 위쪽 노드의 무작위 분할은 해롭고 아래쪽의 무작위 분할은 예측을 거의 바꾸지 않는 데 있음을 밝혔다. 이 분석을 바탕으로 무작위 탐색 대신 분할 점수 자체를 정규화하는 방법(축소 이득, 지니 이득의 편향 보정)을 검토하고, 설계에 쓰지 않은 OpenML 데이터셋 26종에서 최종 후보를 독립적으로 평가하였다. 독립 평가에서 고정 확률 SPS는 CART보다 낮았고(−0.70%p, 6승 20패, 보조 비교의 보정 전 p = 0.011), 정규화된 분할 점수는 그 손해를 없애 CART와 같거나 약간 높은 성능(+0.12%p, 17승 9패, 유의하지 않음)을 CART 대비 1.1∼1.3배의 학습 비용으로 냈다. 이 결과는 단일 트리에서 무작위 탐색의 빈도와 범위를 조절하는 것보다 분할 점수의 추정 오차를 줄이는 것이 일반화에 더 직접적임을 시사한다.
 
 **INDEX TERMS** 의사결정나무, 확률적 분할, 적응형 탐색, 분할 점수 정규화, 단일 트리, 제조 품질관리, 불량 탐지
+
+**ABSTRACT (English)** Decision trees are grown greedily by choosing, at each node, the split with the largest impurity reduction, so a locally optimal split need not be optimal for the whole tree. Sparse Probabilistic Split (SPS) mitigates this by splitting at random with a fixed probability, but it applies the same probability to every node and may select low-gain candidates. We propose Adaptive SPS, which sets the random-split probability from node-level split characteristics, and Selective SPS, which restricts random splits to candidates whose gain is close to the best, and compare them, with their combination and a limited look-ahead, as single trees on ten datasets. Neither node-wise probability control nor candidate restriction outperformed fixed-probability SPS or CART. Exposure-matched comparisons and node- and tree-level analyses explained why: nodes where exploration helps cannot be identified from node characteristics, random splits near the root are harmful, and random splits in deep nodes barely change predictions. Following this diagnosis, we regularize the split score itself (shrinkage gain and bias-corrected Gini gain) instead of exploring at random, and evaluate the final candidates on 26 OpenML datasets unused in design. There, fixed-probability SPS was worse than CART (−0.70 pp, 6 wins and 20 losses; auxiliary comparison, uncorrected p = 0.011), whereas the regularized score removed this loss and matched or slightly exceeded CART (+0.12 pp, 17 wins and 9 losses, not significant) at 1.1–1.3 times the training cost of CART. For single trees, correcting split-score estimation error is a more direct route to generalization than tuning random exploration.
+
+**INDEX TERMS** Decision trees, probabilistic splitting, adaptive exploration, split-score regularization, single decision tree, manufacturing quality control, defect detection
 
 ---
 
@@ -341,7 +344,6 @@ $\gamma = \eta = 0$이면 지니 이득과 같다.
 | 트리 구조 비교 (V-G) | 무작위 분할의 위치와 성능 영향 | 10종 | 확률적·정규화 모델과 같은 fold의 CART |
 | 정규화 분할 점수 (V-H) | 명시적 정규화의 효과 | 설계 3종에서 선정 → 10종 평가 | λ-정규화 CART·SPT·ASPT v2, 축소 이득 CART, RBC-CART |
 | 독립 데이터셋 검증 (V-I) | 최종 후보의 독립 평가 | OpenML-CC18 26종 (설계에 미사용) | CART, SPT, 축소 이득 CART, RBC-CART |
-| 합성 데이터 (V-J) 【설계 후 작성】 | (1) 구조를 아는 조건에서 최종 모델의 효과 확인, (2) 고차원·불균형 조건을 하나씩 더해 SECOM 실패 원인 분해 | 합성 데이터 | 최종 모델과 기존 모델 |
 
 모델 개선 단계는 설계용 3종에서만 수행하고, 나머지 7종은 최종 검증에서 처음 사용한다. 같은 데이터셋에서 결과를 보며 설계를 반복하면, 그 데이터셋에 맞춰진 설계가 성능을 과대평가할 수 있기 때문이다. 설계 데이터와 평가 데이터가 겹치는 부분은 보조 결과로 따로 보고한다. 최종 비교는 결합 모델의 예비 설계에 쓴 Breast Cancer를 뺀 9종 결과를(V-B), τ 진단은 설계에 쓰지 않은 7종 결과를(V-E) 함께 제시한다. 그래도 남는 설계 중복은 설계에 전혀 쓰지 않은 독립 데이터셋 26종으로 확인한다(V-I).
 
@@ -795,23 +797,6 @@ SPT의 p는 보조 비교로 보정하지 않은 값이다.
 
 고정 확률 무작위 분할(SPT)은 CART보다 0.70%p 낮았고(6승 20패, p = 0.011), 두 정규화 모델은 SPT보다 높았다(축소 이득 CART +0.82%p, 20승 6패, p = 0.004). 깊이 5 고정 조건(보조)에서는 SPT의 손해가 2.59%p로 더 컸고(5승 21패), 정규화 모델은 RBC-CART +0.47%p(16승 10패, p = 0.208), 축소 이득 CART +0.33%p(p = 0.380)로 역시 유의하지 않았다. 학습 비용은 CART 대비 축소 이득 CART 1.09배, RBC-CART 1.38배였다(10종에서는 1.26배와 1.41배, 표 17).
 
-### J. 합성 데이터 검증 【설계 후 작성】
-
-합성 데이터는 정답 구조와 데이터 조건을 직접 정할 수 있으므로, 실제 데이터에서는 알기 어려운 "왜 그렇게 동작하는가"를 확인하는 데 쓴다. 두 가지 목적으로 설계한다.
-
-**(1) 최종 모델의 효과 확인.** 단일 변수의 이득만으로는 경계를 찾기 어려운 XOR 구조처럼, 탐욕적 분할이 실패하는 구조에서 최종 모델이 기존 모델보다 나은지 확인한다. 원 논문 [1]이 XOR 데이터로 확률적 분할의 동기를 보인 것과 같은 역할이다.
-
-**(2) SECOM 실패 원인 분해.** SECOM에서는 분할 정책(V-A), 결측 처리 기준(표 28), 판정 임계값(표 15)를 바꿔도 단일 트리의 불량 탐지가 개선되지 않았다. SECOM은 심한 불균형(불량 6.6%)과 고차원(변수 590개)을 함께 가진다. 같은 정답 구조에 이 조건을 하나씩 더해, 어느 조건에서 단일 트리가 무너지는지 확인한다.
-
-| 조건 | 정답 구조 | 양성 비율 | 무관 변수 | 확인할 것 |
-|---|---|---|---|---|
-| 기준 | XOR | 50% | 없음 | 제안 방법이 효과를 내는 조건인가 |
-| 불균형 | XOR | 6.6% | 없음 | 불균형만으로 성능이 무너지는가 |
-| 고차원 | XOR | 50% | 많음 【설계 후 작성: 개수】 | 무관 변수만으로 무너지는가 |
-| SECOM 유사 | XOR | 6.6% | 많음 | SECOM의 실패가 재현되는가 |
-
-【설계 후 작성】 표본 수, 무관 변수 개수, 레이블 잡음, 반복 seed. 생성 규칙은 실험 전에 확정하고, 결과를 본 뒤 바꾸지 않는다.
-
 ---
 
 ## VI. 토의 (DISCUSSION)
@@ -852,7 +837,7 @@ SPS의 원 연구 [1]에서도 단일 트리(SPT)의 개선은 데이터셋에 �
 
 ### E. 한계
 
-본 연구에는 다음과 같은 한계가 있다. 첫째, 데이터셋 10종으로는 검정력이 부족하여 대부분의 비교가 유의하지 않았고, 독립 평가 26종도 0.1%p 수준의 효과를 확정하기에는 충분하지 않았다. 둘째, 정규화의 개선 중 일부는 내부 검증이 다른 깊이를 고른 데서 왔으며, 깊이를 맞추면 효과가 줄었다(V-H). 셋째, 모델 설계 과정에서 평가 데이터의 결과가 알려져 있었던 단계가 있어, 10종의 결과는 탐색적으로 해석해야 한다. 넷째, 하이퍼파라미터와 임계값을 학습 데이터의 20%로 된 단일 검증 분할로 골랐으므로, 작은 데이터에서는 선택의 변동이 컸다(V-C). 다섯째, 불균형·결손 조건의 평가(V-C)에는 정규화된 분할 점수가 포함되지 않았고, 제한적 Look-ahead와 무작위 Look-ahead의 예산을 맞춘 비교(H4)와 합성 데이터 검증(V-J)은 수행하지 못했다.
+본 연구에는 다음과 같은 한계가 있다. 첫째, 데이터셋 10종으로는 검정력이 부족하여 대부분의 비교가 유의하지 않았고, 독립 평가 26종도 0.1%p 수준의 효과를 확정하기에는 충분하지 않았다. 둘째, 정규화의 개선 중 일부는 내부 검증이 다른 깊이를 고른 데서 왔으며, 깊이를 맞추면 효과가 줄었다(V-H). 셋째, 모델 설계 과정에서 평가 데이터의 결과가 알려져 있었던 단계가 있어, 10종의 결과는 탐색적으로 해석해야 한다. 넷째, 하이퍼파라미터와 임계값을 학습 데이터의 20%로 된 단일 검증 분할로 골랐으므로, 작은 데이터에서는 선택의 변동이 컸다(V-C). 다섯째, 불균형·결손 조건의 평가(V-C)에는 정규화된 분할 점수가 포함되지 않았고, 제한적 Look-ahead와 무작위 Look-ahead의 예산을 맞춘 비교(H4)는 수행하지 못했다. 정답 구조를 아는 합성 데이터에서 SECOM의 실패 원인(불균형과 고차원)을 나누어 확인하는 검증도 하지 않았다.
 
 ### F. 향후 연구
 
