@@ -24,11 +24,11 @@ YUJIN KIM, JIVIN HAN, AND GOUN JEONG (Smart Factory Major, Gachon University, Se
 
 ## I. 서론 (INTRODUCTION)
 
-정형(tabular) 데이터는 금융, 의료, 제조 등 실제 산업 현장에서 가장 흔한 데이터 형태이다. 딥러닝이 이미지와 텍스트 같은 비정형 데이터에서 큰 성과를 거두었지만, 정형 데이터에서는 여전히 트리 기반 모델이 딥러닝 모델과 대등하거나 더 나은 성능을 보인다 [7], [8]. 정형 데이터에는 예측과 무관한 변수, 이질적인 변수 척도, 클래스 불균형, 결측값이 흔한데, 트리 기반 모델은 변수별 분할점을 찾는 방식으로 이러한 특성을 비교적 잘 다루기 때문이다.
+정형(tabular) 데이터는 금융, 의료, 제조 등 실제 산업 현장에서 가장 흔한 데이터 형태이다. 딥러닝이 이미지와 텍스트 같은 비정형 데이터에서 큰 성과를 거두었지만, 정형 데이터에서는 여전히 트리 기반 모델이 딥러닝 모델과 대등하거나 더 나은 성능을 보인다 [2], [3]. 정형 데이터에는 예측과 무관한 변수, 이질적인 변수 척도, 클래스 불균형, 결측값이 흔한데, 트리 기반 모델은 변수별 분할점을 찾는 방식으로 이러한 특성을 비교적 잘 다루기 때문이다.
 
-트리 기반 모델 가운데 단일 의사결정나무는 예측 근거를 분할 규칙의 경로로 그대로 보여 준다는 장점이 있다 [2], [3]. 제조 품질관리에서는 이 해석 가능성이 특히 중요하다. 불량 판정의 근거를 공정 엔지니어가 확인하고 공정 조건과 연결해야 하기 때문이다. 단일 트리는 모델 크기와 추론 비용이 작아 실시간 품질검사 시스템에 배포하기도 쉽다. 그러나 단일 트리는 과적합에 취약하여, 실무에서는 주로 Random Forest [4]나 Gradient Boosting 같은 앙상블의 기본 학습기로 쓰이고 단독으로는 잘 쓰이지 않는다 [1].
+트리 기반 모델 가운데 단일 의사결정나무는 예측 근거를 분할 규칙의 경로로 그대로 보여 준다는 장점이 있다 [4], [5]. 제조 품질관리에서는 이 해석 가능성이 특히 중요하다. 불량 판정의 근거를 공정 엔지니어가 확인하고 공정 조건과 연결해야 하기 때문이다. 단일 트리는 모델 크기와 추론 비용이 작아 실시간 품질검사 시스템에 배포하기도 쉽다. 그러나 단일 트리는 과적합에 취약하여, 실무에서는 주로 Random Forest [6]나 Gradient Boosting 같은 앙상블의 기본 학습기로 쓰이고 단독으로는 잘 쓰이지 않는다 [1].
 
-단일 트리의 한계는 학습 방식에서 비롯된다. CART [3]와 ID3 [2]는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고르는 탐욕적(greedy) 알고리즘이다. 최적 이진 의사결정나무를 구성하는 문제는 NP-Hard이므로 [14] 탐욕적 탐색은 현실적인 선택이지만, 현재 노드에서 가장 좋은 분할이 전체 트리 구조에서도 가장 좋다는 보장은 없다. 변수 간 상호작용이 강한 데이터에서는 초기 분할 선택에 따라 최종 트리의 구조와 성능이 크게 달라진다. 대표적인 예가 XOR 구조이다. 각 변수를 단독으로 보면 정보이득이 0에 가까워, 탐욕적 분할로는 올바른 경계를 찾기 어렵다 [1].
+단일 트리의 한계는 학습 방식에서 비롯된다. CART [5]와 ID3 [4]는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고르는 탐욕적(greedy) 알고리즘이다. 최적 이진 의사결정나무를 구성하는 문제는 NP-Hard이므로 [7] 탐욕적 탐색은 현실적인 선택이지만, 현재 노드에서 가장 좋은 분할이 전체 트리 구조에서도 가장 좋다는 보장은 없다. 변수 간 상호작용이 강한 데이터에서는 초기 분할 선택에 따라 최종 트리의 구조와 성능이 크게 달라진다. 대표적인 예가 XOR 구조이다. 각 변수를 단독으로 보면 정보이득이 0에 가까워, 탐욕적 분할로는 올바른 경계를 찾기 어렵다 [1].
 
 Choi et al. [1]은 이 문제를 완화하기 위해 Sparse Probabilistic Split(SPS)을 제안하였다. SPS는 각 노드에서 확률 p로 무작위 분할을 선택하고, 확률 1−p로 정보이득이 가장 큰 분할을 선택한다. 이를 단일 트리에 적용한 Sparse Probabilistic Tree(SPT)는 XOR 데이터에서 기존 결정나무보다 높은 정확도를 보였고, 앙상블로 확장한 SPET는 고차원·불균형 제조 데이터에서 경쟁력 있는 성능을 보였다 [1]. 그러나 같은 연구의 Ablation 결과에서 SPT는 단일 트리 설정에서 CART 대비 일관된 개선을 보이지 않았다. 세 데이터셋 중 한 곳에서만 개선되었고, SPS의 효과는 앙상블과 결합될 때 가장 크게 나타났다 [1].
 
@@ -65,7 +65,7 @@ RQ4는 비용의 크기를 측정하는 질문이므로 기술 통계로 답한�
 
 ### A. 의사결정나무와 탐욕적 분할
 
-의사결정나무는 입력 공간을 축에 평행한 분할로 재귀적으로 나누어 각 영역에 클래스를 할당하는 모델이다 [2], [3]. 각 내부 노드는 하나의 변수와 분할점으로 표현되고, 잎 노드는 해당 영역의 클래스 분포를 저장한다. 분할은 불순도를 가장 많이 줄이는 변수와 분할점으로 정한다. 노드 데이터 $S$에서 클래스 $k$의 비율을 $p_k$라 할 때, CART [3]가 사용하는 Gini 불순도는 식 (1)과 같다.
+의사결정나무는 입력 공간을 축에 평행한 분할로 재귀적으로 나누어 각 영역에 클래스를 할당하는 모델이다 [4], [5]. 각 내부 노드는 하나의 변수와 분할점으로 표현되고, 잎 노드는 해당 영역의 클래스 분포를 저장한다. 분할은 불순도를 가장 많이 줄이는 변수와 분할점으로 정한다. 노드 데이터 $S$에서 클래스 $k$의 비율을 $p_k$라 할 때, CART [5]가 사용하는 Gini 불순도는 식 (1)과 같다.
 
 $$\mathrm{Gini}(S) = 1 - \sum_{k=1}^{K} p_k^2 \tag{1}$$
 
@@ -73,20 +73,20 @@ $$\mathrm{Gini}(S) = 1 - \sum_{k=1}^{K} p_k^2 \tag{1}$$
 
 $$\Delta(j, s) = \mathrm{Gini}(S) - \frac{|S_L|}{|S|}\mathrm{Gini}(S_L) - \frac{|S_R|}{|S|}\mathrm{Gini}(S_R) \tag{2}$$
 
-ID3 [2] 계열은 Gini 대신 엔트로피를 사용한다. 최적 의사결정나무를 찾는 문제는 NP-Hard이므로 [14], 실무에서는 노드마다 식 (2)를 최대화하는 탐욕적 방식이 표준으로 쓰인다. 탐욕적 방식은 계산이 효율적이지만, 각 노드의 선택이 이후 분할에 미치는 영향을 고려하지 않는다. 그래서 변수 간 상호작용이 강한 데이터에서는 불필요하게 깊거나 일반화 성능이 낮은 트리를 만들 수 있다 [1].
+ID3 [4] 계열은 Gini 대신 엔트로피를 사용한다. 최적 의사결정나무를 찾는 문제는 NP-Hard이므로 [7], 실무에서는 노드마다 식 (2)를 최대화하는 탐욕적 방식이 표준으로 쓰인다. 탐욕적 방식은 계산이 효율적이지만, 각 노드의 선택이 이후 분할에 미치는 영향을 고려하지 않는다. 그래서 변수 간 상호작용이 강한 데이터에서는 불필요하게 깊거나 일반화 성능이 낮은 트리를 만들 수 있다 [1].
 
 ### B. 무작위성을 활용한 트리 정규화
 
 무작위성은 트리 기반 모델의 과적합을 줄이는 대표적인 수단이다.
-- Bagging [5]: 부트스트랩 표본으로 여러 트리를 학습해 분산을 줄인다.
-- Random Forest [4]: 각 분할에서 변수의 부분집합만 후보로 사용해 트리 간 상관을 낮춘다.
-- Extra Trees [6]: 변수와 분할점을 모두 무작위로 정해 무작위성을 더 강하게 준다.
+- Bagging [8]: 부트스트랩 표본으로 여러 트리를 학습해 분산을 줄인다.
+- Random Forest [6]: 각 분할에서 변수의 부분집합만 후보로 사용해 트리 간 상관을 낮춘다.
+- Extra Trees [9]: 변수와 분할점을 모두 무작위로 정해 무작위성을 더 강하게 준다.
 
 이들 방법은 무작위성으로 얻은 다양성을 앙상블로 결합해 성능을 높인다. 다만 개별 트리 자체의 일반화 성능을 높이는 것은 아니다. Extra Trees처럼 모든 분할을 무작위로 정하면, 불순도에 기반한 정보가 희석되어 단일 트리로는 성능이 떨어질 수 있다 [1].
 
 ### C. Sparse Probabilistic Split (SPS)
 
-Choi et al. [1]은 강화학습의 탐색–활용(exploration–exploitation) 균형 [9]에서 착안해, 분할 선택 단계에 통제된 무작위성을 주는 SPS를 제안하였다. SPS의 분할 규칙은 식 (3)과 같다.
+Choi et al. [1]은 강화학습의 탐색–활용(exploration–exploitation) 균형 [10]에서 착안해, 분할 선택 단계에 통제된 무작위성을 주는 SPS를 제안하였다. SPS의 분할 규칙은 식 (3)과 같다.
 
 $$\text{Split} = \begin{cases} \text{Random Split}, & \text{확률 } p \cr \arg\max_{j,s} \Delta(j,s), & \text{확률 } 1-p \end{cases} \tag{3}$$
 
@@ -98,27 +98,27 @@ SPS에서 p는 트리 전체에 하나로 고정된다. 그래서 상위 후보 
 
 ### D. Look-ahead와 비탐욕적 탐색
 
-탐욕적 분할의 근시안성을 보완하는 또 다른 방향은 Look-ahead이다. 이는 현재 분할이 다음 단계에서 얼마나 좋은 분할을 가능하게 하는지까지 평가한다. Murthy와 Salzberg [10]는 한 단계 Look-ahead가 항상 더 좋은 트리를 만들지는 않으며, 오히려 일반화 성능이 떨어지는 경우도 있음을 보였다. Esmeir와 Markovitch [11]는 주어진 계산 시간에 따라 탐색 범위를 조절하는 anytime 학습 방식을 제안하였다. 최근에는 얕은 깊이까지만 최적 탐색을 하고 그 아래는 탐욕적으로 분할해, 최적 트리에 가까운 품질을 훨씬 적은 계산으로 얻는 연구도 있다 [12].
+탐욕적 분할의 근시안성을 보완하는 또 다른 방향은 Look-ahead이다. 이는 현재 분할이 다음 단계에서 얼마나 좋은 분할을 가능하게 하는지까지 평가한다. Murthy와 Salzberg [11]는 한 단계 Look-ahead가 항상 더 좋은 트리를 만들지는 않으며, 오히려 일반화 성능이 떨어지는 경우도 있음을 보였다. Esmeir와 Markovitch [12]는 주어진 계산 시간에 따라 탐색 범위를 조절하는 anytime 학습 방식을 제안하였다. 최근에는 얕은 깊이까지만 최적 탐색을 하고 그 아래는 탐욕적으로 분할해, 최적 트리에 가까운 품질을 훨씬 적은 계산으로 얻는 연구도 있다 [13].
 
-이러한 연구는 추가 탐색이 모든 노드에서 유익하지는 않으며, 탐색 비용을 어디에 쓸지가 중요하다는 점을 보여 준다. 본 연구의 Adaptive SPS는 Look-ahead처럼 미래 이득을 직접 계산하지 않는다. 대신 현재 노드의 후보 이득 분포만으로 탐색 강도를 정한다. 따라서 추가 계산 비용이 거의 없다. 본 연구의 제한적 Look-ahead(LLDT)는 이 관점을 이어받되, 탐색할 노드를 고르는 대신 각 노드에서 평가할 부모 후보와 가상 자식의 변수 수를 제한하여 비용 증가를 억제한다. SPLIT [12]이 얕은 깊이까지만 정밀하게 탐색해 비용을 줄인 것과 같은 방향이지만, LLDT는 깊이가 아니라 후보와 변수의 범위를 제한한다. 정보이득에 비례하는 확률로 분할 변수를 고르는 확률적 ID3(SID3)를 Look-ahead의 표본 추출에 쓴 연구 [13]는, 무작위 분할의 후보를 이득에 따라 제한하는 본 연구의 Selective SPS와 같은 방향이다.
+이러한 연구는 추가 탐색이 모든 노드에서 유익하지는 않으며, 탐색 비용을 어디에 쓸지가 중요하다는 점을 보여 준다. 본 연구의 Adaptive SPS는 Look-ahead처럼 미래 이득을 직접 계산하지 않는다. 대신 현재 노드의 후보 이득 분포만으로 탐색 강도를 정한다. 따라서 추가 계산 비용이 거의 없다. 본 연구의 제한적 Look-ahead(LLDT)는 이 관점을 이어받되, 탐색할 노드를 고르는 대신 각 노드에서 평가할 부모 후보와 가상 자식의 변수 수를 제한하여 비용 증가를 억제한다. SPLIT [13]이 얕은 깊이까지만 정밀하게 탐색해 비용을 줄인 것과 같은 방향이지만, LLDT는 깊이가 아니라 후보와 변수의 범위를 제한한다. 정보이득에 비례하는 확률로 분할 변수를 고르는 확률적 ID3(SID3)를 Look-ahead의 표본 추출에 쓴 연구 [14]는, 무작위 분할의 후보를 이득에 따라 제한하는 본 연구의 Selective SPS와 같은 방향이다.
 
-탐욕적 학습을 벗어나 최적 트리를 직접 찾는 연구도 있다. Bertsimas와 Dunn [40]은 혼합정수계획으로, GOSDT [41]와 MurTree [42]는 분기한정과 동적계획법으로 깊이나 잎 수 제약 아래의 최적 트리를 구한다. 이들은 탐욕적 트리보다 작은 트리로 비슷하거나 높은 정확도를 낼 수 있음을 보였지만, 계산량이 깊이에 따라 지수적으로 늘어 깊이 4∼5가 실용적 한계이고, GOSDT와 MurTree는 이진화한 변수를 요구한다 [42]. Born-Again Tree Ensembles [43]는 트리 앙상블과 모든 입력에서 같은 출력을 내는 단일 트리를 동적계획법으로 정확히 구할 수 있음을 보였다. 다만 그 트리는 원래 앙상블보다 훨씬 커서, 학습 데이터가 없는 분할을 가지치기한 뒤에야 비슷한 크기와 정확도로 줄었다 [43]. 이 연구들은 성능 좋은 단일 트리가 존재하더라도 탐욕적 학습이 그것을 찾지 못한다는 문제의식을 본 연구와 공유한다. 본 연구는 최적화의 계산 비용을 들이는 대신, 탐욕적 학습의 틀 안에서 탐색 방식과 분할 점수를 바꾸는 방향을 검토한다.
+탐욕적 학습을 벗어나 최적 트리를 직접 찾는 연구도 있다. Bertsimas와 Dunn [15]은 혼합정수계획으로, GOSDT [16]와 MurTree [17]는 분기한정과 동적계획법으로 깊이나 잎 수 제약 아래의 최적 트리를 구한다. 이들은 탐욕적 트리보다 작은 트리로 비슷하거나 높은 정확도를 낼 수 있음을 보였지만, 계산량이 깊이에 따라 지수적으로 늘어 깊이 4∼5가 실용적 한계이고, GOSDT와 MurTree는 이진화한 변수를 요구한다 [17]. Born-Again Tree Ensembles [18]는 트리 앙상블과 모든 입력에서 같은 출력을 내는 단일 트리를 동적계획법으로 정확히 구할 수 있음을 보였다. 다만 그 트리는 원래 앙상블보다 훨씬 커서, 학습 데이터가 없는 분할을 가지치기한 뒤에야 비슷한 크기와 정확도로 줄었다 [18]. 이 연구들은 성능 좋은 단일 트리가 존재하더라도 탐욕적 학습이 그것을 찾지 못한다는 문제의식을 본 연구와 공유한다. 본 연구는 최적화의 계산 비용을 들이는 대신, 탐욕적 학습의 틀 안에서 탐색 방식과 분할 점수를 바꾸는 방향을 검토한다.
 
 ### E. 제조 품질관리 데이터의 특성
 
 제조 데이터는 고차원, 심한 클래스 불균형, 센서 결측, 시간 의존성이라는 특성을 함께 가진다.
-- **고차원·불균형**: 반도체 공정 데이터 SECOM [20]은 590개 센서 변수 중 상당수에 결측이 있고, 불량 비율이 6.6%에 불과하다.
+- **고차원·불균형**: 반도체 공정 데이터 SECOM [19]은 590개 센서 변수 중 상당수에 결측이 있고, 불량 비율이 6.6%에 불과하다.
 - **평가 지표**: 이런 데이터에서는 정확도가 높아도 불량의 대부분을 놓칠 수 있다. 그래서 불량 미탐지율(FNR), Recall, PR-AUC를 따로 보아야 한다.
-- **시간 의존성**: 공정 데이터는 시간에 따라 분포가 바뀔 수 있다. 시간 순서를 무시하고 무작위로 분할하면 미래 정보가 학습에 들어가 성능이 과대평가된다 [18], [31].
-- **결측 메커니즘**: 실제 운영 중에는 통신 오류, 센서 정지, 측정 범위 초과로 입력값이 빠진다. 결측이 무작위인지(MCAR) 값에 의존하는지(MNAR)에 따라 모델에 미치는 영향이 다르다 [30].
+- **시간 의존성**: 공정 데이터는 시간에 따라 분포가 바뀔 수 있다. 시간 순서를 무시하고 무작위로 분할하면 미래 정보가 학습에 들어가 성능이 과대평가된다 [20], [21].
+- **결측 메커니즘**: 실제 운영 중에는 통신 오류, 센서 정지, 측정 범위 초과로 입력값이 빠진다. 결측이 무작위인지(MCAR) 값에 의존하는지(MNAR)에 따라 모델에 미치는 영향이 다르다 [22].
 
 본 연구는 이러한 특성을 반영해 시간 순서 분할과 모의 결손 환경을 평가에 포함한다.
 
 ### F. 분할 점수의 편향과 정규화
 
-탐욕적 분할의 또 다른 문제는 분할 점수 자체의 추정 오차이다. 지니 이득은 자식 노드의 클래스 비율을 표본으로 추정하므로, 자식 노드가 작거나 분할점 후보가 많은 변수일수록 이득이 실제보다 크게 추정되고 그런 변수가 더 자주 선택된다 [37], [38]. 이 편향을 줄이려고 분할 변수를 통계 검정으로 고르는 방법 [37], [39]과 지니 이득을 보정하는 방법 [38]이 제안되었다. 그래디언트 부스팅에서는 분할 점수에 정규화 항을 직접 둔다. XGBoost [32]는 자식 노드의 이득을 표본 수(헤시안 합)와 L2 정규화 계수의 합으로 나누어 작은 노드의 이득을 줄이고, 최소 이득 기준으로 약한 분할을 막는다. LightGBM [33]도 같은 형태의 정규화를 쓴다. 그러나 단일 CART의 분할 점수에는 이런 정규화가 없다.
+탐욕적 분할의 또 다른 문제는 분할 점수 자체의 추정 오차이다. 지니 이득은 자식 노드의 클래스 비율을 표본으로 추정하므로, 자식 노드가 작거나 분할점 후보가 많은 변수일수록 이득이 실제보다 크게 추정되고 그런 변수가 더 자주 선택된다 [23], [24]. 이 편향을 줄이려고 분할 변수를 통계 검정으로 고르는 방법 [23], [25]과 지니 이득을 보정하는 방법 [24]이 제안되었다. 그래디언트 부스팅에서는 분할 점수에 정규화 항을 직접 둔다. XGBoost [26]는 자식 노드의 이득을 표본 수(헤시안 합)와 L2 정규화 계수의 합으로 나누어 작은 노드의 이득을 줄이고, 최소 이득 기준으로 약한 분할을 막는다. LightGBM [27]도 같은 형태의 정규화를 쓴다. 그러나 단일 CART의 분할 점수에는 이런 정규화가 없다.
 
-탐욕적 분할을 벗어나는 다른 방향으로, 각 노드에서 최고 분할 하나 대신 이득 상위 $k$개 분할을 모두 시도하는 Top-k 탐색 [34], 앙상블이 실제로 쓰는 임계값으로 분할 후보를 줄인 뒤 최적 트리를 찾는 방법 [35], 학습된 트리의 분할을 다시 최적화하는 TAO [36]가 있다. 본 연구는 무작위 탐색의 대안으로, 단일 CART의 분할 점수에 정규화를 직접 두는 방법(III-G)을 검토한다.
+탐욕적 분할을 벗어나는 다른 방향으로, 각 노드에서 최고 분할 하나 대신 이득 상위 $k$개 분할을 모두 시도하는 Top-k 탐색 [28], 앙상블이 실제로 쓰는 임계값으로 분할 후보를 줄인 뒤 최적 트리를 찾는 방법 [29], 학습된 트리의 분할을 다시 최적화하는 TAO [30]가 있다. 본 연구는 무작위 탐색의 대안으로, 단일 CART의 분할 점수에 정규화를 직접 두는 방법(III-G)을 검토한다.
 
 ---
 
@@ -207,7 +207,7 @@ $\alpha \in [0, 1]$은 후보 품질의 하한이다. 무작위 분할은 고정
 
 ### F. 제한적 Look-ahead (LLDT)와 결합 모델 (ASPT_LLDT)
 
-**설계 방향.** Look-ahead는 현재 분할이 다음 단계에서 얼마나 좋은 분할을 가능하게 하는지까지 평가하지만, 후보와 변수를 모두 평가하면 비용이 크게 늘고 과적합 위험도 있다 [10], [11]. 노드 특성으로 Look-ahead가 필요한 노드를 미리 판단하기는 어려우므로(V-D), Look-ahead를 **언제** 할지 정하는 대신 **무엇을** 평가할지 범위를 제한하는 제한적 Look-ahead(Limited Look-ahead Decision Tree, LLDT)를 설계하였다.
+**설계 방향.** Look-ahead는 현재 분할이 다음 단계에서 얼마나 좋은 분할을 가능하게 하는지까지 평가하지만, 후보와 변수를 모두 평가하면 비용이 크게 늘고 과적합 위험도 있다 [11], [12]. 노드 특성으로 Look-ahead가 필요한 노드를 미리 판단하기는 어려우므로(V-D), Look-ahead를 **언제** 할지 정하는 대신 **무엇을** 평가할지 범위를 제한하는 제한적 Look-ahead(Limited Look-ahead Decision Tree, LLDT)를 설계하였다.
 
 **분할 규칙.** 실제 노드에서는 모든 변수를 평가해 변수별 최고 이득 $G_j$의 순위를 얻는다. 그다음 두 가지를 제한한다.
 - **부모 후보:** 이득 상위 $K_c$개 변수의 최적 분할만 후보로 둔다($K_c = 3$).
@@ -225,7 +225,7 @@ $G_L^{\ast}$, $G_R^{\ast}$는 가상 자식 노드에서 제한된 변수로 얻
 
 무작위 분할은 탐욕적 분할이 학습 데이터에 과적합하는 것을 막는 일종의 정규화이다. 같은 목적을 무작위성 없이 분할 점수에 직접 넣는 세 가지 점수를 정의한다. 세 점수 모두 정규화 계수가 0이면 식 (2)의 지니 이득과 같으므로, CART와의 차이는 정규화 항만으로 생긴다. 잎의 예측값은 정규화하지 않고 클래스 비율을 그대로 쓴다.
 
-**λ-정규화 이득.** XGBoost [32]의 분할 점수를 지니 기준에 옮긴 것이다. 클래스 $k$마다 루트 노드의 클래스 비율 $b_k$로 예측했을 때의 잔차 합 $g_k = n_k - n b_k$(자식 노드는 $g_{L,k} = n_{L,k} - n_L b_k$, $g_{R,k}$도 같은 방식)를 기울기로, 표본 수를 헤시안으로 쓰면 식 (8)과 같다.
+**λ-정규화 이득.** XGBoost [26]의 분할 점수를 지니 기준에 옮긴 것이다. 클래스 $k$마다 루트 노드의 클래스 비율 $b_k$로 예측했을 때의 잔차 합 $g_k = n_k - n b_k$(자식 노드는 $g_{L,k} = n_{L,k} - n_L b_k$, $g_{R,k}$도 같은 방식)를 기울기로, 표본 수를 헤시안으로 쓰면 식 (8)과 같다.
 
 $$\text{Gain}_\lambda = \frac{1}{n}\left(\sum_k\left[\frac{g_{L,k}^2}{n_L+\lambda} + \frac{g_{R,k}^2}{n_R+\lambda} - \frac{g_k^2}{n+\lambda}\right] - \mu\right) \tag{8}$$
 
@@ -237,7 +237,7 @@ $$\text{Gain}_\gamma = \Delta(j, s)\thinspace R_\gamma(s),\qquad R_\gamma(s) = \
 
 반대쪽 자식의 표본 비율이 곱해지는 것은 이 정리에서 나온다. $\gamma = 0$이면 $R_\gamma = 1$로 지니 이득과 같고, 자식 노드가 작거나 분할이 불균형할수록 축소가 강해진다. 이 점수는 최적성이 증명된 추정량이 아니라 위 동기에 근거한 휴리스틱 정규화이다. 이 점수를 쓰는 CART를 축소 이득 CART라 한다.
 
-**편향 보정 축소 이득.** 지니 이득은 자식 노드의 클래스 비율을 표본으로 추정하므로, 자식 노드가 작을수록 실제보다 크게 추정된다 [38]. 고정된 분할과 다항 표본 가정에서 그 편향의 기댓값은 $w_L w_R\left(\frac{1-\lVert\mathbf p_L\rVert^2}{n_L} + \frac{1-\lVert\mathbf p_R\rVert^2}{n_R}\right)$이고($w_L$, $w_R$는 자식 표본 비율, $\mathbf p_L$, $\mathbf p_R$는 자식의 클래스 비율), 이를 표본으로 추정한 $\hat B = w_L w_R\left(\frac{\text{Gini}_L}{n_L-1} + \frac{\text{Gini}_R}{n_R-1}\right)$을 빼면 불편추정량이 된다. 이 보정항을 식 (9)와 결합한 식 (10)의 점수를 쓰는 트리를 RBC-CART라 한다.
+**편향 보정 축소 이득.** 지니 이득은 자식 노드의 클래스 비율을 표본으로 추정하므로, 자식 노드가 작을수록 실제보다 크게 추정된다 [24]. 고정된 분할과 다항 표본 가정에서 그 편향의 기댓값은 $w_L w_R\left(\frac{1-\lVert\mathbf p_L\rVert^2}{n_L} + \frac{1-\lVert\mathbf p_R\rVert^2}{n_R}\right)$이고($w_L$, $w_R$는 자식 표본 비율, $\mathbf p_L$, $\mathbf p_R$는 자식의 클래스 비율), 이를 표본으로 추정한 $\hat B = w_L w_R\left(\frac{\text{Gini}_L}{n_L-1} + \frac{\text{Gini}_R}{n_R-1}\right)$을 빼면 불편추정량이 된다. 이 보정항을 식 (9)와 결합한 식 (10)의 점수를 쓰는 트리를 RBC-CART라 한다.
 
 $$\text{Gain}_{\gamma,\eta}(s) = \Delta(j, s)\thinspace R_\gamma(s) - \eta \hat B(s) \tag{10}$$
 
@@ -291,20 +291,20 @@ $\gamma = \eta = 0$이면 지니 이득과 같다.
 
 | 구분 | 데이터셋 | 표본 수 | 변수 수 | 클래스 | 양성 (비율) | 비고 |
 |---|---|---|---|---|---|---|
-| 제조·산업 | SECOM [20] | 1,567 | 590 | 2 | 불량 104 (6.6%) | 원본 결측 4.5%, 측정 시각 |
-| | Wine Quality [21] | 5,320 | 12 | 2 | quality ≤ 5: 1,988 (37.4%) | red·white 통합, 중복 제거 |
-| | Steel Plates Faults [22] | 1,941 | 27 | 7 | — (다중 분류) | 결함 유형 7종 |
-| | Seismic Bumps [23] | 2,584 | 18 | 2 | 위험 170 (6.6%) | 교대 순서, 센서 그룹 3개 |
-| | Hydraulic Systems [24] | 2,205 | 136 | 2 | 밸브 이상 1,080 (49.0%) | 사이클 순서, 센서 17종 |
-| 일반 | Breast Cancer (WDBC) [25] | 569 | 30 | 2 | 악성 212 (37.3%) | 소표본 |
-| | Ionosphere [26] | 351 | 34 | 2 | bad 126 (35.9%) | 소표본·다변수 |
-| | Sonar [27] | 208 | 60 | 2 | rock 97 (46.6%) | 소표본·고차원 |
-| | QSAR Biodegradation [28] | 1,055 | 41 | 2 | RB 356 (33.7%) | 분자 기술자 |
-| | Diabetic Retinopathy [29] | 1,151 | 19 | 2 | DR 611 (53.1%) | 질환 클래스를 양성으로 둠 |
+| 제조·산업 | SECOM [19] | 1,567 | 590 | 2 | 불량 104 (6.6%) | 원본 결측 4.5%, 측정 시각 |
+| | Wine Quality [31] | 5,320 | 12 | 2 | quality ≤ 5: 1,988 (37.4%) | red·white 통합, 중복 제거 |
+| | Steel Plates Faults [32] | 1,941 | 27 | 7 | — (다중 분류) | 결함 유형 7종 |
+| | Seismic Bumps [33] | 2,584 | 18 | 2 | 위험 170 (6.6%) | 교대 순서, 센서 그룹 3개 |
+| | Hydraulic Systems [34] | 2,205 | 136 | 2 | 밸브 이상 1,080 (49.0%) | 사이클 순서, 센서 17종 |
+| 일반 | Breast Cancer (WDBC) [35] | 569 | 30 | 2 | 악성 212 (37.3%) | 소표본 |
+| | Ionosphere [36] | 351 | 34 | 2 | bad 126 (35.9%) | 소표본·다변수 |
+| | Sonar [37] | 208 | 60 | 2 | rock 97 (46.6%) | 소표본·고차원 |
+| | QSAR Biodegradation [38] | 1,055 | 41 | 2 | RB 356 (33.7%) | 분자 기술자 |
+| | Diabetic Retinopathy [39] | 1,151 | 19 | 2 | DR 611 (53.1%) | 질환 클래스를 양성으로 둠 |
 
 데이터셋별 처리는 다음과 같다.
 
-- **Wine Quality**: red(1,599)와 white(4,898)를 합치고, 종류를 나타내는 `is_red` 변수를 추가하였다. 품질 점수 5 이하를 저품질(양성)로 정의하였다. 이 기준은 공식 산업 불량 기준이 아니라 본 연구의 조작적 정의이다. 이진화와 분할 전에 입력 변수, `is_red`, 품질 점수가 모두 같은 완전 중복 행 1,177개를 제거하여 5,320개를 사용하였다. 같은 표본이 학습과 시험에 동시에 포함되면 일반화 성능이 과대평가되기 때문이다 [18]. 같은 입력에 다른 품질 점수가 붙은 행은 없었다.
+- **Wine Quality**: red(1,599)와 white(4,898)를 합치고, 종류를 나타내는 `is_red` 변수를 추가하였다. 품질 점수 5 이하를 저품질(양성)로 정의하였다. 이 기준은 공식 산업 불량 기준이 아니라 본 연구의 조작적 정의이다. 이진화와 분할 전에 입력 변수, `is_red`, 품질 점수가 모두 같은 완전 중복 행 1,177개를 제거하여 5,320개를 사용하였다. 같은 표본이 학습과 시험에 동시에 포함되면 일반화 성능이 과대평가되기 때문이다 [20]. 같은 입력에 다른 품질 점수가 붙은 행은 없었다.
 - **Hydraulic Systems**: 사이클(60초)마다 센서 17종의 시계열에서 평균, 표준편차, 최솟값, 최댓값, 중앙값, 1·3사분위수, 기울기 8개 통계를 추출하여 136개 변수를 만들었다. 각 통계는 한 사이클 안에서만 계산하므로 표본 간 정보가 섞이지 않는다. 예측 대상은 밸브 상태가 100% 미만인지 여부이다.
 - **Seismic Bumps**: 위험 평가 등급(a∼d)을 0∼3으로, 교대 구분을 0/1로 순서형 인코딩하였다.
 - **Steel Plates Faults**: 정상 클래스 없이 결함 유형 7종을 분류하는 다중 분류 문제이다.
@@ -312,7 +312,7 @@ $\gamma = \eta = 0$이면 지니 이득과 같다.
 
 ### B. 전처리와 데이터 누수 방지
 
-모든 전처리 통계는 **학습 fold에서만** 계산하고, 검증·시험 데이터에는 같은 값을 적용한다 [18], [19]. 하이퍼파라미터 탐색에서도 내부 검증 표본을 뺀 학습 부분으로만 계산한다.
+모든 전처리 통계는 **학습 fold에서만** 계산하고, 검증·시험 데이터에는 같은 값을 적용한다 [20], [40]. 하이퍼파라미터 탐색에서도 내부 검증 표본을 뺀 학습 부분으로만 계산한다.
 
 1. **결측률 기준 변수 제거**: 학습 fold에서 결측률이 50%를 넘는 변수를 제거한다. 원본 결측은 SECOM에만 있다. 50%는 최적이라고 입증된 값이 아니라 초기 기준이다. 그래서 None, 0.3, 0.5, 0.7로 민감도 분석을 수행하였다(부록 A, 표 21).
 2. **상수 변수 제거**: 학습 fold에서 값이 하나뿐인 변수를 제거한다.
@@ -337,7 +337,7 @@ $\gamma = \eta = 0$이면 지니 이득과 같다.
 
 **분할 방식.**
 - **일반 데이터셋**: 층화 5-fold 교차검증을 seed 42, 123, 2026으로 세 번 반복한다. 데이터셋·모델당 15회 실행이다.
-- **SECOM**: 시간 순서를 지키는 전진(expanding-window) 분할을 사용한다 [31]. 측정 시각 순으로 6구간으로 나누고, fold $k$는 앞의 $k$개 구간으로 학습한 뒤 바로 다음 구간으로 시험한다(표 4). 실제 제조 환경에서는 과거 생산 데이터로 이후 제품의 불량을 예측하기 때문이다. 무작위 분할을 쓰면 미래 시점의 정보가 학습에 포함된다.
+- **SECOM**: 시간 순서를 지키는 전진(expanding-window) 분할을 사용한다 [21]. 측정 시각 순으로 6구간으로 나누고, fold $k$는 앞의 $k$개 구간으로 학습한 뒤 바로 다음 구간으로 시험한다(표 4). 실제 제조 환경에서는 과거 생산 데이터로 이후 제품의 불량을 예측하기 때문이다. 무작위 분할을 쓰면 미래 시점의 정보가 학습에 포함된다.
 - **공통**: 모든 fold 인덱스는 데이터셋·분할 방식·seed로만 정해지고 디스크에 저장된다. 따라서 모든 모델이 같은 학습·시험 데이터를 사용한다.
 
 **표 4. SECOM 전진 분할의 구간별 표본 수**
@@ -393,7 +393,7 @@ fold 2의 시험 구간에는 불량이 6개뿐이어서, 이 fold의 Recall과 
 | 분할 점수 정규화 | 축소 이득 CART | 없음 | — | — | 식 (9) |
 | 분할 점수 정규화 | RBC-CART | 없음 | — | — | 식 (10) |
 
-구성 요소의 기여를 보기 위한 절제 모델(Matched SPT, StepAdaptive, v2, 무작위 후보 Look-ahead, λ-정규화 CART)은 V-C에서 함께 다룬다. 참고 모델로 scikit-learn CART [19](구현체 차이 확인)와 Random Forest [4](앙상블 기준선)를 둔다. 본 연구는 단일 트리의 분할 선택에 초점을 두므로 Random Forest는 성능 상한을 보여 주는 참고로만 보고한다.
+구성 요소의 기여를 보기 위한 절제 모델(Matched SPT, StepAdaptive, v2, 무작위 후보 Look-ahead, λ-정규화 CART)은 V-C에서 함께 다룬다. 참고 모델로 scikit-learn CART [40](구현체 차이 확인)와 Random Forest [6](앙상블 기준선)를 둔다. 본 연구는 단일 트리의 분할 선택에 초점을 두므로 Random Forest는 성능 상한을 보여 주는 참고로만 보고한다.
 
 모든 주 비교 모델의 분할 기준은 지니로 통일하였다. 이는 지니가 엔트로피보다 우수하다는 판단이 아니라, 분할 기준의 차이가 아니라 분할 선택 규칙의 차이만 비교하기 위한 통제 조건이다. 자체 CART의 구현 정확성은 같은 조건의 scikit-learn CART와 예측을 비교해 확인하였다(Hydraulic 시험 fold에서 예측 일치율 97% 이상).
 
@@ -414,7 +414,7 @@ fold 2의 시험 구간에는 불량이 6개뿐이어서, 이 fold의 Recall과 
 
 다중 분류(Steel)에서 Recall과 PR-AUC는 클래스별 값의 매크로 평균이고, FNR과 FPR은 정의하지 않는다. Train–Test Gap은 학습과 시험의 Macro-F1 차이로 정의하여, 핵심 지표와 같은 척도로 과적합을 측정한다.
 
-결과는 데이터셋마다 독립적으로 집계한다. 규모가 큰 데이터셋이 전체 결론을 좌우하지 않도록, 모델 간 종합 비교는 데이터셋별 순위와 Friedman 검정 [16], [15]으로 한다. 같은 데이터셋의 fold들은 서로 독립인 관측치로 취급하지 않는다. 쌍별 비교에는 Wilcoxon 부호 순위 검정 [17]을 데이터셋 단위로 적용한다. 유의수준은 0.05로 하고, 주 비교가 여러 개이면 Holm 보정을 적용한다. 각 실험의 주 비교와 판단 규칙은 실행 전에 정하였다.
+결과는 데이터셋마다 독립적으로 집계한다. 규모가 큰 데이터셋이 전체 결론을 좌우하지 않도록, 모델 간 종합 비교는 데이터셋별 순위와 Friedman 검정 [41], [42]으로 한다. 같은 데이터셋의 fold들은 서로 독립인 관측치로 취급하지 않는다. 쌍별 비교에는 Wilcoxon 부호 순위 검정 [43]을 데이터셋 단위로 적용한다. 유의수준은 0.05로 하고, 주 비교가 여러 개이면 Holm 보정을 적용한다. 각 실험의 주 비교와 판단 규칙은 실행 전에 정하였다.
 
 ### G. 모의 결손·불균형 환경과 실행 환경
 
@@ -687,7 +687,7 @@ Adaptive SPS는 상위 후보의 우열이 모호한 노드일수록 탐색이 �
 
 ### B. 분할 점수 정규화의 의미
 
-SPS는 무작위 분할로 탐욕적 분할의 과적합을 줄이는 정규화로 제안되었다 [1]. 그러나 단일 트리에서 무작위 분할은 어느 분할을 바꿀지를 고르지 못한다. 반면 축소 이득과 편향 보정은 자식 노드가 작아 이득이 과대추정되는 분할을 체계적으로 불리하게 만든다. 이는 지니 이득의 표본 편향을 지적한 선행연구 [37]–[39]와, 분할 점수에 L2 항을 두는 그래디언트 부스팅 [32], [33]의 관점과 일치한다. 트리 비교에서도 정규화는 루트를 거의 바꾸지 않고 중간 깊이의 분할을 바꾸었으며, 그 변화는 대체로 이로웠다(V-D).
+SPS는 무작위 분할로 탐욕적 분할의 과적합을 줄이는 정규화로 제안되었다 [1]. 그러나 단일 트리에서 무작위 분할은 어느 분할을 바꿀지를 고르지 못한다. 반면 축소 이득과 편향 보정은 자식 노드가 작아 이득이 과대추정되는 분할을 체계적으로 불리하게 만든다. 이는 지니 이득의 표본 편향을 지적한 선행연구 [23]–[25]와, 분할 점수에 L2 항을 두는 그래디언트 부스팅 [26], [27]의 관점과 일치한다. 트리 비교에서도 정규화는 루트를 거의 바꾸지 않고 중간 깊이의 분할을 바꾸었으며, 그 변화는 대체로 이로웠다(V-D).
 
 이 정규화는 트리를 작게 만들지 않았다. 잎 수는 오히려 CART보다 4∼15% 많았다(표 10, 표 19). 작은 자식을 만드는 분할의 점수를 낮추므로 양쪽이 고르게 나뉘는 분할이 선택되고, 그런 분할은 최소 잎 조건에 늦게 걸려 트리가 깊이 한도까지 더 자라기 때문이다. 즉 본 연구의 정규화는 트리 크기를 줄이는 장치가 아니라 **분할 선택을 바꾸는 장치**이다. 트리 크기 자체를 줄이는 정규화, 예를 들어 잎 수나 깊이에 직접 벌점을 두는 분할 점수는 이와 다른 목적이며 향후 과제로 남는다.
 
@@ -695,7 +695,7 @@ SPS는 무작위 분할로 탐욕적 분할의 과적합을 줄이는 정규화�
 
 ### C. 선행연구와의 비교
 
-SPS의 원 연구 [1]에서도 단일 트리(SPT)의 개선은 데이터셋에 따라 달랐고, 일관된 개선은 앙상블에서 나타났다. 본 연구의 독립 평가에서 고정 확률 SPT는 CART보다 낮았으므로(6승 20패), SPS의 효과가 앙상블의 다양성에서 온다는 해석을 뒷받침한다. Look-ahead가 항상 더 나은 트리를 만들지는 않는다는 보고 [10]와 같이, 제한적 Look-ahead도 CART와 유의한 차이가 없었다. 얕은 깊이까지만 정밀하게 탐색하고 그 아래는 탐욕적으로 분할하는 SPLIT [12]의 설계는, 루트 근처의 선택이 성능을 좌우하고 깊은 노드의 선택은 예측을 거의 바꾸지 않는다는 본 연구의 관찰과 같은 방향이다.
+SPS의 원 연구 [1]에서도 단일 트리(SPT)의 개선은 데이터셋에 따라 달랐고, 일관된 개선은 앙상블에서 나타났다. 본 연구의 독립 평가에서 고정 확률 SPT는 CART보다 낮았으므로(6승 20패), SPS의 효과가 앙상블의 다양성에서 온다는 해석을 뒷받침한다. Look-ahead가 항상 더 나은 트리를 만들지는 않는다는 보고 [11]와 같이, 제한적 Look-ahead도 CART와 유의한 차이가 없었다. 얕은 깊이까지만 정밀하게 탐색하고 그 아래는 탐욕적으로 분할하는 SPLIT [13]의 설계는, 루트 근처의 선택이 성능을 좌우하고 깊은 노드의 선택은 예측을 거의 바꾸지 않는다는 본 연구의 관찰과 같은 방향이다.
 
 본 연구의 강점은 모든 모델을 같은 분할·전처리·탐색 예산으로 비교하고, 분석 계획을 실행 전에 정했으며, 최종 후보를 설계에 쓰지 않은 데이터셋에서 평가했다는 점이다. 특히 RBC-CART의 CART 대비 개선은 설계 데이터와 깊이 고정 조건에서 +0.9∼1.0%p였지만, 평가 7종의 탐색 조건에서 +0.46%p, 독립 26종에서 +0.11%p로 줄었다. 같은 데이터로 설계와 평가를 반복하면 효과가 얼마나 부풀 수 있는지 보여 주는 결과로, 단일 트리 연구에서 독립 평가가 필요함을 시사한다.
 
@@ -705,7 +705,7 @@ SPS의 원 연구 [1]에서도 단일 트리(SPT)의 개선은 데이터셋에 �
 
 ### E. 향후 연구
 
-결과는 루트 근처의 분할 선택이 성능을 좌우하고 깊은 노드의 선택은 예측을 거의 바꾸지 않는다는 점을 보여 준다. 따라서 탐색 비용을 위쪽 노드에 집중하는 방향이 유망하다. 위쪽 몇 단계에서만 Look-ahead나 후보 비교를 하고 그 아래는 탐욕적으로 분할하는 혼합 전략(SPLIT [12]과 같은 방향), 위쪽 분할 후보를 각각 몇 단계 아래까지 키워 본 뒤 고르는 방식, 그리고 위쪽 탐색의 이득을 가려내기 위한 반복 내부 교차검증처럼 변동이 작은 선택 기준을 검토할 수 있다. 탐색 확률을 0.5 이상으로 높이거나 위치를 루트 근처로 제한한 무작위 탐색도 같은 맥락에서 확인할 필요가 있다.
+결과는 루트 근처의 분할 선택이 성능을 좌우하고 깊은 노드의 선택은 예측을 거의 바꾸지 않는다는 점을 보여 준다. 따라서 탐색 비용을 위쪽 노드에 집중하는 방향이 유망하다. 위쪽 몇 단계에서만 Look-ahead나 후보 비교를 하고 그 아래는 탐욕적으로 분할하는 혼합 전략(SPLIT [13]과 같은 방향), 위쪽 분할 후보를 각각 몇 단계 아래까지 키워 본 뒤 고르는 방식, 그리고 위쪽 탐색의 이득을 가려내기 위한 반복 내부 교차검증처럼 변동이 작은 선택 기준을 검토할 수 있다. 탐색 확률을 0.5 이상으로 높이거나 위치를 루트 근처로 제한한 무작위 탐색도 같은 맥락에서 확인할 필요가 있다.
 
 분할 점수 쪽에서는 지니 외의 분할 지표(엔트로피, Hellinger 거리 등)와 노드마다 지표를 바꾸는 방식, 그리고 잎 수나 깊이를 직접 줄이는 트리형 정규화를 검토할 수 있다. 정규화된 분할 점수를 더 많은 독립 데이터셋에서 평가하여 효과의 크기를 확정하고, SPET [1]와 같은 앙상블에 결합했을 때의 효과를 확인하는 것도 후속 연구로 남는다.
 
@@ -801,46 +801,45 @@ SPS의 원 연구 [1]에서도 단일 트리(SPT)의 개선은 데이터셋에 �
 ## 참고문헌 (REFERENCES)
 
 [1] J. Choi, Y. Lee, E. Yun, and G. Lee, "Sparse probabilistic splits for tree ensembles: A tunable regularizer for stable generalization on tabular data," *IEEE Access*, vol. 14, pp. 7430–7442, 2026, doi: 10.1109/ACCESS.2026.3651790.
-[2] J. R. Quinlan, "Induction of decision trees," *Mach. Learn.*, vol. 1, no. 1, pp. 81–106, 1986.
-[3] L. Breiman, J. H. Friedman, R. A. Olshen, and C. J. Stone, *Classification and Regression Trees*. Belmont, CA, USA: Wadsworth, 1984.
-[4] L. Breiman, "Random forests," *Mach. Learn.*, vol. 45, no. 1, pp. 5–32, 2001.
-[5] L. Breiman, "Bagging predictors," *Mach. Learn.*, vol. 24, no. 2, pp. 123–140, 1996.
-[6] P. Geurts, D. Ernst, and L. Wehenkel, "Extremely randomized trees," *Mach. Learn.*, vol. 63, no. 1, pp. 3–42, 2006.
-[7] L. Grinsztajn, E. Oyallon, and G. Varoquaux, "Why do tree-based models still outperform deep learning on typical tabular data?" in *Proc. NeurIPS*, 2022, pp. 507–520.
-[8] R. Shwartz-Ziv and A. Armon, "Tabular data: Deep learning is not all you need," *Inf. Fusion*, vol. 81, pp. 84–90, 2022.
-[9] R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, 2nd ed. Cambridge, MA, USA: MIT Press, 2018.
-[10] S. K. Murthy and S. Salzberg, "Lookahead and pathology in decision tree induction," in *Proc. 14th Int. Joint Conf. Artif. Intell. (IJCAI)*, 1995, pp. 1025–1032.
-[11] S. Esmeir and S. Markovitch, "Anytime learning of decision trees," *J. Mach. Learn. Res.*, vol. 8, pp. 891–933, 2007.
-[12] V. Babbar, H. McTavish, C. Rudin, and M. Seltzer, "Near-optimal decision trees in a SPLIT second," in *Proc. 42nd Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 267, 2025, pp. 2114–2175.
-[13] S. Esmeir and S. Markovitch, "Lookahead-based algorithms for anytime induction of decision trees," in *Proc. 21st Int. Conf. Mach. Learn. (ICML)*, Banff, AB, Canada, 2004, ACM Int. Conf. Proc. Ser., vol. 69, doi: 10.1145/1015330.1015373.
-[14] L. Hyafil and R. L. Rivest, "Constructing optimal binary decision trees is NP-complete," *Inf. Process. Lett.*, vol. 5, no. 1, pp. 15–17, 1976.
-[15] J. Demšar, "Statistical comparisons of classifiers over multiple data sets," *J. Mach. Learn. Res.*, vol. 7, pp. 1–30, 2006.
-[16] M. Friedman, "The use of ranks to avoid the assumption of normality implicit in the analysis of variance," *J. Amer. Statist. Assoc.*, vol. 32, no. 200, pp. 675–701, 1937.
-[17] F. Wilcoxon, "Individual comparisons by ranking methods," *Biometrics Bull.*, vol. 1, no. 6, pp. 80–83, 1945.
-[18] S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, "Leakage in data mining: Formulation, detection, and avoidance," *ACM Trans. Knowl. Discov. Data*, vol. 6, no. 4, pp. 1–21, 2012.
-[19] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, vol. 12, pp. 2825–2830, 2011.
-[20] M. McCann and A. Johnston, "SECOM," UCI Machine Learning Repository, 2008, doi: 10.24432/C54305.
-[21] P. Cortez, A. Cerdeira, F. Almeida, T. Matos, and J. Reis, "Modeling wine preferences by data mining from physicochemical properties," *Decis. Support Syst.*, vol. 47, no. 4, pp. 547–553, 2009.
-[22] M. Buscema, S. Terzi, and W. Tastle, "Steel Plates Faults," UCI Machine Learning Repository, 2010, doi: 10.24432/C5J88N.
-[23] M. Sikora and Ł. Wróbel, "Application of rule induction algorithms for analysis of data collected by seismic hazard monitoring systems in coal mines," *Arch. Min. Sci.*, vol. 55, no. 1, pp. 91–114, 2010.
-[24] N. Helwig, E. Pignanelli, and A. Schütze, "Condition monitoring of a complex hydraulic system using multivariate statistics," in *Proc. IEEE I2MTC*, 2015, pp. 210–215.
-[25] W. Wolberg, O. Mangasarian, N. Street, and W. Street, "Breast Cancer Wisconsin (Diagnostic)," UCI Machine Learning Repository, 1993, doi: 10.24432/C5DW2B.
-[26] V. G. Sigillito, S. P. Wing, L. V. Hutton, and K. B. Baker, "Classification of radar returns from the ionosphere using neural networks," *Johns Hopkins APL Tech. Dig.*, vol. 10, pp. 262–266, 1989.
-[27] R. P. Gorman and T. J. Sejnowski, "Analysis of hidden units in a layered network trained to classify sonar targets," *Neural Netw.*, vol. 1, no. 1, pp. 75–89, 1988.
-[28] K. Mansouri, T. Ringsted, D. Ballabio, R. Todeschini, and V. Consonni, "Quantitative structure–activity relationship models for ready biodegradability of chemicals," *J. Chem. Inf. Model.*, vol. 53, no. 4, pp. 867–878, 2013.
-[29] B. Antal and A. Hajdu, "An ensemble-based system for automatic screening of diabetic retinopathy," *Knowl.-Based Syst.*, vol. 60, pp. 20–27, 2014.
-[30] R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed. Hoboken, NJ, USA: Wiley, 2019.
-[31] C. Bergmeir and J. M. Benítez, "On the use of cross-validation for time series predictor evaluation," *Inf. Sci.*, vol. 191, pp. 192–213, 2012.
-[32] T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, 2016, pp. 785–794, doi: 10.1145/2939672.2939785.
-[33] G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, "LightGBM: A highly efficient gradient boosting decision tree," in *Adv. Neural Inf. Process. Syst.*, vol. 30, 2017, pp. 3146–3154.
-[34] G. Blanc, J. Lange, C. Pabbaraju, C. Sullivan, L.-Y. Tan, and M. Tiwari, "Harnessing the power of choices in decision tree learning," in *Adv. Neural Inf. Process. Syst.*, vol. 36, 2023.
-[35] H. McTavish, C. Zhong, R. Achermann, I. Karimalis, J. Chen, C. Rudin, and M. Seltzer, "Fast sparse decision tree optimization via reference ensembles," in *Proc. AAAI Conf. Artif. Intell.*, vol. 36, no. 9, 2022, pp. 9604–9613, doi: 10.1609/aaai.v36i9.21194.
-[36] M. Á. Carreira-Perpiñán and P. Tavallali, "Alternating optimization of decision trees, with application to learning sparse oblique trees," in *Adv. Neural Inf. Process. Syst.*, vol. 31, 2018.
-[37] W.-Y. Loh and Y.-S. Shih, "Split selection methods for classification trees," *Statist. Sinica*, vol. 7, no. 4, pp. 815–840, 1997.
-[38] C. Strobl, A.-L. Boulesteix, and T. Augustin, "Unbiased split selection for classification trees based on the Gini index," *Comput. Statist. Data Anal.*, vol. 52, no. 1, pp. 483–501, 2007, doi: 10.1016/j.csda.2006.12.030.
-[39] T. Hothorn, K. Hornik, and A. Zeileis, "Unbiased recursive partitioning: A conditional inference framework," *J. Comput. Graph. Statist.*, vol. 15, no. 3, pp. 651–674, 2006, doi: 10.1198/106186006X133933.
-[40] D. Bertsimas and J. Dunn, "Optimal classification trees," *Mach. Learn.*, vol. 106, no. 7, pp. 1039–1082, 2017.
-[41] J. Lin, C. Zhong, D. Hu, C. Rudin, and M. Seltzer, "Generalized and scalable optimal sparse decision trees," in *Proc. 37th Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 119, 2020, pp. 6150–6160.
-[42] E. Demirović, A. Lukina, E. Hebrard, J. Chan, J. Bailey, C. Leckie, K. Ramamohanarao, and P. J. Stuckey, "MurTree: Optimal decision trees via dynamic programming and search," *J. Mach. Learn. Res.*, vol. 23, no. 26, pp. 1–47, 2022.
-[43] T. Vidal and M. Schiffer, "Born-again tree ensembles," in *Proc. 37th Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 119, 2020, pp. 9743–9753.
-
+[2] L. Grinsztajn, E. Oyallon, and G. Varoquaux, "Why do tree-based models still outperform deep learning on typical tabular data?" in *Proc. NeurIPS*, 2022, pp. 507–520.
+[3] R. Shwartz-Ziv and A. Armon, "Tabular data: Deep learning is not all you need," *Inf. Fusion*, vol. 81, pp. 84–90, 2022.
+[4] J. R. Quinlan, "Induction of decision trees," *Mach. Learn.*, vol. 1, no. 1, pp. 81–106, 1986.
+[5] L. Breiman, J. H. Friedman, R. A. Olshen, and C. J. Stone, *Classification and Regression Trees*. Belmont, CA, USA: Wadsworth, 1984.
+[6] L. Breiman, "Random forests," *Mach. Learn.*, vol. 45, no. 1, pp. 5–32, 2001.
+[7] L. Hyafil and R. L. Rivest, "Constructing optimal binary decision trees is NP-complete," *Inf. Process. Lett.*, vol. 5, no. 1, pp. 15–17, 1976.
+[8] L. Breiman, "Bagging predictors," *Mach. Learn.*, vol. 24, no. 2, pp. 123–140, 1996.
+[9] P. Geurts, D. Ernst, and L. Wehenkel, "Extremely randomized trees," *Mach. Learn.*, vol. 63, no. 1, pp. 3–42, 2006.
+[10] R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, 2nd ed. Cambridge, MA, USA: MIT Press, 2018.
+[11] S. K. Murthy and S. Salzberg, "Lookahead and pathology in decision tree induction," in *Proc. 14th Int. Joint Conf. Artif. Intell. (IJCAI)*, 1995, pp. 1025–1032.
+[12] S. Esmeir and S. Markovitch, "Anytime learning of decision trees," *J. Mach. Learn. Res.*, vol. 8, pp. 891–933, 2007.
+[13] V. Babbar, H. McTavish, C. Rudin, and M. Seltzer, "Near-optimal decision trees in a SPLIT second," in *Proc. 42nd Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 267, 2025, pp. 2114–2175.
+[14] S. Esmeir and S. Markovitch, "Lookahead-based algorithms for anytime induction of decision trees," in *Proc. 21st Int. Conf. Mach. Learn. (ICML)*, Banff, AB, Canada, 2004, ACM Int. Conf. Proc. Ser., vol. 69, doi: 10.1145/1015330.1015373.
+[15] D. Bertsimas and J. Dunn, "Optimal classification trees," *Mach. Learn.*, vol. 106, no. 7, pp. 1039–1082, 2017.
+[16] J. Lin, C. Zhong, D. Hu, C. Rudin, and M. Seltzer, "Generalized and scalable optimal sparse decision trees," in *Proc. 37th Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 119, 2020, pp. 6150–6160.
+[17] E. Demirović, A. Lukina, E. Hebrard, J. Chan, J. Bailey, C. Leckie, K. Ramamohanarao, and P. J. Stuckey, "MurTree: Optimal decision trees via dynamic programming and search," *J. Mach. Learn. Res.*, vol. 23, no. 26, pp. 1–47, 2022.
+[18] T. Vidal, T. Pacheco, and M. Schiffer, "Born-again tree ensembles," in *Proc. 37th Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 119, 2020, pp. 9743–9753.
+[19] M. McCann and A. Johnston, "SECOM," UCI Machine Learning Repository, 2008, doi: 10.24432/C54305.
+[20] S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, "Leakage in data mining: Formulation, detection, and avoidance," *ACM Trans. Knowl. Discov. Data*, vol. 6, no. 4, pp. 1–21, 2012.
+[21] C. Bergmeir and J. M. Benítez, "On the use of cross-validation for time series predictor evaluation," *Inf. Sci.*, vol. 191, pp. 192–213, 2012.
+[22] R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed. Hoboken, NJ, USA: Wiley, 2019.
+[23] W.-Y. Loh and Y.-S. Shih, "Split selection methods for classification trees," *Statist. Sinica*, vol. 7, no. 4, pp. 815–840, 1997.
+[24] C. Strobl, A.-L. Boulesteix, and T. Augustin, "Unbiased split selection for classification trees based on the Gini index," *Comput. Statist. Data Anal.*, vol. 52, no. 1, pp. 483–501, 2007, doi: 10.1016/j.csda.2006.12.030.
+[25] T. Hothorn, K. Hornik, and A. Zeileis, "Unbiased recursive partitioning: A conditional inference framework," *J. Comput. Graph. Statist.*, vol. 15, no. 3, pp. 651–674, 2006, doi: 10.1198/106186006X133933.
+[26] T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, 2016, pp. 785–794, doi: 10.1145/2939672.2939785.
+[27] G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, "LightGBM: A highly efficient gradient boosting decision tree," in *Adv. Neural Inf. Process. Syst.*, vol. 30, 2017, pp. 3146–3154.
+[28] G. Blanc, J. Lange, C. Pabbaraju, C. Sullivan, L.-Y. Tan, and M. Tiwari, "Harnessing the power of choices in decision tree learning," in *Adv. Neural Inf. Process. Syst.*, vol. 36, 2023.
+[29] H. McTavish, C. Zhong, R. Achermann, I. Karimalis, J. Chen, C. Rudin, and M. Seltzer, "Fast sparse decision tree optimization via reference ensembles," in *Proc. AAAI Conf. Artif. Intell.*, vol. 36, no. 9, 2022, pp. 9604–9613, doi: 10.1609/aaai.v36i9.21194.
+[30] M. Á. Carreira-Perpiñán and P. Tavallali, "Alternating optimization of decision trees, with application to learning sparse oblique trees," in *Adv. Neural Inf. Process. Syst.*, vol. 31, 2018.
+[31] P. Cortez, A. Cerdeira, F. Almeida, T. Matos, and J. Reis, "Modeling wine preferences by data mining from physicochemical properties," *Decis. Support Syst.*, vol. 47, no. 4, pp. 547–553, 2009.
+[32] M. Buscema, S. Terzi, and W. Tastle, "Steel Plates Faults," UCI Machine Learning Repository, 2010, doi: 10.24432/C5J88N.
+[33] M. Sikora and Ł. Wróbel, "Application of rule induction algorithms for analysis of data collected by seismic hazard monitoring systems in coal mines," *Arch. Min. Sci.*, vol. 55, no. 1, pp. 91–114, 2010.
+[34] N. Helwig, E. Pignanelli, and A. Schütze, "Condition monitoring of a complex hydraulic system using multivariate statistics," in *Proc. IEEE I2MTC*, 2015, pp. 210–215.
+[35] W. Wolberg, O. Mangasarian, N. Street, and W. Street, "Breast Cancer Wisconsin (Diagnostic)," UCI Machine Learning Repository, 1993, doi: 10.24432/C5DW2B.
+[36] V. G. Sigillito, S. P. Wing, L. V. Hutton, and K. B. Baker, "Classification of radar returns from the ionosphere using neural networks," *Johns Hopkins APL Tech. Dig.*, vol. 10, pp. 262–266, 1989.
+[37] R. P. Gorman and T. J. Sejnowski, "Analysis of hidden units in a layered network trained to classify sonar targets," *Neural Netw.*, vol. 1, no. 1, pp. 75–89, 1988.
+[38] K. Mansouri, T. Ringsted, D. Ballabio, R. Todeschini, and V. Consonni, "Quantitative structure–activity relationship models for ready biodegradability of chemicals," *J. Chem. Inf. Model.*, vol. 53, no. 4, pp. 867–878, 2013.
+[39] B. Antal and A. Hajdu, "An ensemble-based system for automatic screening of diabetic retinopathy," *Knowl.-Based Syst.*, vol. 60, pp. 20–27, 2014.
+[40] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, vol. 12, pp. 2825–2830, 2011.
+[41] M. Friedman, "The use of ranks to avoid the assumption of normality implicit in the analysis of variance," *J. Amer. Statist. Assoc.*, vol. 32, no. 200, pp. 675–701, 1937.
+[42] J. Demšar, "Statistical comparisons of classifiers over multiple data sets," *J. Mach. Learn. Res.*, vol. 7, pp. 1–30, 2006.
+[43] F. Wilcoxon, "Individual comparisons by ranking methods," *Biometrics Bull.*, vol. 1, no. 6, pp. 80–83, 1945.
