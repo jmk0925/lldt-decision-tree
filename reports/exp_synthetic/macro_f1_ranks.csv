@@ -1,0 +1,5 @@
+dataset,adaptive_spt,aspt,aspt_lldt,cart,lldt,rbc_g5,selective_spt,shrink_cart,sk_cart,spt
+syn_base,3.0,4.0,2.0,6.0,1.0,8.0,9.0,10.0,7.0,5.0
+syn_highdim,3.0,6.0,1.0,10.0,7.0,2.0,9.0,5.0,8.0,4.0
+syn_imbalanced,8.0,10.0,2.0,5.0,1.0,4.0,7.0,9.0,6.0,3.0
+syn_secom_like,9.0,2.0,10.0,3.0,8.0,5.0,4.0,7.0,1.0,6.0

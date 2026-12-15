@@ -15,6 +15,7 @@
 | [exp_rbc_final](exp_rbc_final/report.md) | yujin | 2026-12-11 17:03:14 +0900 | e521e04 | 자동 실행(run_queue) |
 | [exp_reg_final](exp_reg_final/report.md) | yujin | 2026-12-11 12:04:12 +0900 | 1ff3ae2 | 자동 실행(run_queue) |
 | [exp_shrink_final](exp_shrink_final/report.md) | yujin | 2026-12-11 12:42:24 +0900 | 0acb7ba | 자동 실행(run_queue) |
+| [exp_synthetic](exp_synthetic/report.md) | jmk0926 | 2026-12-15 17:48:08 +0900 | 1581d82 | 자동 실행(run_queue) |
 | [exp_v2_final](exp_v2_final/report.md) | yujin | 2026-12-11 11:36:13 +0900 | 1ff3ae2 |  |
 | [exp_vte_final](exp_vte_final/report.md) | yujin | 2026-12-11 15:32:18 +0900 | 4c9c3ff | 자동 실행(run_queue) |
 | [hydraulic_fix_check](hydraulic_fix_check/report.md) | yujin | 2026-12-11 12:22:45 +0900 | 0acb7ba | 자동 실행(run_queue) |
