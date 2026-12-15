@@ -7,7 +7,7 @@
 | [alpha_sensitivity](alpha_sensitivity/report.md) | jmk0925 | 2026-12-04 19:11:10 +0900 | fbc2b1f | Selective α 민감도 |
 | [exp1](exp1/report.md) | jmk0925 | 2026-12-04 18:26:28 +0900 | d67d409 | 실험1 최종본 (SECOM은 내부 검증 수정 후 재실행분) |
 | [exp2_matched](exp2_matched/report.md) | jmk0925 | 2026-12-08 20:45:17 +0900 | 5544a89 | 실험 2 탐색량 통제 (Mac 실행, Hydraulic 기준 파일 적용, 성능 지표만 사용) |
-| [exp3_robustness](exp3_robustness/report.md) | jmk0925 | 2026-12-08 21:22:23 +0900 | 62ff2cb | 자동 실행(run_queue) |
+| [exp3_robustness](exp3_robustness/report.md) | jmk0926 | 2026-12-15 17:26:13 +0900 | 1581d82 | 자동 실행(run_queue) |
 | [exp_final](exp_final/report.md) | jmk0925 | 2026-12-09 18:51:53 +0900 | a0fdd86 | 자동 실행(run_queue) |
 | [exp_h4](exp_h4/report.md) | jmk0926 | 2026-12-15 17:20:41 +0900 | 1581d82 |  |
 | [exp_independent_fixed](exp_independent_fixed/report.md) | yujin | 2026-12-11 18:10:57 +0900 | 5735378 | 자동 실행(run_queue) |

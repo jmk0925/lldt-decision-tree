@@ -1,6 +1,6 @@
-dataset,adaptive_spt,aspt,aspt_lldt,cart,lldt,selective_spt,sk_cart,spt
-hydraulic,1.0,7.0,3.0,4.0,2.0,6.0,8.0,5.0
-secom,8.0,5.0,4.0,1.0,2.0,3.0,6.0,7.0
-seismic_bumps,7.0,4.0,1.0,3.0,8.0,6.0,5.0,2.0
-steel,8.0,5.0,3.0,4.0,1.0,2.0,6.0,7.0
-wine_quality,3.0,5.0,4.0,7.0,1.0,8.0,6.0,2.0
+dataset,adaptive_spt,aspt,aspt_lldt,cart,lldt,rbc_g5,selective_spt,shrink_cart,sk_cart,spt
+hydraulic,1.0,9.0,5.0,6.0,3.0,2.0,8.0,4.0,10.0,7.0
+secom,10.0,7.0,6.0,3.0,4.0,1.0,5.0,2.0,8.0,9.0
+seismic_bumps,9.0,6.0,2.0,5.0,10.0,1.0,8.0,4.0,7.0,3.0
+steel,10.0,6.0,4.0,5.0,1.0,7.0,2.0,3.0,8.0,9.0
+wine_quality,3.0,6.0,5.0,9.0,1.0,4.0,10.0,7.0,8.0,2.0

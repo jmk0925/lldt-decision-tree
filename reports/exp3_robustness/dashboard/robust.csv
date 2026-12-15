@@ -299,6 +299,66 @@ hydraulic,lldt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.03272,0.0716,0.03889,15
 hydraulic,lldt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.9696,0.86097,-0.10863,15
 hydraulic,lldt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.96825,0.80126,-0.16699,15
 hydraulic,lldt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.96728,0.9284,-0.03889,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,fnr,0.02531,0.04414,0.01883,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.97066,0.9487,-0.02196,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.97106,0.93898,-0.03208,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,recall,0.97469,0.95586,-0.01883,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,fnr,0.02531,0.04383,0.01852,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,macro_f1,0.97066,0.91614,-0.05452,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,pr_auc,0.97106,0.88233,-0.08874,15
+hydraulic,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,recall,0.97469,0.95617,-0.01852,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.02531,0.05617,0.03086,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.97066,0.93074,-0.03992,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.97106,0.91415,-0.05691,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.97469,0.94383,-0.03086,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.02531,0.07222,0.04691,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.97066,0.89942,-0.07124,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.97106,0.86317,-0.10789,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.97469,0.92778,-0.04691,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.02531,0.1179,0.09259,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.97066,0.83507,-0.13559,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.97106,0.78444,-0.18662,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.97469,0.8821,-0.09259,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.02531,0.15185,0.12654,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.97066,0.77516,-0.1955,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.97106,0.71672,-0.25435,15
+hydraulic,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.97469,0.84815,-0.12654,15
+hydraulic,rbc_g5,column,변수 단절,0.1,column:0.1,,fnr,0.02531,0.08457,0.05926,15
+hydraulic,rbc_g5,column,변수 단절,0.1,column:0.1,,macro_f1,0.97066,0.89857,-0.07209,15
+hydraulic,rbc_g5,column,변수 단절,0.1,column:0.1,,pr_auc,0.97106,0.88142,-0.08964,15
+hydraulic,rbc_g5,column,변수 단절,0.1,column:0.1,,recall,0.97469,0.91543,-0.05926,15
+hydraulic,rbc_g5,column,변수 단절,0.2,column:0.2,,fnr,0.02531,0.08673,0.06142,15
+hydraulic,rbc_g5,column,변수 단절,0.2,column:0.2,,macro_f1,0.97066,0.85973,-0.11093,15
+hydraulic,rbc_g5,column,변수 단절,0.2,column:0.2,,pr_auc,0.97106,0.83557,-0.13549,15
+hydraulic,rbc_g5,column,변수 단절,0.2,column:0.2,,recall,0.97469,0.91327,-0.06142,15
+hydraulic,rbc_g5,column,변수 단절,0.3,column:0.3,,fnr,0.02531,0.1284,0.10309,15
+hydraulic,rbc_g5,column,변수 단절,0.3,column:0.3,,macro_f1,0.97066,0.7673,-0.20336,15
+hydraulic,rbc_g5,column,변수 단절,0.3,column:0.3,,pr_auc,0.97106,0.75455,-0.21651,15
+hydraulic,rbc_g5,column,변수 단절,0.3,column:0.3,,recall,0.97469,0.8716,-0.10309,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,fnr,0.02531,0.05309,0.02778,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,macro_f1,0.97066,0.92209,-0.04857,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,pr_auc,0.97106,0.92482,-0.04624,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,recall,0.97469,0.94691,-0.02778,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,fnr,0.02531,0.08302,0.05772,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,macro_f1,0.97066,0.80786,-0.1628,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,pr_auc,0.97106,0.82854,-0.14252,15
+hydraulic,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,recall,0.97469,0.91698,-0.05772,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.02531,0.29568,0.27037,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.97066,0.76581,-0.20485,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.97106,0.75213,-0.21893,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.97469,0.70432,-0.27037,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.02531,0.28395,0.25864,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.97066,0.76845,-0.20221,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.97106,0.75117,-0.2199,15
+hydraulic,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.97469,0.71605,-0.25864,15
+hydraulic,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.02531,0.03611,0.0108,15
+hydraulic,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.97066,0.91038,-0.06028,15
+hydraulic,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.97106,0.87453,-0.09653,15
+hydraulic,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,recall,0.97469,0.96389,-0.0108,15
+hydraulic,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.02531,0.04877,0.02346,15
+hydraulic,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.97066,0.87422,-0.09644,15
+hydraulic,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.97106,0.83173,-0.13933,15
+hydraulic,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,recall,0.97469,0.95123,-0.02346,15
 hydraulic,selective_spt,block,시간 구간 장애,0.1,block:0.1,,fnr,0.0321,0.04352,0.01142,15
 hydraulic,selective_spt,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.96688,0.95204,-0.01484,15
 hydraulic,selective_spt,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.96961,0.94787,-0.02175,15
@@ -359,6 +419,66 @@ hydraulic,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.0321,0.04568,0.01
 hydraulic,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.96688,0.88398,-0.0829,15
 hydraulic,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.96961,0.80871,-0.16091,15
 hydraulic,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.9679,0.95432,-0.01358,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,fnr,0.03179,0.04938,0.01759,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.96945,0.94808,-0.02137,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.9762,0.94603,-0.03018,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,recall,0.96821,0.95062,-0.01759,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,fnr,0.03179,0.0537,0.02191,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,macro_f1,0.96945,0.91303,-0.05642,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,pr_auc,0.9762,0.89578,-0.08042,15
+hydraulic,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,recall,0.96821,0.9463,-0.02191,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.03179,0.06204,0.03025,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.96945,0.9321,-0.03735,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.9762,0.92128,-0.05493,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.96821,0.93796,-0.03025,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.03179,0.08272,0.05093,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.96945,0.89974,-0.06971,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.9762,0.87219,-0.10401,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.96821,0.91728,-0.05093,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.03179,0.12654,0.09475,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.96945,0.83782,-0.13163,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.9762,0.79613,-0.18008,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.96821,0.87346,-0.09475,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.03179,0.16728,0.13549,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.96945,0.77428,-0.19517,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.9762,0.7243,-0.25191,15
+hydraulic,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.96821,0.83272,-0.13549,15
+hydraulic,shrink_cart,column,변수 단절,0.1,column:0.1,,fnr,0.03179,0.06543,0.03364,15
+hydraulic,shrink_cart,column,변수 단절,0.1,column:0.1,,macro_f1,0.96945,0.90557,-0.06387,15
+hydraulic,shrink_cart,column,변수 단절,0.1,column:0.1,,pr_auc,0.9762,0.89865,-0.07755,15
+hydraulic,shrink_cart,column,변수 단절,0.1,column:0.1,,recall,0.96821,0.93457,-0.03364,15
+hydraulic,shrink_cart,column,변수 단절,0.2,column:0.2,,fnr,0.03179,0.12037,0.08858,15
+hydraulic,shrink_cart,column,변수 단절,0.2,column:0.2,,macro_f1,0.96945,0.84944,-0.12001,15
+hydraulic,shrink_cart,column,변수 단절,0.2,column:0.2,,pr_auc,0.9762,0.83655,-0.13965,15
+hydraulic,shrink_cart,column,변수 단절,0.2,column:0.2,,recall,0.96821,0.87963,-0.08858,15
+hydraulic,shrink_cart,column,변수 단절,0.3,column:0.3,,fnr,0.03179,0.13704,0.10525,15
+hydraulic,shrink_cart,column,변수 단절,0.3,column:0.3,,macro_f1,0.96945,0.77505,-0.19439,15
+hydraulic,shrink_cart,column,변수 단절,0.3,column:0.3,,pr_auc,0.9762,0.77537,-0.20083,15
+hydraulic,shrink_cart,column,변수 단절,0.3,column:0.3,,recall,0.96821,0.86296,-0.10525,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,fnr,0.03179,0.07006,0.03827,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,macro_f1,0.96945,0.91193,-0.05751,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,pr_auc,0.9762,0.92163,-0.05457,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,recall,0.96821,0.92994,-0.03827,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,fnr,0.03179,0.11543,0.08364,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,macro_f1,0.96945,0.82205,-0.1474,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,pr_auc,0.9762,0.81506,-0.16115,15
+hydraulic,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,recall,0.96821,0.88457,-0.08364,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.03179,0.28241,0.25062,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.96945,0.77943,-0.19002,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.9762,0.7532,-0.223,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.96821,0.71759,-0.25062,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.03179,0.27099,0.2392,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.96945,0.78119,-0.18825,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.9762,0.75396,-0.22224,15
+hydraulic,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.96821,0.72901,-0.2392,15
+hydraulic,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.03179,0.05093,0.01914,15
+hydraulic,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.96945,0.90861,-0.06084,15
+hydraulic,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.9762,0.86933,-0.10688,15
+hydraulic,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,recall,0.96821,0.94907,-0.01914,15
+hydraulic,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.03179,0.06821,0.03642,15
+hydraulic,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.96945,0.872,-0.09745,15
+hydraulic,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.9762,0.82309,-0.15311,15
+hydraulic,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,recall,0.96821,0.93179,-0.03642,15
 hydraulic,sk_cart,block,시간 구간 장애,0.1,block:0.1,,fnr,0.0358,0.04784,0.01204,15
 hydraulic,sk_cart,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.96386,0.94856,-0.01529,15
 hydraulic,sk_cart,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.97057,0.94457,-0.026,15
@@ -799,6 +919,58 @@ secom,lldt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.93939,0.97273,0.03333,15
 secom,lldt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.49822,0.49833,0.00011,15
 secom,lldt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.07084,0.0768,0.00597,15
 secom,lldt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.06061,0.02727,-0.03333,15
+secom,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,fnr,0.88121,0.88424,0.00303,15
+secom,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.51503,0.51385,-0.00118,15
+secom,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.06536,0.0654,4e-05,15
+secom,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,recall,0.11879,0.11576,-0.00303,15
+secom,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,fnr,0.88121,0.88222,0.00101,15
+secom,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,macro_f1,0.51503,0.51531,0.00028,15
+secom,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,pr_auc,0.06536,0.06678,0.00142,15
+secom,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,recall,0.11879,0.11778,-0.00101,15
+secom,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.88121,0.90505,0.02384,15
+secom,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.51503,0.51133,-0.0037,15
+secom,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.06536,0.06367,-0.00169,15
+secom,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.11879,0.09495,-0.02384,15
+secom,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.88121,0.92424,0.04303,15
+secom,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.51503,0.50691,-0.00812,15
+secom,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.06536,0.06439,-0.00097,15
+secom,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.11879,0.07576,-0.04303,15
+secom,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.88121,0.91838,0.03717,15
+secom,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.51503,0.50913,-0.0059,15
+secom,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.06536,0.06423,-0.00113,15
+secom,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.11879,0.08162,-0.03717,15
+secom,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.88121,0.93313,0.05192,15
+secom,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.51503,0.50666,-0.00837,15
+secom,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.06536,0.06281,-0.00255,15
+secom,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.11879,0.06687,-0.05192,15
+secom,rbc_g5,column,변수 단절,0.1,column:0.1,,fnr,0.88121,0.91172,0.03051,15
+secom,rbc_g5,column,변수 단절,0.1,column:0.1,,macro_f1,0.51503,0.50891,-0.00612,15
+secom,rbc_g5,column,변수 단절,0.1,column:0.1,,pr_auc,0.06536,0.06392,-0.00144,15
+secom,rbc_g5,column,변수 단절,0.1,column:0.1,,recall,0.11879,0.08828,-0.03051,15
+secom,rbc_g5,column,변수 단절,0.2,column:0.2,,fnr,0.88121,0.91778,0.03657,15
+secom,rbc_g5,column,변수 단절,0.2,column:0.2,,macro_f1,0.51503,0.50893,-0.0061,15
+secom,rbc_g5,column,변수 단절,0.2,column:0.2,,pr_auc,0.06536,0.06353,-0.00183,15
+secom,rbc_g5,column,변수 단절,0.2,column:0.2,,recall,0.11879,0.08222,-0.03657,15
+secom,rbc_g5,column,변수 단절,0.3,column:0.3,,fnr,0.88121,0.93111,0.0499,15
+secom,rbc_g5,column,변수 단절,0.3,column:0.3,,macro_f1,0.51503,0.50439,-0.01064,15
+secom,rbc_g5,column,변수 단절,0.3,column:0.3,,pr_auc,0.06536,0.06552,0.00016,15
+secom,rbc_g5,column,변수 단절,0.3,column:0.3,,recall,0.11879,0.06889,-0.0499,15
+secom,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.88121,0.93273,0.05152,15
+secom,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.51503,0.50919,-0.00584,15
+secom,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.06536,0.06463,-0.00073,15
+secom,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.11879,0.06727,-0.05152,15
+secom,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.88121,0.92121,0.04,15
+secom,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.51503,0.51593,0.0009,15
+secom,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.06536,0.06576,0.0004,15
+secom,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.11879,0.07879,-0.04,15
+secom,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.88121,0.90121,0.02,15
+secom,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.51503,0.51507,4e-05,15
+secom,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.06536,0.06844,0.00308,15
+secom,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,recall,0.11879,0.09879,-0.02,15
+secom,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.88121,0.95273,0.07152,15
+secom,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.51503,0.50737,-0.00766,15
+secom,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.06536,0.06684,0.00148,15
+secom,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,recall,0.11879,0.04727,-0.07152,15
 secom,selective_spt,block,시간 구간 장애,0.1,block:0.1,,fnr,0.9512,0.95899,0.00779,15
 secom,selective_spt,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.49563,0.48946,-0.00617,15
 secom,selective_spt,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.06897,0.0676,-0.00137,15
@@ -851,6 +1023,58 @@ secom,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.9512,0.98251,0.03131,
 secom,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.49563,0.49448,-0.00116,15
 secom,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.06897,0.06534,-0.00363,15
 secom,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.0488,0.01749,-0.03131,15
+secom,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,fnr,0.97091,0.97394,0.00303,15
+secom,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.50351,0.50035,-0.00317,15
+secom,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.0649,0.06207,-0.00283,15
+secom,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,recall,0.02909,0.02606,-0.00303,15
+secom,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,fnr,0.97091,0.9598,-0.01111,15
+secom,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,macro_f1,0.50351,0.50589,0.00238,15
+secom,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,pr_auc,0.0649,0.06805,0.00315,15
+secom,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,recall,0.02909,0.0402,0.01111,15
+secom,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.97091,0.97394,0.00303,15
+secom,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.50351,0.50123,-0.00229,15
+secom,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.0649,0.0624,-0.0025,15
+secom,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.02909,0.02606,-0.00303,15
+secom,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.97091,0.97394,0.00303,15
+secom,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.50351,0.50099,-0.00252,15
+secom,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.0649,0.06435,-0.00055,15
+secom,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.02909,0.02606,-0.00303,15
+secom,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.97091,0.98121,0.0103,15
+secom,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.50351,0.49829,-0.00522,15
+secom,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.0649,0.06437,-0.00052,15
+secom,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.02909,0.01879,-0.0103,15
+secom,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.97091,0.98586,0.01495,15
+secom,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.50351,0.48802,-0.01549,15
+secom,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.0649,0.0559,-0.009,15
+secom,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.02909,0.01414,-0.01495,15
+secom,shrink_cart,column,변수 단절,0.1,column:0.1,,fnr,0.97091,0.95677,-0.01414,15
+secom,shrink_cart,column,변수 단절,0.1,column:0.1,,macro_f1,0.50351,0.50891,0.0054,15
+secom,shrink_cart,column,변수 단절,0.1,column:0.1,,pr_auc,0.0649,0.06645,0.00156,15
+secom,shrink_cart,column,변수 단절,0.1,column:0.1,,recall,0.02909,0.04323,0.01414,15
+secom,shrink_cart,column,변수 단절,0.2,column:0.2,,fnr,0.97091,0.96283,-0.00808,15
+secom,shrink_cart,column,변수 단절,0.2,column:0.2,,macro_f1,0.50351,0.50039,-0.00313,15
+secom,shrink_cart,column,변수 단절,0.2,column:0.2,,pr_auc,0.0649,0.06153,-0.00337,15
+secom,shrink_cart,column,변수 단절,0.2,column:0.2,,recall,0.02909,0.03717,0.00808,15
+secom,shrink_cart,column,변수 단절,0.3,column:0.3,,fnr,0.97091,0.96808,-0.00283,15
+secom,shrink_cart,column,변수 단절,0.3,column:0.3,,macro_f1,0.50351,0.49579,-0.00772,15
+secom,shrink_cart,column,변수 단절,0.3,column:0.3,,pr_auc,0.0649,0.06189,-0.003,15
+secom,shrink_cart,column,변수 단절,0.3,column:0.3,,recall,0.02909,0.03192,0.00283,15
+secom,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.97091,0.98,0.00909,15
+secom,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.50351,0.4987,-0.00482,15
+secom,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.0649,0.06016,-0.00473,15
+secom,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.02909,0.02,-0.00909,15
+secom,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.97091,0.98667,0.01576,15
+secom,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.50351,0.49453,-0.00899,15
+secom,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.0649,0.05571,-0.00919,15
+secom,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.02909,0.01333,-0.01576,15
+secom,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.97091,0.98,0.00909,15
+secom,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.50351,0.49625,-0.00726,15
+secom,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.0649,0.06614,0.00124,15
+secom,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,recall,0.02909,0.02,-0.00909,15
+secom,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.97091,0.98,0.00909,15
+secom,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.50351,0.49726,-0.00625,15
+secom,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.0649,0.0639,-0.001,15
+secom,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,recall,0.02909,0.02,-0.00909,15
 secom,sk_cart,block,시간 구간 장애,0.1,block:0.1,,fnr,0.95758,0.96061,0.00303,15
 secom,sk_cart,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.48941,0.48736,-0.00206,15
 secom,sk_cart,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.07661,0.07567,-0.00095,15
@@ -1307,6 +1531,66 @@ seismic_bumps,lldt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.90784,0.93333,0.02549,
 seismic_bumps,lldt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.53872,0.52376,-0.01497,15
 seismic_bumps,lldt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.14717,0.1181,-0.02907,15
 seismic_bumps,lldt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.09216,0.06667,-0.02549,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,fnr,0.88824,0.89216,0.00392,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.55565,0.55302,-0.00263,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.16514,0.1636,-0.00154,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.1,block:0.1,,recall,0.11176,0.10784,-0.00392,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,fnr,0.88824,0.89608,0.00784,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,macro_f1,0.55565,0.55126,-0.0044,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,pr_auc,0.16514,0.1595,-0.00564,15
+seismic_bumps,rbc_g5,block,시간 구간 장애,0.3,block:0.3,,recall,0.11176,0.10392,-0.00784,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.88824,0.89216,0.00392,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.55565,0.55388,-0.00177,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.16514,0.1637,-0.00144,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.11176,0.10784,-0.00392,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.88824,0.91765,0.02941,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.55565,0.5387,-0.01696,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.16514,0.1459,-0.01923,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.11176,0.08235,-0.02941,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.88824,0.92745,0.03922,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.55565,0.53124,-0.02441,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.16514,0.13404,-0.0311,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.11176,0.07255,-0.03922,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.88824,0.9451,0.05686,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.55565,0.52065,-0.03501,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.16514,0.12908,-0.03606,15
+seismic_bumps,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.11176,0.0549,-0.05686,15
+seismic_bumps,rbc_g5,column,변수 단절,0.1,column:0.1,,fnr,0.88824,0.91176,0.02353,15
+seismic_bumps,rbc_g5,column,변수 단절,0.1,column:0.1,,macro_f1,0.55565,0.53856,-0.01709,15
+seismic_bumps,rbc_g5,column,변수 단절,0.1,column:0.1,,pr_auc,0.16514,0.13613,-0.02901,15
+seismic_bumps,rbc_g5,column,변수 단절,0.1,column:0.1,,recall,0.11176,0.08824,-0.02353,15
+seismic_bumps,rbc_g5,column,변수 단절,0.2,column:0.2,,fnr,0.88824,0.91961,0.03137,15
+seismic_bumps,rbc_g5,column,변수 단절,0.2,column:0.2,,macro_f1,0.55565,0.53305,-0.02261,15
+seismic_bumps,rbc_g5,column,변수 단절,0.2,column:0.2,,pr_auc,0.16514,0.14192,-0.02322,15
+seismic_bumps,rbc_g5,column,변수 단절,0.2,column:0.2,,recall,0.11176,0.08039,-0.03137,15
+seismic_bumps,rbc_g5,column,변수 단절,0.3,column:0.3,,fnr,0.88824,0.90588,0.01765,15
+seismic_bumps,rbc_g5,column,변수 단절,0.3,column:0.3,,macro_f1,0.55565,0.53983,-0.01582,15
+seismic_bumps,rbc_g5,column,변수 단절,0.3,column:0.3,,pr_auc,0.16514,0.1464,-0.01874,15
+seismic_bumps,rbc_g5,column,변수 단절,0.3,column:0.3,,recall,0.11176,0.09412,-0.01765,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,fnr,0.88824,0.95882,0.07059,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,macro_f1,0.55565,0.50699,-0.04866,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,pr_auc,0.16514,0.12471,-0.04043,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.1,group:0.1,,recall,0.11176,0.04118,-0.07059,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,fnr,0.88824,0.93137,0.04314,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,macro_f1,0.55565,0.52335,-0.0323,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,pr_auc,0.16514,0.1224,-0.04274,15
+seismic_bumps,rbc_g5,group,센서 그룹 고장,0.2,group:0.2,,recall,0.11176,0.06863,-0.04314,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.88824,0.91961,0.03137,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.55565,0.53352,-0.02214,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.16514,0.13413,-0.03101,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.11176,0.08039,-0.03137,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.88824,0.92745,0.03922,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.55565,0.52812,-0.02754,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.16514,0.12112,-0.04402,15
+seismic_bumps,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.11176,0.07255,-0.03922,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.88824,0.93137,0.04314,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.55565,0.53105,-0.0246,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.16514,0.14166,-0.02347,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,recall,0.11176,0.06863,-0.04314,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.88824,0.97059,0.08235,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.55565,0.50364,-0.05201,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.16514,0.11731,-0.04782,15
+seismic_bumps,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,recall,0.11176,0.02941,-0.08235,15
 seismic_bumps,selective_spt,block,시간 구간 장애,0.1,block:0.1,,fnr,0.91373,0.91961,0.00588,15
 seismic_bumps,selective_spt,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.54274,0.53908,-0.00367,15
 seismic_bumps,selective_spt,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.1596,0.15756,-0.00204,15
@@ -1367,6 +1651,66 @@ seismic_bumps,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.91373,0.97255
 seismic_bumps,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.54274,0.50218,-0.04057,15
 seismic_bumps,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.1596,0.11459,-0.04501,15
 seismic_bumps,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.08627,0.02745,-0.05882,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,fnr,0.8902,0.90392,0.01373,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.5508,0.54516,-0.00563,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.14348,0.14108,-0.0024,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.1,block:0.1,,recall,0.1098,0.09608,-0.01373,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,fnr,0.8902,0.89804,0.00784,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,macro_f1,0.5508,0.54216,-0.00864,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,pr_auc,0.14348,0.13659,-0.00688,15
+seismic_bumps,shrink_cart,block,시간 구간 장애,0.3,block:0.3,,recall,0.1098,0.10196,-0.00784,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.8902,0.88824,-0.00196,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.5508,0.55113,0.00034,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.14348,0.13957,-0.0039,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.1098,0.11176,0.00196,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.8902,0.90784,0.01765,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.5508,0.54072,-0.01008,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.14348,0.13808,-0.0054,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.1098,0.09216,-0.01765,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.8902,0.93137,0.04118,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.5508,0.52458,-0.02622,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.14348,0.12432,-0.01915,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.1098,0.06863,-0.04118,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.8902,0.95294,0.06275,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.5508,0.51538,-0.03542,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.14348,0.11899,-0.02448,15
+seismic_bumps,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.1098,0.04706,-0.06275,15
+seismic_bumps,shrink_cart,column,변수 단절,0.1,column:0.1,,fnr,0.8902,0.91961,0.02941,15
+seismic_bumps,shrink_cart,column,변수 단절,0.1,column:0.1,,macro_f1,0.5508,0.53067,-0.02012,15
+seismic_bumps,shrink_cart,column,변수 단절,0.1,column:0.1,,pr_auc,0.14348,0.13261,-0.01087,15
+seismic_bumps,shrink_cart,column,변수 단절,0.1,column:0.1,,recall,0.1098,0.08039,-0.02941,15
+seismic_bumps,shrink_cart,column,변수 단절,0.2,column:0.2,,fnr,0.8902,0.91961,0.02941,15
+seismic_bumps,shrink_cart,column,변수 단절,0.2,column:0.2,,macro_f1,0.5508,0.5323,-0.01849,15
+seismic_bumps,shrink_cart,column,변수 단절,0.2,column:0.2,,pr_auc,0.14348,0.12833,-0.01515,15
+seismic_bumps,shrink_cart,column,변수 단절,0.2,column:0.2,,recall,0.1098,0.08039,-0.02941,15
+seismic_bumps,shrink_cart,column,변수 단절,0.3,column:0.3,,fnr,0.8902,0.91961,0.02941,15
+seismic_bumps,shrink_cart,column,변수 단절,0.3,column:0.3,,macro_f1,0.5508,0.53461,-0.01618,15
+seismic_bumps,shrink_cart,column,변수 단절,0.3,column:0.3,,pr_auc,0.14348,0.1326,-0.01088,15
+seismic_bumps,shrink_cart,column,변수 단절,0.3,column:0.3,,recall,0.1098,0.08039,-0.02941,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,fnr,0.8902,0.9549,0.06471,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,macro_f1,0.5508,0.51435,-0.03645,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,pr_auc,0.14348,0.12153,-0.02195,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.1,group:0.1,,recall,0.1098,0.0451,-0.06471,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,fnr,0.8902,0.93725,0.04706,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,macro_f1,0.5508,0.52351,-0.02729,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,pr_auc,0.14348,0.11183,-0.03165,15
+seismic_bumps,shrink_cart,group,센서 그룹 고장,0.2,group:0.2,,recall,0.1098,0.06275,-0.04706,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.8902,0.91765,0.02745,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.5508,0.53424,-0.01655,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.14348,0.12393,-0.01955,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.1098,0.08235,-0.02745,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.8902,0.91373,0.02353,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.5508,0.53553,-0.01527,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.14348,0.12154,-0.02194,15
+seismic_bumps,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.1098,0.08627,-0.02353,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.8902,0.92941,0.03922,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.5508,0.5293,-0.02149,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.14348,0.12046,-0.02302,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,recall,0.1098,0.07059,-0.03922,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.8902,0.95686,0.06667,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.5508,0.50972,-0.04108,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.14348,0.10726,-0.03622,15
+seismic_bumps,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,recall,0.1098,0.04314,-0.06667,15
 seismic_bumps,sk_cart,block,시간 구간 장애,0.1,block:0.1,,fnr,0.90196,0.90588,0.00392,15
 seismic_bumps,sk_cart,block,시간 구간 장애,0.1,block:0.1,,macro_f1,0.54781,0.54555,-0.00226,15
 seismic_bumps,sk_cart,block,시간 구간 장애,0.1,block:0.1,,pr_auc,0.15726,0.15672,-0.00054,15
@@ -1657,6 +2001,28 @@ steel,lldt,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.74301,0.65073,-0.09228,
 steel,lldt,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.72898,0.63107,-0.09791,15
 steel,lldt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.74301,0.5832,-0.15981,15
 steel,lldt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.72898,0.57348,-0.1555,15
+steel,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.72633,0.68875,-0.03758,15
+steel,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.70063,0.64881,-0.05182,15
+steel,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.72633,0.64186,-0.08447,15
+steel,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.70063,0.59412,-0.10651,15
+steel,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.72633,0.57806,-0.14827,15
+steel,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.70063,0.51932,-0.18131,15
+steel,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.72633,0.48704,-0.23929,15
+steel,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.70063,0.43099,-0.26964,15
+steel,rbc_g5,column,변수 단절,0.1,column:0.1,,macro_f1,0.72633,0.62266,-0.10367,15
+steel,rbc_g5,column,변수 단절,0.1,column:0.1,,pr_auc,0.70063,0.61177,-0.08886,15
+steel,rbc_g5,column,변수 단절,0.2,column:0.2,,macro_f1,0.72633,0.53274,-0.19359,15
+steel,rbc_g5,column,변수 단절,0.2,column:0.2,,pr_auc,0.70063,0.52811,-0.17252,15
+steel,rbc_g5,column,변수 단절,0.3,column:0.3,,macro_f1,0.72633,0.48817,-0.23816,15
+steel,rbc_g5,column,변수 단절,0.3,column:0.3,,pr_auc,0.70063,0.47872,-0.22191,15
+steel,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.72633,0.66448,-0.06185,15
+steel,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.70063,0.62275,-0.07788,15
+steel,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.72633,0.4905,-0.23583,15
+steel,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.70063,0.46694,-0.23369,15
+steel,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.72633,0.6305,-0.09583,15
+steel,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.70063,0.60385,-0.09678,15
+steel,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.72633,0.57491,-0.15142,15
+steel,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.70063,0.55611,-0.14452,15
 steel,selective_spt,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.7342,0.69431,-0.0399,15
 steel,selective_spt,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.70641,0.6543,-0.05211,15
 steel,selective_spt,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.7342,0.64141,-0.09279,15
@@ -1679,6 +2045,28 @@ steel,selective_spt,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.7342,0.64102,-
 steel,selective_spt,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.70641,0.60769,-0.09872,15
 steel,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.7342,0.58228,-0.15192,15
 steel,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.70641,0.55456,-0.15186,15
+steel,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.73084,0.69442,-0.03642,15
+steel,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.71152,0.6578,-0.05372,15
+steel,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.73084,0.64408,-0.08676,15
+steel,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.71152,0.60296,-0.10855,15
+steel,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.73084,0.58231,-0.14853,15
+steel,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.71152,0.52693,-0.18458,15
+steel,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.73084,0.50077,-0.23007,15
+steel,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.71152,0.43939,-0.27213,15
+steel,shrink_cart,column,변수 단절,0.1,column:0.1,,macro_f1,0.73084,0.60907,-0.12177,15
+steel,shrink_cart,column,변수 단절,0.1,column:0.1,,pr_auc,0.71152,0.61613,-0.09538,15
+steel,shrink_cart,column,변수 단절,0.2,column:0.2,,macro_f1,0.73084,0.54213,-0.18871,15
+steel,shrink_cart,column,변수 단절,0.2,column:0.2,,pr_auc,0.71152,0.52747,-0.18405,15
+steel,shrink_cart,column,변수 단절,0.3,column:0.3,,macro_f1,0.73084,0.4819,-0.24895,15
+steel,shrink_cart,column,변수 단절,0.3,column:0.3,,pr_auc,0.71152,0.47787,-0.23365,15
+steel,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.73084,0.66899,-0.06185,15
+steel,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.71152,0.64489,-0.06662,15
+steel,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.73084,0.48691,-0.24393,15
+steel,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.71152,0.47782,-0.2337,15
+steel,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.73084,0.63219,-0.09865,15
+steel,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.71152,0.60664,-0.10488,15
+steel,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.73084,0.56783,-0.16301,15
+steel,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.71152,0.55248,-0.15904,15
 steel,sk_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.7249,0.69175,-0.03315,15
 steel,sk_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.70324,0.65533,-0.0479,15
 steel,sk_cart,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.7249,0.64608,-0.07882,15
@@ -1965,6 +2353,50 @@ wine_quality,lldt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.37508,0.38362,0.00854,1
 wine_quality,lldt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.71112,0.6857,-0.02542,15
 wine_quality,lldt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.63315,0.58375,-0.0494,15
 wine_quality,lldt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.62492,0.61638,-0.00854,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.38093,0.39804,0.01711,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.70889,0.69913,-0.00975,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.63831,0.62415,-0.01415,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.61907,0.60196,-0.01711,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.38093,0.41397,0.03304,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.70889,0.69188,-0.017,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.63831,0.62127,-0.01704,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.61907,0.58603,-0.03304,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.38093,0.45807,0.07714,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.70889,0.67151,-0.03738,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.63831,0.59047,-0.04784,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.61907,0.54193,-0.07714,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.38093,0.49095,0.11002,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.70889,0.65302,-0.05587,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.63831,0.56534,-0.07297,15
+wine_quality,rbc_g5,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.61907,0.50905,-0.11002,15
+wine_quality,rbc_g5,column,변수 단절,0.1,column:0.1,,fnr,0.38093,0.40372,0.02279,15
+wine_quality,rbc_g5,column,변수 단절,0.1,column:0.1,,macro_f1,0.70889,0.69171,-0.01718,15
+wine_quality,rbc_g5,column,변수 단절,0.1,column:0.1,,pr_auc,0.63831,0.61501,-0.0233,15
+wine_quality,rbc_g5,column,변수 단절,0.1,column:0.1,,recall,0.61907,0.59628,-0.02279,15
+wine_quality,rbc_g5,column,변수 단절,0.2,column:0.2,,fnr,0.38093,0.47239,0.09146,15
+wine_quality,rbc_g5,column,변수 단절,0.2,column:0.2,,macro_f1,0.70889,0.65939,-0.0495,15
+wine_quality,rbc_g5,column,변수 단절,0.2,column:0.2,,pr_auc,0.63831,0.58023,-0.05808,15
+wine_quality,rbc_g5,column,변수 단절,0.2,column:0.2,,recall,0.61907,0.52761,-0.09146,15
+wine_quality,rbc_g5,column,변수 단절,0.3,column:0.3,,fnr,0.38093,0.38565,0.00472,15
+wine_quality,rbc_g5,column,변수 단절,0.3,column:0.3,,macro_f1,0.70889,0.67585,-0.03304,15
+wine_quality,rbc_g5,column,변수 단절,0.3,column:0.3,,pr_auc,0.63831,0.57347,-0.06484,15
+wine_quality,rbc_g5,column,변수 단절,0.3,column:0.3,,recall,0.61907,0.61435,-0.00472,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.38093,0.6842,0.30327,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.70889,0.56817,-0.14072,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.63831,0.49378,-0.14453,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.61907,0.3158,-0.30327,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.38093,0.6842,0.30327,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.70889,0.56817,-0.14072,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.63831,0.49378,-0.14453,15
+wine_quality,rbc_g5,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.61907,0.3158,-0.30327,15
+wine_quality,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.38093,0.39333,0.0124,15
+wine_quality,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.70889,0.69302,-0.01587,15
+wine_quality,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.63831,0.60917,-0.02914,15
+wine_quality,rbc_g5,mnar,센서 포화,0.05,mnar:0.05,,recall,0.61907,0.60667,-0.0124,15
+wine_quality,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.38093,0.4002,0.01927,15
+wine_quality,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.70889,0.68002,-0.02886,15
+wine_quality,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.63831,0.58417,-0.05413,15
+wine_quality,rbc_g5,mnar,센서 포화,0.1,mnar:0.1,,recall,0.61907,0.5998,-0.01927,15
 wine_quality,selective_spt,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.41179,0.42588,0.01409,15
 wine_quality,selective_spt,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.70122,0.6936,-0.00763,15
 wine_quality,selective_spt,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.63227,0.62013,-0.01214,15
@@ -2009,6 +2441,50 @@ wine_quality,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.41179,0.42287,
 wine_quality,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.70122,0.67622,-0.025,15
 wine_quality,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.63227,0.58634,-0.04593,15
 wine_quality,selective_spt,mnar,센서 포화,0.1,mnar:0.1,,recall,0.58821,0.57713,-0.01108,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.39587,0.40995,0.01409,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.70561,0.69715,-0.00846,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.63464,0.62167,-0.01298,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.05,cell:0.05,,recall,0.60413,0.59005,-0.01409,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,fnr,0.39587,0.42874,0.03287,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,macro_f1,0.70561,0.68798,-0.01763,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,pr_auc,0.63464,0.61477,-0.01987,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.1,cell:0.1,,recall,0.60413,0.57126,-0.03287,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,fnr,0.39587,0.46947,0.07361,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,macro_f1,0.70561,0.66649,-0.03912,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,pr_auc,0.63464,0.58886,-0.04578,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.2,cell:0.2,,recall,0.60413,0.53053,-0.07361,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,fnr,0.39587,0.4943,0.09843,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,macro_f1,0.70561,0.65063,-0.05498,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,pr_auc,0.63464,0.56681,-0.06783,15
+wine_quality,shrink_cart,cell,무작위 셀 누락,0.3,cell:0.3,,recall,0.60413,0.5057,-0.09843,15
+wine_quality,shrink_cart,column,변수 단절,0.1,column:0.1,,fnr,0.39587,0.44029,0.04442,15
+wine_quality,shrink_cart,column,변수 단절,0.1,column:0.1,,macro_f1,0.70561,0.68226,-0.02335,15
+wine_quality,shrink_cart,column,변수 단절,0.1,column:0.1,,pr_auc,0.63464,0.61333,-0.02131,15
+wine_quality,shrink_cart,column,변수 단절,0.1,column:0.1,,recall,0.60413,0.55971,-0.04442,15
+wine_quality,shrink_cart,column,변수 단절,0.2,column:0.2,,fnr,0.39587,0.48595,0.09008,15
+wine_quality,shrink_cart,column,변수 단절,0.2,column:0.2,,macro_f1,0.70561,0.66142,-0.04419,15
+wine_quality,shrink_cart,column,변수 단절,0.2,column:0.2,,pr_auc,0.63464,0.57675,-0.0579,15
+wine_quality,shrink_cart,column,변수 단절,0.2,column:0.2,,recall,0.60413,0.51405,-0.09008,15
+wine_quality,shrink_cart,column,변수 단절,0.3,column:0.3,,fnr,0.39587,0.44414,0.04827,15
+wine_quality,shrink_cart,column,변수 단절,0.3,column:0.3,,macro_f1,0.70561,0.65837,-0.04724,15
+wine_quality,shrink_cart,column,변수 단절,0.3,column:0.3,,pr_auc,0.63464,0.56684,-0.0678,15
+wine_quality,shrink_cart,column,변수 단절,0.3,column:0.3,,recall,0.60413,0.55586,-0.04827,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,fnr,0.39587,0.66956,0.27369,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,macro_f1,0.70561,0.57959,-0.12603,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,pr_auc,0.63464,0.49309,-0.14156,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.05,informative:0.05,,recall,0.60413,0.33044,-0.27369,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,fnr,0.39587,0.66956,0.27369,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,macro_f1,0.70561,0.57959,-0.12603,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,pr_auc,0.63464,0.49309,-0.14156,15
+wine_quality,shrink_cart,informative,중요 변수 고장,0.1,informative:0.1,,recall,0.60413,0.33044,-0.27369,15
+wine_quality,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,fnr,0.39587,0.41398,0.01811,15
+wine_quality,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,macro_f1,0.70561,0.68617,-0.01945,15
+wine_quality,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,pr_auc,0.63464,0.60535,-0.02929,15
+wine_quality,shrink_cart,mnar,센서 포화,0.05,mnar:0.05,,recall,0.60413,0.58602,-0.01811,15
+wine_quality,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,fnr,0.39587,0.4237,0.02783,15
+wine_quality,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,macro_f1,0.70561,0.67154,-0.03408,15
+wine_quality,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,pr_auc,0.63464,0.58161,-0.05303,15
+wine_quality,shrink_cart,mnar,센서 포화,0.1,mnar:0.1,,recall,0.60413,0.5763,-0.02783,15
 wine_quality,sk_cart,cell,무작위 셀 누락,0.05,cell:0.05,,fnr,0.41786,0.43715,0.01929,15
 wine_quality,sk_cart,cell,무작위 셀 누락,0.05,cell:0.05,,macro_f1,0.70204,0.69199,-0.01004,15
 wine_quality,sk_cart,cell,무작위 셀 누락,0.05,cell:0.05,,pr_auc,0.63478,0.62048,-0.0143,15
