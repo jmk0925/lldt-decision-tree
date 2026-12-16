@@ -49,12 +49,14 @@ def calculate_relative_gap(feature_results, epsilon=1e-6):
 def calculate_adaptive_probability(
     feature_results,
     p_max=0.3,
-    epsilon=1e-6
+    epsilon=1e-6,
+    p_min=0.0
 ):
+    """p_node = p_min + (p_max - p_min)(1 - m). p_min = 0 이면 기존 식 p_max(1 - m)과 같다."""
 
-    # 유효 분할 변수가 2개 미만인 경우
+    # 유효 분할 변수가 2개 미만인 경우: 이득 차이를 정의할 수 없으므로 하한만 적용
     if len(feature_results) < 2:
-        return 0.0
+        return float(p_min)
 
     # 상대 점수 차이 계산
     m = calculate_relative_gap(
@@ -63,9 +65,9 @@ def calculate_adaptive_probability(
     )
 
     # 노드별 탐색 확률 계산
-    p_node = p_max * (1 - m)
+    p_node = p_min + (p_max - p_min) * (1 - m)
 
-    return float(np.clip(p_node, 0.0, p_max))
+    return float(np.clip(p_node, p_min, p_max))
 
 class AdaptiveSPT:
 
@@ -76,12 +78,16 @@ class AdaptiveSPT:
         min_samples_split=2,
         p_max=0.3,
         epsilon=1e-6,
-        random_state=None
+        random_state=None,
+        p_min=0.0
     ):
+        if not 0 <= p_min <= p_max <= 1:
+            raise ValueError("0 <= p_min <= p_max <= 1 이어야 합니다.")
         self.max_depth = max_depth
         self.min_samples_leaf = min_samples_leaf
         self.min_samples_split = min_samples_split
         self.p_max = p_max
+        self.p_min = p_min
         self.epsilon = epsilon
         self.random_state = random_state
 
@@ -215,7 +221,8 @@ class AdaptiveSPT:
         return calculate_adaptive_probability(
             feature_results,
             p_max=self.p_max,
-            epsilon=self.epsilon
+            epsilon=self.epsilon,
+            p_min=getattr(self, "p_min", 0.0)
         )
 
 
@@ -645,12 +652,16 @@ class ASPT(SelectiveSPT):
         p_max=0.3,
         alpha=0.8,
         epsilon=1e-6,
-        random_state=None
+        random_state=None,
+        p_min=0.0
     ):
 
         # 파라미터 범위 확인
         if not 0 <= p_max <= 1:
             raise ValueError("p_max must be between 0 and 1.")
+
+        if not 0 <= p_min <= p_max:
+            raise ValueError("p_min must be between 0 and p_max.")
 
         if not 0 <= alpha <= 1:
             raise ValueError("alpha must be between 0 and 1.")
@@ -670,6 +681,7 @@ class ASPT(SelectiveSPT):
 
         # Adaptive SPS 파라미터 설정
         self.p_max = p_max
+        self.p_min = p_min
         self.epsilon = epsilon
 
     # 고정 확률 대신 Adaptive 확률 적용
