@@ -244,6 +244,19 @@
 - 판단 규칙: 어느 모델이든 Holm 보정 후 CART보다 높고 p < 0.05이면 "하한을 두면 개선"으로 보고. 아니면 "하한을 두어도 개선되지 않음"으로 보고하고 차이의 방향을 함께 적음.
 - 결과가 나온 뒤에는 모델과 비교를 바꾸지 않음.
 
+## RBC Look-ahead 독립 평가 (`configs/exp_rbc_la_independent.yaml`) — 2026-12-16 추가, 실행 전 고정
+
+- 목적: 팀원 동결 모델 RBC_SLA_Reg(06_RBC_Lookahead.ipynb, 평가 7종 결과 확인 후에도 재선정하지 않은 모델)를 설계·평가에 쓰지 않은 OpenML 26종에서 평가함.
+- 모델 코드: `scripts/build_rbc_la.py`가 노트북 정의를 원문 그대로 옮긴 `src/aspt/rbc_la.py`. 이식 확인은 `configs/exp_rbc_la_repro.yaml`(평가 7종)로, 팀원 보고서의 데이터셋별 CART 대비 차이와 비교함.
+- 조건: 동결 설정 그대로(깊이 5·최소 잎 2 고정, K=2, D=2, λ=0.001, 하이퍼파라미터 탐색 없음). 분할·전처리는 `exp_independent_fixed`와 같음.
+- 모델 8개: CART, CART_Reg(사후 가지치기), RBC_CART, RBC_CART_Reg, Gini_LA_Reg, RBC_LA, RBC_LA_Reg, RBC_SLA_Reg.
+- 주 비교 (Macro-F1, 데이터셋 단위 양측 Wilcoxon, Holm 보정 2개):
+  1. RBC_SLA_Reg vs CART
+  2. RBC_SLA_Reg vs CART_Reg (Look-ahead가 같은 리프 벌점의 사후 가지치기보다 나은가)
+- 함께 보고(기술 통계): 리프 수·평균 경로 길이의 CART 대비 비율(데이터셋별 중앙값), 학습 시간 비율, 승패, 95% bootstrap 신뢰구간.
+- 보조(보정 전 p, 기술): 구성 요소 비교 — RBC 순위(RBC_LA_Reg vs Gini_LA_Reg), 리프 벌점(RBC_LA_Reg vs RBC_LA), 변수 선별(RBC_SLA_Reg vs RBC_LA_Reg), Look-ahead(RBC_LA_Reg vs RBC_CART_Reg).
+- 판단 규칙: 주 비교 1이 Holm 후 유의하게 높으면 "독립 데이터에서 성능 개선". 유의하지 않으면 차이의 방향·크기와 리프 감소를 보고하고 "성능은 CART와 구별되지 않음"으로 씀. 주 비교 2가 유의하지 않으면 리프 감소는 사후 가지치기로 설명 가능한 것으로 해석함. 결과를 본 뒤 모델·설정을 바꾸지 않음.
+
 ## 변경 기록
 - 2026-12-09: LLDT v2는 개발 단계의 변형으로 채택하지 않기로 팀이 결정. 깊이를 탐색하는 공통 조건에서 v1과 차이가 없었다(v2 vs v1 p = 0.922). 논문 비교 모델에서 제외하고, 위 'LLDT v2 채택 여부' 절은 기록으로만 남긴다.
 - 2026-12-11: 정규화 1단계 결과(설계 3종 내부 검증 평균) λ 0.7449, α 0.7450, γ 0.7362, CART 0.7357. λ와 α의 차이가 0.001 이하라 규칙대로 λ를 선정. γ는 대부분 0이 선택됨. 2단계는 `configs/exp_reg_final.yaml` (보조 비교의 확률적 모델은 확률 3 × λ 3 = 81개 조합으로 예산이 커짐을 한계로 보고).
