@@ -1894,3 +1894,34 @@ class RBCCARTReg(_PrunedMixin, VectorizedRBCCART):
     def __init__(self, leaf_lambda=0.001, random_state=None):
         super().__init__(batch_size=64, random_state=random_state)
         self.leaf_lambda = float(leaf_lambda)
+
+
+def _set_size(model, max_depth, min_samples_leaf, min_samples_split):
+    model.max_depth = int(max_depth)
+    model.min_samples_leaf = int(min_samples_leaf)
+    model.min_samples_split = int(min_samples_split)
+
+
+class RBCSLARegTunable(RBCSLAReg):
+    """RBCSLAReg 에 깊이·최소 잎을 인자로 받게 한 것 (탐색 조건용). 기본값(5, 2, 2)이면 RBCSLAReg 와 같다."""
+
+    def __init__(self, max_depth=5, min_samples_leaf=2, min_samples_split=2, candidate_score="rbc",
+                 leaf_lambda=0.001, random_state=None):
+        super().__init__(candidate_score=candidate_score, leaf_lambda=leaf_lambda, random_state=random_state)
+        _set_size(self, max_depth, min_samples_leaf, min_samples_split)
+
+
+class CARTRegTunable(CARTReg):
+    """CARTReg 탐색 조건용. 기본값(5, 2, 2)이면 CARTReg 와 같다."""
+
+    def __init__(self, max_depth=5, min_samples_leaf=2, min_samples_split=2, leaf_lambda=0.001, random_state=None):
+        super().__init__(leaf_lambda=leaf_lambda, random_state=random_state)
+        _set_size(self, max_depth, min_samples_leaf, min_samples_split)
+
+
+class RBCCARTRegTunable(RBCCARTReg):
+    """RBCCARTReg 탐색 조건용. 기본값(5, 2, 2)이면 RBCCARTReg 와 같다."""
+
+    def __init__(self, max_depth=5, min_samples_leaf=2, min_samples_split=2, leaf_lambda=0.001, random_state=None):
+        super().__init__(leaf_lambda=leaf_lambda, random_state=random_state)
+        _set_size(self, max_depth, min_samples_leaf, min_samples_split)
