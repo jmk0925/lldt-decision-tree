@@ -12,11 +12,11 @@ YUJIN KIM, JIVIN HAN, AND GOUN JEONG (Smart Factory Major, Gachon University, Se
 
 ## 초록 (ABSTRACT)
 
-Sparse Probabilistic Split(SPS)은 고정 확률로 무작위 분할을 섞어 탐욕적 분할의 근시안성을 완화하지만, 단일 트리에서는 효과가 일관되지 않았다. 본 연구는 탐색 확률을 노드마다 정하는 Adaptive SPS, 상위 후보에서만 탐색하는 Selective SPS, 둘의 결합 ASPT를 제안하고, 무작위 탐색 대신 상위 후보의 하위 트리를 평가해 분할을 고르는 제한적 Look-ahead와 비교하였다. 데이터셋 10종과 설계에 쓰지 않은 OpenML 데이터셋 26종에서 깊이와 최소 잎을 내부 검증으로 고른 결과, 노드별 탐색은 CART보다 유의하게 낫지 않았고, 독립 26종에서 고정 확률 SPS와 Adaptive SPS는 CART보다 각각 0.70%p, 0.75%p 낮았다. 무작위 분할의 약 65%는 깊이 4 이상에서 일어나 예측을 거의 바꾸지 않았고, 루트 근처의 무작위 분할은 평균적으로 해로웠다. 반면 상위 3개 후보를 자식 노드의 이득까지 보고 고르는 제한적 Look-ahead는 독립 26종에서 CART보다 0.87%p 높았다(19승 7패, 사전 등록 확인 실험 Holm p = 0.002). 잎 수에 벌점을 둔 Look-ahead 변형은 잎을 CART의 0.46배로 줄였지만 Macro-F1이 0.51%p 낮았다. 단일 트리에서는 무작위 탐색의 양을 조절하기보다 루트 근처의 분할을 그 결과까지 보고 고르는 것이 더 효과적이다.
+Sparse Probabilistic Split(SPS)은 고정 확률로 무작위 분할을 섞어 탐욕적 분할의 근시안성을 완화하지만, 단일 트리에서는 효과가 일관되지 않았다. 본 연구는 탐색 확률을 노드마다 정하는 Adaptive SPS, 상위 후보에서만 탐색하는 Selective SPS, 둘의 결합 ASPT를 제안하고, 무작위 탐색 대신 상위 후보의 하위 트리를 평가해 분할을 고르는 제한적 Look-ahead와 비교하였다. 데이터셋 10종과 설계에 쓰지 않은 OpenML 데이터셋 26종에서 깊이와 최소 잎을 내부 검증으로 고른 결과, 노드별 탐색은 CART보다 유의하게 낫지 않았고, 독립 26종에서 고정 확률 SPS와 Adaptive SPS는 CART보다 각각 0.70%p, 0.75%p 낮았다. 무작위 분할의 약 65%는 깊이 4 이상에서 일어나 예측을 거의 바꾸지 않았고, 루트 근처의 무작위 분할은 평균적으로 해로웠다. 반면 상위 3개 후보를 자식 노드의 이득까지 보고 고르는 제한적 Look-ahead는 독립 26종에서 CART보다 0.87%p 높아(19승 7패, 비교한 16개 모델 전체로 보정한 p = 0.014), 비교한 방법 가운데 유일하게 CART보다 유의하게 나았다. 잎 수에 벌점을 둔 Look-ahead 변형은 잎을 CART의 0.45배로 줄이면서 CART와 유의한 차이가 없었다(−0.23%p, p = 0.408). 단일 트리에서는 무작위 탐색의 양을 조절하기보다 루트 근처의 분할을 그 결과까지 보고 고르는 것이 더 효과적이다.
 
 **INDEX TERMS** 의사결정나무, 확률적 분할, 적응형 탐색, Look-ahead, 제조 품질관리
 
-**ABSTRACT (English)** Sparse Probabilistic Split (SPS) mixes random splits into greedy tree growth with a fixed probability, but its benefit for single trees has been inconsistent. We propose node-wise exploration—Adaptive SPS, which sets the random-split probability from the gain gap of the top two features; Selective SPS, which draws random splits only from near-best candidates; and their combination ASPT—and compare it with limited look-ahead, which chooses among the top candidates by evaluating their subtrees instead of exploring at random. On ten datasets and 26 OpenML datasets unused in design, with depth and minimum leaf size selected by inner validation, node-wise exploration was never significantly better than CART, and on the independent datasets fixed-probability SPS and Adaptive SPS were 0.70 pp and 0.75 pp below CART. About 65% of random splits occurred at depth four or deeper, where they barely changed predictions, while random splits near the root were harmful on average. In contrast, a limited look-ahead that ranks the top three candidates by the gains of their children was 0.87 pp above CART on the independent datasets (19 wins, 7 losses; Holm p = 0.002 in a pre-registered confirmation). A look-ahead variant with a leaf penalty reduced the number of leaves to 0.46 times that of CART at a cost of 0.51 pp. For single trees, choosing near-root splits by their consequences is more effective than tuning the amount of random exploration.
+**ABSTRACT (English)** Sparse Probabilistic Split (SPS) mixes random splits into greedy tree growth with a fixed probability, but its benefit for single trees has been inconsistent. We propose node-wise exploration—Adaptive SPS, which sets the random-split probability from the gain gap of the top two features; Selective SPS, which draws random splits only from near-best candidates; and their combination ASPT—and compare it with limited look-ahead, which chooses among the top candidates by evaluating their subtrees instead of exploring at random. On ten datasets and 26 OpenML datasets unused in design, with depth and minimum leaf size selected by inner validation, node-wise exploration was never significantly better than CART, and on the independent datasets fixed-probability SPS and Adaptive SPS were 0.70 pp and 0.75 pp below CART. About 65% of random splits occurred at depth four or deeper, where they barely changed predictions, while random splits near the root were harmful on average. In contrast, a limited look-ahead that ranks the top three candidates by the gains of their children was 0.87 pp above CART on the independent datasets (19 wins, 7 losses; p = 0.014 after correcting for all 16 comparisons), the only method significantly better than CART. A look-ahead variant with a leaf penalty reduced the number of leaves to 0.45 times that of CART without a significant loss (−0.23 pp, p = 0.408). For single trees, choosing near-root splits by their consequences is more effective than tuning the amount of random exploration.
 
 **INDEX TERMS** Decision trees, probabilistic splitting, adaptive exploration, look-ahead, manufacturing quality control
 
@@ -35,7 +35,7 @@ Choi et al. [6]은 이를 완화하려고 각 노드에서 확률 $p$로 무작�
 - **RQ3**: 무작위 탐색 대신 상위 후보의 하위 트리를 평가하는 제한적 Look-ahead는 설계에 쓰지 않은 데이터에서 CART보다 나은가?
 - **RQ4**: 결손·불균형에서의 강건성과 추가 계산 비용은 어느 정도인가?
 
-본 연구의 기여는 다음과 같다. 첫째, 노드별 탐색 방법을 공통 환경에서 평가하여, 탐색 확률을 높이거나 노드별로 배분해도 단일 트리가 CART를 넘지 못함을 보였다. 둘째, 무작위 분할의 위치와 예측 변화를 노드 단위로 분석하여 루트 근처의 분할 선택이 성능을 좌우함을 보였다. 셋째, 제한적 Look-ahead가 독립 데이터셋 26종의 사전 등록 확인 실험에서 CART보다 유의하게 높음을 보이고, 그 효과가 깊이 제약이 강할수록 커짐을 확인하였다.
+본 연구의 기여는 다음과 같다. 첫째, 노드별 탐색 방법을 공통 환경에서 평가하여, 탐색 확률을 높이거나 노드별로 배분해도 단일 트리가 CART를 넘지 못함을 보였다. 둘째, 무작위 분할의 위치와 예측 변화를 노드 단위로 분석하여 루트 근처의 분할 선택이 성능을 좌우함을 보였다. 셋째, 제한적 Look-ahead가 독립 데이터셋 26종에서 깊이 제약 여부와 관계없이 CART보다 높고, 그 효과가 깊이 제약이 강할수록 커짐을 보였다.
 
 ---
 
@@ -85,7 +85,7 @@ $\gamma = 0$, $\eta = 0$이면 지니 이득과 같다. 식 (4)로 분할하는 
 
 $$\text{Gain}_{\text{LA}}(c) = \Delta(c) + w_L G_L^{\ast} + w_R G_R^{\ast} \tag{6}$$
 
-$G_L^{\ast}$, $G_R^{\ast}$는 가상 자식의 최고 이득, $w_L$, $w_R$는 자식 표본 비율이다. 후보가 이득 상위 3개로 제한되므로 Selective SPS처럼 나쁜 분할을 고를 위험이 작고, 무작위가 아니라 자식의 결과로 고른다는 점이 다르다. 노드마다 $O(K_c n\sqrt d)$의 평가가 추가된다.
+$G_L^{\ast}$, $G_R^{\ast}$는 가상 자식의 최고 이득, $w_L$, $w_R$는 자식 표본 비율이다. 후보가 이득 상위 3개로 제한되므로 Selective SPS처럼 나쁜 분할을 고를 위험이 작고, 무작위가 아니라 자식의 결과로 고른다는 점이 다르다. 노드마다 $O(K_c n\sqrt d)$의 평가가 추가된다. ASPT_LLDT는 ASPT에서 무작위 분할을 하지 않는 경로만 LLDT로 바꾼 결합 모델이다.
 
 **RBC_LA.** 식 (5)의 점수로 상위 $K = 2$개 후보를 고르고, 각 후보 아래에 남은 허용 깊이까지 지니 탐욕적 가상 하위 트리를 키워 학습 오분류율이 가장 낮은 후보로 분할한다. 이 평가는 루트와 깊이 1의 상위 $D = 2$개 레벨에서만 하고, 그 아래는 탐욕적으로 분할한다. 위치 분석(V-E)에서 루트 근처의 분할이 결과를 좌우했다는 관찰이 $D = 2$의 근거이다.
 
@@ -101,21 +101,23 @@ $E(T)$는 하위 트리의 학습 오분류 수, $N$은 학습 표본 수, $S(T)
 
 **데이터.** 제조·산업 데이터 5종과 일반 분류 데이터 5종을 사용한다(표 2). 이진 분류에서는 불량·위험·소수 클래스를 양성으로 둔다. 모델 설계에는 SECOM, Wine Quality, Breast Cancer를, 평가에는 나머지 7종을 쓴다. 독립 평가에는 OpenML-CC18 중 수치형 특성만 있고 행 200∼20,000개, 특성 2∼200개인 데이터셋에서 같은 출처의 중복과 기존 10종과 관련된 데이터를 뺀 26종을 쓴다. 선정에 모델 성능은 쓰지 않았고, 같은 특성 벡터가 반복되는 16종은 그룹 단위로 분할하였다.
 
-**비교 모델.** 표 1과 같다. 주 결과는 기준선 2개(CART, SPT), 노드별 탐색 2개(Adaptive SPT, ASPT), Look-ahead 2개(LLDT, RBC_LA)이다. 나머지는 구성 요소의 효과를 보기 위한 보조 비교이다.
+**비교 모델.** 표 1과 같다. 최종 제안 모델은 LLDT이고, RBC_LA는 성능과 비용의 균형을, RBC_LA_Reg는 복잡도 감소를 위한 대안이다. 확률적 탐색 5종은 탐색과 그 결합의 효과를 검증하고, 나머지는 기존 방법과 구성 요소 비교군이다. 사전에 동결한 잎 벌점 모델은 RBC_SLA_Reg였으나, 변수 선별이 정확도를 낮추어(표 6) 선별을 뺀 RBC_LA_Reg를 복잡도 감소 대안으로 보고한다.
 
 **표 1. 비교 모델 구성**
 
 | 구분 | 모델 | 분할 선택 |
 |---|---|---|
-| 기준선 | CART | 최대 지니 이득 |
-| 기준선 | SPT [6] | 고정 확률 $p$로 전체 후보에서 무작위 |
-| 노드별 탐색 | Adaptive SPT | 노드별 $p_{\text{node}}$로 전체 후보에서 무작위 |
-| 노드별 탐색 | ASPT | 노드별 $p_{\text{node}}$로 $C_\alpha$에서 무작위 |
-| Look-ahead | LLDT | 상위 3개 후보를 식 (6)으로 비교 |
-| Look-ahead | RBC_LA | 상위 2개 후보를 가상 하위 트리로 비교 (상위 2개 레벨) |
-| 보조 | Selective SPT | 고정 확률 $p$로 $C_\alpha$에서 무작위 |
-| 보조 | 축소 이득 CART, RBC-CART | 식 (4), 식 (5) |
-| 보조 | RBC_SLA_Reg, CART_Reg | 식 (7)의 잎 벌점 (성장 중 / 성장 후) |
+| 최종 제안 | LLDT | 상위 3개 후보를 식 (6)으로 비교 |
+| 대안 (성능·비용) | RBC_LA | 상위 2개 후보를 가상 하위 트리로 비교 (상위 2개 레벨) |
+| 대안 (복잡도 감소) | RBC_LA_Reg | RBC_LA에 식 (7)의 잎 벌점 |
+| 확률적 탐색 | SPT [6] | 고정 확률 $p$로 전체 후보에서 무작위 |
+| 확률적 탐색 | Adaptive SPT | 노드별 $p_{\text{node}}$로 전체 후보에서 무작위 |
+| 확률적 탐색 | Selective SPT | 고정 확률 $p$로 $C_\alpha$에서 무작위 |
+| 확률적 탐색 | ASPT | 노드별 $p_{\text{node}}$로 $C_\alpha$에서 무작위 |
+| 결합 | ASPT_LLDT | ASPT의 탐욕 경로를 LLDT로 |
+| 비교군 | CART | 최대 지니 이득 |
+| 비교군 | 축소 이득 CART, RBC-CART | 식 (4), 식 (5) |
+| 비교군 | RBC_SLA_Reg, CART_Reg | 잎 벌점 + 변수 선별 / 성장 후 가지치기 |
 
 **표 2. 데이터셋 10종 (전처리 후)**
 
@@ -132,9 +134,9 @@ $E(T)$는 하위 트리의 학습 오분류 수, $N$은 학습 표본 수, $S(T)
 | QSAR Biodeg. [28] | 1,055 | 41 | 33.7% |
 | Diabetic Ret. [29] | 1,151 | 19 | 53.1% |
 
-**프로토콜.** 층화 5-fold 교차검증을 seed 3개(42, 123, 2026)로 반복한다(독립 26종은 그룹 단위 층화). SECOM은 측정 시각 순서를 지키는 전진 분할(5 fold)을 쓴다 [30]. 결측률 50% 초과 변수 제거, 상수 변수 제거, 중앙값 대체는 학습 fold에서만 계산한다. 하이퍼파라미터는 학습 fold의 20%를 내부 검증으로 떼어 Macro-F1로 고른다. 모든 모델이 깊이 {3, 5, 8} × 최소 잎 {2, 5, 10}에서 고르고, 확률적·정규화 모델은 계수 하나(탐색 확률 $p$ 또는 $p_{\max}$ ∈ {0.1, 0.2, 0.3} [6], 축소 이득의 $\gamma$ ∈ {0, 1, 5})를 더해 27개 조합을 쓴다. $\alpha$ = 0.8, RBC 점수의 ($\gamma$, $\eta$) = (5, 1), 잎 벌점 $\lambda$ = 0.001은 고정한다. 이 탐색 조건을 주 조건으로 하고, 깊이 5·최소 잎 2로 고정한 조건은 보조로 보고한다. 분할 기준은 모두 지니이다.
+**프로토콜.** 층화 5-fold 교차검증을 seed 3개(42, 123, 2026)로 반복한다(독립 26종은 그룹 단위 층화). SECOM은 측정 시각 순서를 지키는 전진 분할(5 fold)을 쓴다 [30]. 결측률 50% 초과 변수 제거, 상수 변수 제거, 중앙값 대체는 학습 fold에서만 계산한다. 하이퍼파라미터는 학습 fold의 20%를 내부 검증으로 떼어 Macro-F1로 고른다. 모든 모델이 깊이 {3, 5, 8} × 최소 잎 {2, 5, 10}의 9개 조합에서 고르고, 확률적 탐색 모델과 축소 이득 CART는 계수 하나(탐색 확률 $p$ 또는 $p_{\max}$ ∈ {0.1, 0.2, 0.3} [6], $\gamma$ ∈ {0, 1, 5})를 더해 27개 조합을 쓴다. CART, Look-ahead, RBC 계열은 9개 조합이므로 탐색 예산은 같지 않다. $\alpha$ = 0.8, RBC 점수의 ($\gamma$, $\eta$) = (5, 1), Look-ahead의 $K_c$ = 3, $K$ = 2, $D$ = 2와 잎 벌점 $\lambda$ = 0.001은 데이터셋 10종(깊이 5 고정)에서 정한 뒤 고정한다. 이 탐색 조건을 주 조건으로 하고, 깊이 5·최소 잎 2로 고정한 조건은 보조로 보고한다. 분할 기준은 모두 지니이다.
 
-**평가와 통계.** 핵심 지표는 시험 Macro-F1이고, 불량 미탐지율(FNR), seed 간 표준편차, 잎 수, 학습 시간을 함께 본다. 데이터셋 단위 Wilcoxon 부호 순위 검정과 Friedman 검정 [31]을 쓰고 유의수준은 0.05이다. 분석 계획은 각 실행 전에 고정하였다. 독립 26종의 주 비교는 정규화 2개(축소 이득 CART, RBC-CART vs CART)와 Look-ahead 2개(LLDT, RBC_LA vs CART)이며 각각 Holm 보정한다. Look-ahead 비교는 깊이 고정 조건의 탐색적 순위를 본 뒤 확인 실험으로 등록한 것이다. 그 밖의 p는 보정 전 값이다.
+**평가와 통계.** 핵심 지표는 시험 Macro-F1이고, 불량 미탐지율(FNR), seed 간 표준편차, 잎 수, 학습 시간을 함께 본다. 데이터셋 단위 Wilcoxon 부호 순위 검정과 Friedman 검정 [31]을 쓰고 유의수준은 0.05이다. 분석 계획은 각 실행 전에 고정하였다. 독립 26종의 주 비교는 정규화 2개(축소 이득 CART, RBC-CART vs CART)와 Look-ahead 2개(LLDT, RBC_LA vs CART)이며 각각 Holm 보정한다. 최종 모델은 26종의 비교 결과로 정하였으므로, 최종 모델의 CART 대비 비교에는 16개 모델 전체에 대한 Bonferroni 보정을 함께 보고한다. 그 밖의 p는 보정 전 값이다.
 
 **제조 조건.** 제조·산업 데이터에서 학습 fold의 불량 비율을 5%·2%로 낮춘 학습 불균형과, 시험 데이터에 6가지 결손(무작위 셀 누락, 변수 단절, 시간 구간 장애, 센서 포화, 중요 변수 고장, 센서 그룹 고장)을 주입한 조건을 평가한다. 결손 마스크는 모든 모델에 같게 주어지며 해시로 확인하였다. 모든 실험은 같은 서버(AMD Ryzen 9 9950X, 단일 스레드)에서 실행하였다.
 
@@ -144,22 +146,29 @@ $E(T)$는 하위 트리의 학습 오분류 수, $N$은 학습 표본 수, $S(T)
 
 ### A. 데이터셋 10종에서의 비교
 
-**표 3. 데이터셋 10종의 시험 Macro-F1 요약 (CART 대비는 10종 기준)**
+**표 3. 데이터셋 10종의 시험 Macro-F1 (탐색 조건, 평균 순위는 17개 모델 기준, CART 대비는 10종 기준)**
 
-| 모델 | 10종 평균 | 평가 7종 평균 | 평균 순위 | CART 대비 | 승-패 | p |
-|---|---|---|---|---|---|---|
-| CART | 0.7403 | 0.7544 | 4.1 | — | — | — |
-| SPT | 0.7349 | 0.7485 | 5.6 | −0.54%p | 3-7 | 0.193 |
-| Adaptive SPT | 0.7368 | 0.7520 | 5.0 | −0.34%p | 4-6 | 0.447 |
-| Selective SPT | 0.7380 | 0.7516 | 5.1 | −0.23%p | 2-8 | 0.105 |
-| ASPT | 0.7381 | 0.7516 | 5.1 | −0.22%p | 2-8 | 0.225 |
-| LLDT | 0.7391 | 0.7502 | 4.3 | −0.12%p | 5-5 | 0.695 |
-| 축소 이득 CART | 0.7432 | 0.7578 | 3.7 | +0.29%p | 8-2 | 0.193 |
-| RBC-CART | **0.7459** | **0.7590** | **3.1** | +0.56%p | 7-3 | 0.160 |
+| 모델 | 10종 평균 | 평가 7종 평균 | 평균 순위 | CART 대비 | 승-패 | p | 잎 수 |
+|---|---|---|---|---|---|---|---|
+| LLDT | 0.7391 | 0.7502 | 9.4 | −0.12%p | 5-5 | 0.695 | 1.01배 |
+| RBC_LA | 0.7447 | 0.7569 | 9.5 | +0.44%p | 5-5 | 0.322 | 1.01배 |
+| RBC_LA_Reg | 0.7432 | 0.7532 | 6.3 | +0.29%p | 7-3 | 0.275 | 0.73배 |
+| *확률적 탐색·결합* | | | | | | | |
+| SPT | 0.7349 | 0.7485 | 12.7 | −0.54%p | 3-7 | 0.193 | 1.16배 |
+| Adaptive SPT | 0.7368 | 0.7520 | 10.9 | −0.34%p | 4-6 | 0.432 | 1.13배 |
+| Selective SPT | 0.7380 | 0.7516 | 10.9 | −0.23%p | 2-8 | 0.105 | 1.04배 |
+| ASPT | 0.7381 | 0.7516 | 11.0 | −0.22%p | 2-8 | 0.232 | 1.06배 |
+| ASPT_LLDT | 0.7394 | 0.7521 | 9.9 | −0.09%p | 6-4 | 0.846 | 1.11배 |
+| *비교군* | | | | | | | |
+| CART | 0.7403 | 0.7544 | 10.3 | — | — | — | 1 |
+| 축소 이득 CART | 0.7432 | 0.7578 | 8.2 | +0.29%p | 8-2 | 0.193 | 1.11배 |
+| RBC-CART | **0.7459** | **0.7590** | 7.3 | +0.56%p | 7-3 | 0.160 | 1.15배 |
+| RBC_SLA_Reg | 0.7385 | 0.7490 | 8.0 | −0.18%p | 8-2 | 0.232 | 0.71배 |
+| CART_Reg | 0.7375 | 0.7485 | 7.6 | −0.28%p | 9-1 | 0.084 | 0.70배 |
 
-p는 보정 전 값이다. 참고로 Random Forest의 10종 평균은 0.7757이다.
+p는 보정 전 값이다. 잎 수는 CART 대비 데이터셋별 중앙값이다. 평균 순위는 표 4와 같은 17개 모델(표에 없는 λ-정규화 CART, LLDT v2, Gini_LA_Reg, RBC_CART_Reg 포함) 기준이다. 참고로 Random Forest의 10종 평균은 0.7757이다.
 
-8개 모델의 차이는 유의하지 않았다(Friedman χ² = 8.30, p = 0.307). 노드별 탐색 4종은 모두 CART보다 평균이 낮았고 유의한 차이가 없었으며, 데이터셋마다 최고 모델이 달랐다. 고정 확률 SPT는 seed 간 편차도 CART보다 컸다(8/10 데이터셋, p = 0.037). 10종은 모델 설계에 쓰인 데이터이므로, RBC_LA와 잎 벌점 변형은 독립 26종에서만 평가한다.
+17개 모델의 차이는 유의하지 않았다(Friedman p = 0.113). 어느 모델도 CART와 유의한 차이가 없었고, 데이터셋마다 최고 모델이 달랐다. 노드별 탐색 4종은 모두 CART보다 평균이 낮았고, 고정 확률 SPT는 seed 간 편차도 CART보다 컸다(8/10 데이터셋, p = 0.037). LLDT는 CART와 같은 수준(−0.12%p)이었다. 잎 벌점 모델은 잎을 CART의 0.7배 안팎으로 줄였고 RBC_LA_Reg는 평균 순위가 높았지만 유의하지 않았다. 10종은 모델의 계수를 정하는 데 쓰인 데이터이므로 이 결과는 탐색적으로 해석한다.
 
 ### B. 독립 데이터셋 26종에서의 비교
 
@@ -169,12 +178,15 @@ p는 보정 전 값이다. 참고로 Random Forest의 10종 평균은 0.7757이�
 |---|---|---|---|---|---|---|---|---|
 | **LLDT** | **0.7415** | **5.4** | **+0.87%p** | 19-7 | <0.001 | **0.002** | 1.15배 | 1.75배 |
 | RBC_LA | 0.7364 | 6.7 | +0.35%p | 19-6 | 0.083 | 0.083 | 1.02배 | 1.45배 |
-| ASPT | 0.7347 | 8.4 | +0.19%p | 15-11 | 0.303 | — | 1.02배 | 1.08배 |
-| CART | 0.7328 | 9.2 | — | — | — | — | 1 | 1 |
-| Adaptive SPT | 0.7253 | 11.8 | −0.75%p | 7-19 | <0.001 | — | 1.08배 | 1.09배 |
+| RBC_LA_Reg | 0.7305 | 9.8 | −0.23%p | 12-14 | 0.408 | — | 0.45배 | 1.49배 |
+| *확률적 탐색·결합* | | | | | | | | |
 | SPT | 0.7259 | 12.1 | −0.70%p | 6-20 | 0.011 | — | 1.08배 | 1.06배 |
-| *보조 비교* | | | | | | | | |
+| Adaptive SPT | 0.7253 | 11.8 | −0.75%p | 7-19 | <0.001 | — | 1.08배 | 1.09배 |
 | Selective SPT | 0.7342 | 8.7 | +0.14%p | 14-12 | 0.394 | — | 1.05배 | 1.07배 |
+| ASPT | 0.7347 | 8.4 | +0.19%p | 15-11 | 0.303 | — | 1.02배 | 1.08배 |
+| ASPT_LLDT | 0.7406 | 4.9 | +0.77%p | 20-6 | 0.003 | — | 1.12배 | 1.71배 |
+| *비교군* | | | | | | | | |
+| CART | 0.7328 | 9.2 | — | — | — | — | 1 | 1 |
 | 축소 이득 CART | 0.7341 | 8.2 | +0.12%p | 17-9 | 0.067 | 0.134 | 1.04배 | 1.12배 |
 | RBC-CART | 0.7339 | 8.5 | +0.11%p | 12-14 | 0.708 | 0.708 | 1.15배 | 1.08배 |
 | RBC_SLA_Reg | 0.7277 | 11.4 | −0.51%p | 9-17 | 0.094 | — | 0.46배 | 1.33배 |
@@ -182,9 +194,9 @@ p는 보정 전 값이다. 참고로 Random Forest의 10종 평균은 0.7757이�
 
 잎 수와 학습 시간은 CART 대비 데이터셋별 중앙값이다. Holm p는 사전 등록한 주 비교에만 표시하였다.
 
-17개 모델의 순위 차이는 유의하였다(Friedman p < 0.001). 사전 등록한 Look-ahead 확인 실험에서 LLDT는 CART보다 0.87%p 높았고(95% bootstrap 신뢰구간 [+0.42, +1.32]%p), 클래스가 많은 3종을 빼도 +0.72%p였다(16승 7패, Holm p = 0.013). RBC_LA는 19승 6패였지만 보정 후 유의하지 않았다(신뢰구간 [+0.03, +0.69]%p). 고른 깊이는 세 모델이 비슷하였다(깊이 8 선택 비율 CART 74%, LLDT 69%, RBC_LA 73%). 따라서 LLDT의 개선은 더 깊은 트리를 고른 결과가 아니다.
+17개 모델의 순위 차이는 유의하였다(Friedman p < 0.001). 사전 등록한 Look-ahead 확인 실험에서 LLDT는 CART보다 0.87%p 높았고(95% bootstrap 신뢰구간 [+0.42, +1.32]%p), 클래스가 많은 3종을 빼도 +0.72%p였다(16승 7패, Holm p = 0.013). 16개 모델 전체로 보정해도 p = 0.014였다. RBC_LA는 19승 6패였지만 보정 후 유의하지 않았다(신뢰구간 [+0.03, +0.69]%p). 고른 깊이는 세 모델이 비슷하였다(깊이 8 선택 비율 CART 74%, LLDT 69%, RBC_LA 73%). 따라서 LLDT의 개선은 더 깊은 트리를 고른 결과가 아니다.
 
-노드별 탐색은 설계 데이터와 같은 경향을 보였다. 전체 후보에서 무작위로 고르는 SPT와 Adaptive SPT는 CART보다 유의하게 낮았고(각 6승 20패, 7승 19패), 후보를 제한한 ASPT와 Selective SPT는 CART와 같은 수준이었다. 정규화 2개의 주 비교는 유의하지 않았다. 잎 벌점 모델은 잎을 CART의 절반 이하로 줄였지만 Macro-F1이 0.5%p 안팎 낮았다.
+노드별 탐색은 설계 데이터와 같은 경향을 보였다. 전체 후보에서 무작위로 고르는 SPT와 Adaptive SPT는 CART보다 유의하게 낮았고(각 6승 20패, 7승 19패), 후보를 제한한 ASPT와 Selective SPT는 CART와 같은 수준이었다. ASPT_LLDT는 CART보다 높았지만 LLDT보다 높지는 않았다(표 6). 정규화 2개의 주 비교는 유의하지 않았다. RBC_LA_Reg는 잎을 CART의 0.45배로 줄이면서 CART와 유의한 차이가 없었고, 같은 벌점으로 성장 후 가지치기한 CART_Reg보다 0.24%p 높았다(19승 7패, p = 0.046).
 
 ### C. 깊이 제약과 Look-ahead의 효과
 
@@ -195,9 +207,9 @@ p는 보정 전 값이다. 참고로 Random Forest의 10종 평균은 0.7757이�
 | CART (평균) | 0.6859 | 0.7328 |
 | LLDT | +2.59%p (23-3) | +0.87%p (19-7) |
 | RBC_LA | +0.64%p (18-7) | +0.35%p (19-6) |
-| RBC_SLA_Reg (잎 수) | +0.28%p (12-13), 0.67배 | −0.51%p (9-17), 0.46배 |
+| RBC_LA_Reg (잎 수) | +0.49%p (12-13), 0.68배 | −0.23%p (12-14), 0.45배 |
 
-깊이를 5로 묶으면 CART의 평균이 4.7%p 낮아지고, Look-ahead의 이득은 그만큼 커졌다. 깊이가 부족할 때는 위쪽 분할을 잘 고르는 것이 더 중요하기 때문이다. 잎 벌점 모델은 깊이 고정 조건에서 CART와 같은 수준이었지만(사전 등록 비교 +0.28%p, p = 0.581), 깊이 8을 허용하면 같은 $\lambda$가 더 많이 가지를 쳐 정확도가 낮아졌다. $\lambda$는 깊이 5 조건에서 정한 값이다.
+깊이를 5로 묶으면 CART의 평균이 4.7%p 낮아지고, Look-ahead의 이득은 그만큼 커졌다. 깊이가 부족할 때는 위쪽 분할을 잘 고르는 것이 더 중요하기 때문이다. 잎 벌점 모델은 깊이 고정 조건에서 CART보다 약간 높았지만(+0.49%p), 깊이 8을 허용하면 같은 $\lambda$가 더 많이 가지를 쳐 차이가 −0.23%p로 바뀌었다. 사전 등록한 동결 모델 RBC_SLA_Reg도 같은 경향이었다(+0.28%p, p = 0.581 → −0.51%p). $\lambda$는 깊이 5 조건에서 정한 값이다. 깊이 고정 조건의 LLDT 값은 별도 실행에서 얻었고, 분할이 다른 1개 데이터셋의 seed 1개를 빼고 계산하였다.
 
 ### D. 절제 연구와 탐색 강도
 
@@ -212,7 +224,9 @@ p는 보정 전 값이다. 참고로 Random Forest의 10종 평균은 0.7757이�
 | LLDT vs ASPT (무작위 대신 Look-ahead) | 26종 | +0.68%p | 17-9 | 0.020 |
 | ASPT_LLDT vs LLDT (무작위 분할 추가) | 26종 | −0.10%p | 9-17 | 0.340 |
 | RBC_LA vs RBC-CART (가상 하위 트리) | 26종 | +0.24%p | 15-11 | 0.269 |
-| RBC_SLA_Reg vs RBC_LA (잎 벌점·선별) | 26종 | −0.86%p | 4-22 | <0.001 |
+| RBC_LA_Reg vs RBC_LA (잎 벌점) | 26종 | −0.58%p | 6-20 | 0.004 |
+| RBC_LA_Reg vs CART_Reg (성장 중 vs 성장 후 벌점) | 26종 | +0.24%p | 19-7 | 0.046 |
+| RBC_SLA_Reg vs RBC_LA_Reg (변수 선별) | 26종 | −0.28%p | 4-14 | 0.043 |
 | SPT $p$ = 0.5 / 0.7 / 1.0 vs CART | 평가 7종 | −3.68 / −6.32 / −15.46%p | 각 0-7 | 각 0.016 |
 | Selective $p$ = 0.5 / 0.7 / 1.0 vs CART | 평가 7종 | −0.88 / −0.64 / −0.57%p | 1-6 / 2-5 / 2-5 | 0.047 / 0.109 / 0.469 |
 | Adaptive / ASPT $p_{\max}$ = 0.7 vs CART | 평가 7종 | −4.77 / −0.59%p | 0-7 / 2-5 | 0.016 / 0.219 |
@@ -281,9 +295,9 @@ V-A와 같은 fold와 하이퍼파라미터로 트리를 다시 학습하여 같
 
 **Look-ahead가 효과를 낸 이유.** 루트 근처 분할의 40%는 바꾸었을 때 이로웠다(표 7). 무작위 탐색은 이 경우를 가려내지 못하지만, Look-ahead는 후보 각각의 결과를 학습 데이터에서 미리 보고 고른다. 최고 이득에 가까운 후보에서 무작위로 고르는 ASPT보다 상위 후보를 결과로 고르는 LLDT가 0.68%p 높았던 것은 이 차이를 보여 준다. 효과는 깊이 제약이 강할수록 컸다(표 5). 트리가 얕으면 위쪽 분할 하나가 차지하는 비중이 크기 때문이다. 다만 설계 데이터 10종에서는 LLDT가 CART와 같은 수준(−0.12%p)이었으므로, 데이터의 성격에 따라 효과가 달라질 수 있다.
 
-**잎 벌점의 절충.** 성장 중 잎 벌점은 잎을 CART의 절반 이하로 줄여 해석성을 높이지만, 탐색 조건에서는 정확도를 낮추었다. 벌점과 변수 선별을 뺀 RBC_LA보다 0.86%p 낮았고(4승 22패), 성장 후 가지치기(CART_Reg)와는 차이가 없었다(−0.04%p, p = 0.881). 따라서 잎 벌점 변형은 정확도를 높이는 방법이 아니라 크기와 정확도를 맞바꾸는 선택지이며, $\lambda$를 깊이와 함께 고르면 손실이 줄어들 수 있다.
+**잎 벌점의 절충.** RBC_LA_Reg는 독립 26종에서 잎을 CART의 절반 이하로, 데이터셋 10종에서 0.73배로 줄이면서 두 데이터셋 묶음 모두에서 CART와 유의한 차이가 없었으므로(−0.23%p, +0.29%p), 해석성이 중요한 현장에서 쓸 수 있는 선택지이다. 같은 $\lambda$로 성장 후 가지치기하는 것보다 성장 중에 하위 트리를 비교하는 것이 0.24%p 나았다. 다만 벌점이 없는 RBC_LA보다는 0.58%p 낮았고(6승 20패), 가상 하위 트리의 변수 선별은 비용을 조금 줄이는 대신 정확도를 더 낮추었다. 따라서 잎 벌점은 정확도를 높이는 방법이 아니라 크기와 정확도를 맞바꾸는 선택지이며, $\lambda$를 깊이와 함께 고르면 손실이 줄어들 수 있다.
 
-**한계.** 첫째, Look-ahead 확인 실험은 깊이 고정 조건의 탐색적 순위를 본 뒤 등록하였다. 분석은 실행 전에 고정했지만 가설 자체는 결과에서 나왔다. 둘째, 데이터셋 26종으로는 0.1∼0.3%p 수준의 효과를 확정할 검정력이 부족하다. 셋째, 하이퍼파라미터를 단일 검증 분할로 골라 작은 데이터에서는 선택의 변동이 컸다. 넷째, 분할 기준은 지니만 검토하였고, RBC_LA와 잎 벌점 모델은 결손·불균형 실험을 하지 않았다.
+**한계.** 첫째, 최종 모델과 복잡도 감소 대안(동결 모델 RBC_SLA_Reg 대신 RBC_LA_Reg)은 26종의 비교 결과를 보고 정했으므로, 선택된 모델의 26종 성능은 다소 낙관적일 수 있다. 다만 LLDT는 전체 보정 후에도 유의하였다. 둘째, 평가 7종의 기존 결과는 설계 전에 알려져 있었고 Look-ahead의 계수도 10종에서 정했으므로, 10종의 결과는 탐색적으로 해석해야 한다. 셋째, 탐색 예산이 모델마다 9개 또는 27개로 달랐고, 하이퍼파라미터를 단일 검증 분할로 골라 작은 데이터에서는 선택의 변동이 컸다. 넷째, 26종으로는 0.1∼0.3%p 수준의 효과를 확정할 검정력이 부족하다. 다섯째, 분할 기준은 지니만 검토하였고, RBC_LA와 잎 벌점 모델은 결손·불균형 실험을 하지 않았다. 학습 시간은 같은 서버에서 여러 실험을 동시에 돌려 측정했으므로 참고치이다.
 
 **향후 연구.** Look-ahead의 효과가 위쪽 분할에서 나오므로, 루트 근처에서만 후보를 넓게 비교하는 방식(SPLIT [11]과 같은 방향)과 반복 교차검증처럼 변동이 작은 선택 기준을 검토할 수 있다. 잎 벌점은 $\lambda$를 깊이와 함께 고르는 조건에서 다시 평가해야 하며, Look-ahead 트리를 앙상블의 기본 학습기로 쓰는 것도 후속 과제이다.
 
@@ -291,7 +305,7 @@ V-A와 같은 fold와 하이퍼파라미터로 트리를 다시 학습하여 같
 
 ## VII. 결론 (CONCLUSION)
 
-본 연구는 단일 의사결정나무의 분할 선택을 개선하는 노드별 탐색(Adaptive SPS, Selective SPS, ASPT)을 제안하고, 제한적 Look-ahead와 함께 공통 평가 환경과 독립 데이터셋 26종에서 평가하였다. 노드별 탐색은 CART보다 유의하게 낫지 않았고, 전체 후보를 탐색하는 SPS와 Adaptive SPS는 독립 데이터에서 CART보다 낮았다. 탐색 확률을 높여도 결과는 나빠지기만 했다. 탐색의 효과는 노드 특성이 아니라 위치에서 갈렸다. 무작위 분할의 대부분은 깊은 노드에서 일어나 예측을 거의 바꾸지 않았고, 루트 근처의 무작위 분할은 평균적으로 해로웠다. 반면 상위 후보를 자식의 결과로 고르는 제한적 Look-ahead는 독립 데이터에서 CART보다 0.87%p 높았고, 깊이 제약이 강할수록 효과가 컸다. **단일 트리의 일반화를 높이려면 무작위 탐색의 빈도와 범위를 조절하기보다, 루트 근처의 분할을 그 결과까지 보고 고르는 방향이 더 유망하다.**
+본 연구는 단일 의사결정나무의 분할 선택을 개선하는 노드별 탐색(Adaptive SPS, Selective SPS, ASPT)을 제안하고, 제한적 Look-ahead와 함께 공통 평가 환경과 독립 데이터셋 26종에서 평가하였다. 노드별 탐색은 CART보다 유의하게 낫지 않았고, 전체 후보를 탐색하는 SPS와 Adaptive SPS는 독립 데이터에서 CART보다 낮았다. 탐색 확률을 높여도 결과는 나빠지기만 했다. 탐색의 효과는 노드 특성이 아니라 위치에서 갈렸다. 무작위 분할의 대부분은 깊은 노드에서 일어나 예측을 거의 바꾸지 않았고, 루트 근처의 무작위 분할은 평균적으로 해로웠다. 반면 상위 후보를 자식의 결과로 고르는 제한적 Look-ahead는 독립 데이터에서 CART보다 0.87%p 높았고, 깊이 제약이 강할수록 효과가 컸다. 다만 설계 데이터 10종에서는 효과가 없었으므로, 데이터의 성격에 따라 효과가 달라질 수 있다. **단일 트리의 일반화를 높이려면 무작위 탐색의 빈도와 범위를 조절하기보다, 루트 근처의 분할을 그 결과까지 보고 고르는 방향이 더 유망하다.**
 
 ---
 
