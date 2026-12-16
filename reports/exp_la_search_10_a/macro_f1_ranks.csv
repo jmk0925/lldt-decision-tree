@@ -1,0 +1,11 @@
+dataset,cart,cart_reg,rbc_cart_reg,rbc_la
+breast_cancer,4.0,3.0,1.0,2.0
+diabetic_retinopathy,4.0,3.0,1.0,2.0
+hydraulic,3.0,2.0,1.0,4.0
+ionosphere,2.0,1.0,4.0,3.0
+qsar_biodeg,2.0,1.0,3.0,4.0
+secom,4.0,3.0,2.0,1.0
+seismic_bumps,1.0,3.5,3.5,2.0
+sonar,4.0,3.0,1.0,2.0
+steel,3.0,1.0,2.0,4.0
+wine_quality,4.0,2.0,1.0,3.0
