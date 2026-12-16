@@ -90,15 +90,15 @@ s.addNotes("단일 트리는 해석성이 장점이지만, CART는 현재 이득
 
 // ---------- 3. Motivation ----------
 pres.addSection({ title: "Motivation" });
-s = content("Motivation", "연구 동기", "위쪽 분할을 바꾸면 결과가 크게 달라짐 (확률적 분할 트리 600개를 같은 fold의 CART와 비교)");
+s = content("Motivation", "연구 동기", "위쪽 분할을 바꾸면 결과가 크게 달라짐 (데이터셋 10종, 확률적 분할 트리 600개를 같은 fold의 CART와 비교)");
 s.addChart(pres.charts.BAR, [{ name: "CART 대비 Macro-F1(%p)", labels: ["루트", "깊이 1", "깊이 2", "깊이 3 이상", "무작위 분할 없음"], values: [-1.19, -0.79, 0.0, 0.16, -0.12] }],
   Object.assign({ x: 0.6, y: 1.75, w: 7.2, h: 4.9, barDir: "col", chartColors: [HEX.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00;-0.00;0.00", dataLabelColor: HEX.dk1,
     showTitle: true, title: "가장 얕은 무작위 분할의 위치별 성능 (CART 대비 %p)", titleFontSize: 14, titleColor: HEX.dk2, valAxisMinVal: -1.5, valAxisMaxVal: 0.5, valAxisMajorUnit: 0.5, objectName: "position-chart" }, AXIS));
 card(s, 8.2, 1.85, 4.5, 2.2, HEX.lt2, "stat1");
 txt(s, "40%", { x: 8.4, y: 1.95, w: 4.1, h: 0.95, fontSize: 48, bold: true, color: C.accent1 });
-txt(s, "루트·깊이 1을 바꾼 run 가운데 CART보다 나았던 비율 (평균 +2.08%p)", { x: 8.4, y: 2.95, w: 4.1, h: 1.0, fontSize: 14 });
+txt(s, "루트·깊이 1이 무작위인 run 233개 중 CART보다 나았던 비율 (이 run들의 평균 +2.08%p)", { x: 8.4, y: 2.95, w: 4.1, h: 1.0, fontSize: 14 });
 card(s, 8.2, 4.3, 4.5, 2.35, HEX.lt2, "stat2");
-txt(s, "위쪽에는 탐욕적 선택보다 나은 분할이 있다", { x: 8.4, y: 4.45, w: 4.1, h: 0.8, fontSize: 16, bold: true, color: C.text2 });
+txt(s, "위쪽에 더 나은 분할이 있는 경우가 적지 않다", { x: 8.4, y: 4.45, w: 4.1, h: 0.8, fontSize: 16, bold: true, color: C.text2 });
 txt(s, "하지만 무작위로 고르면 좋은 경우와 나쁜 경우를 가리지 못해 평균은 손해 → 분할의 결과를 미리 평가해 골라야 함", { x: 8.4, y: 5.2, w: 4.1, h: 1.4, fontSize: 14 });
 s.addNotes("루트나 깊이 1의 분할을 바꾸면 평균적으로 성능이 떨어지지만, 그 가운데 40%는 오히려 좋아졌습니다. 즉 위쪽에 더 좋은 분할이 있는데 무작위로는 그것을 골라내지 못합니다. 그래서 분할의 결과를 미리 보고 고르는 방법을 제안합니다.");
 
@@ -199,19 +199,19 @@ s.addNotes("데이터는 설계에 쓴 10종과, 설계에 쓰지 않은 OpenML 
 
 // ---------- 9. Main result ----------
 pres.addSection({ title: "Results" });
-s = content("Results", "결과 1: 예측 성능", "설계에 쓰지 않은 독립 26종에서 LLDT만 CART보다 유의하게 높음 (깊이·최소 잎은 내부 검증으로 선택)");
+s = content("Results", "결과 1: 예측 성능", "설계에 쓰지 않은 독립 26종, 깊이·최소 잎은 내부 검증으로 선택");
 const r9 = [["LLDT (제안)", 0.87], ["ASPT_LLDT", 0.77], ["RBC_LA", 0.35], ["ASPT", 0.19], ["Selective SPT", 0.14], ["축소 이득 CART", 0.12], ["RBC-CART", 0.11], ["RBC_LA_Reg", -0.23], ["SPT", -0.70], ["Adaptive SPT", -0.75]];
 s.addChart(pres.charts.BAR, [{ name: "CART 대비 Macro-F1(%p)", labels: r9.map((r) => r[0]).reverse(), values: r9.map((r) => r[1]).reverse() }],
   Object.assign({ x: 0.6, y: 1.7, w: 7.6, h: 5.15, barDir: "bar", chartColors: [HEX.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00;-0.00;0.00", dataLabelColor: HEX.dk1,
     showTitle: true, title: "CART 대비 Macro-F1 차이 (%p)", titleFontSize: 14, titleColor: HEX.dk2, valAxisMinVal: -1.0, valAxisMaxVal: 1.2, valAxisMajorUnit: 0.5, objectName: "main-chart" }, AXIS));
 card(s, 8.55, 1.8, 4.15, 2.6, "E3F0E5", "main-stat");
 txt(s, "+0.87%p", { x: 8.75, y: 1.9, w: 3.8, h: 1.0, fontSize: 48, bold: true, color: C.accent1 });
-txt(s, "LLDT의 CART 대비 Macro-F1\n19승 7패 · 16개 비교 전체 보정 p = 0.014\n95% CI [+0.42, +1.32]%p", { x: 8.75, y: 2.9, w: 3.8, h: 1.4, fontSize: 14 });
+txt(s, "LLDT의 CART 대비 Macro-F1\n19승 7패, 16개 비교 전체 보정 p = 0.015\n95% 신뢰구간 [+0.42, +1.32]%p", { x: 8.75, y: 2.9, w: 3.8, h: 1.4, fontSize: 14 });
 card(s, 8.55, 4.6, 4.15, 2.25, HEX.lt2, "main-note");
 txt(s, [
-  { text: "17개 모델 중 유일하게 유의한 개선", options: { bullet: true, breakLine: true } },
-  { text: "다클래스 3종 제외해도 +0.72%p (p = 0.007)", options: { bullet: true, breakLine: true } },
-  { text: "무작위를 섞는 SPT·Adaptive는 CART보다 낮음", options: { bullet: true } },
+  { text: "보정 후 유의하게 높은 모델은 LLDT와 ASPT_LLDT(p = 0.043)뿐, ASPT_LLDT는 LLDT보다 높지 않음", options: { bullet: true, breakLine: true } },
+  { text: "다클래스 3종 제외 시 +0.72%p (보정 전 p = 0.007)", options: { bullet: true, breakLine: true } },
+  { text: "SPT·Adaptive는 CART보다 낮음", options: { bullet: true } },
 ], { x: 8.75, y: 4.75, w: 3.85, h: 2.0, fontSize: 14, paraSpaceAfter: 6 });
 s.addNotes("주 결과입니다. 설계에 쓰지 않은 26종에서 LLDT는 CART보다 0.87%p 높았고, 비교한 16개 모델 전체로 보정해도 유의했습니다. 클래스가 많은 데이터셋을 빼도 유지됩니다. 반면 무작위 분할을 섞는 SPT와 Adaptive SPT는 CART보다 낮았습니다.");
 
@@ -231,7 +231,7 @@ const tbl = [[H("모델"), H("Macro-F1"), H("CART 대비"), H("잎 수"), H("깊
   color: (i === 2 && j === 3) || (i === 0 && j === 2) ? HEX.accent1 : (i === 5 && j === 6 ? HEX.accent6 : HEX.dk1),
 }))));
 s.addTable(tbl, { x: 0.6, y: 1.75, w: 12.1, colW: [3.5, 1.4, 1.5, 1.3, 1.2, 1.6, 1.6], fontSize: 15, border: { type: "solid", pt: 0.75, color: "C9D6CC" }, rowH: 0.52, valign: "middle", objectName: "complexity-table" });
-const notes10 = [["LLDT", "깊이는 CART와 같고(6.86 vs 7.03) 잎은 15% 많음. 비용은 자식 평가에서 오는 1.75배"], ["RBC_LA_Reg", "잎을 절반 이하로 줄이면서 CART와 차이 없음(p = 0.41). 해석성 우선 시 선택지"], ["안정성", "LLDT의 seed 편차는 CART보다 작고(비유의), SPT는 유의하게 큼(p = 0.010)"]];
+const notes10 = [["LLDT", "깊이는 CART와 같고(6.86 vs 7.03) 잎은 15% 많음. 비용은 자식 평가에서 오는 1.75배"], ["RBC_LA_Reg", "잎을 절반 이하로 줄이면서 CART와 유의한 차이 없음(p = 0.41). 해석성 우선 시 선택지"], ["안정성", "LLDT의 seed 편차는 CART보다 작고(비유의), SPT는 유의하게 큼(p = 0.010)"]];
 notes10.forEach((n, i) => {
   const x = 0.6 + i * 4.15;
   card(s, x, 5.65, 3.85, 1.2, HEX.lt2, "c10-" + i);
@@ -240,14 +240,14 @@ notes10.forEach((n, i) => {
 s.addNotes("성능만이 아니라 복잡도와 비용도 함께 봤습니다. LLDT는 깊이가 CART와 같고 잎이 15% 많으며 학습 시간은 1.75배입니다. 해석성을 우선하면 RBC_LA_Reg가 잎을 절반 이하로 줄이면서도 CART와 차이가 없습니다. 안정성 면에서는 SPT만 CART보다 유의하게 불안정했습니다.");
 
 // ---------- 11. Depth / 10 datasets / robustness ----------
-s = content("Results", "결과 3: 조건별 결과", "깊이를 제한할수록 LLDT의 이점이 커진다");
+s = content("Results", "결과 3: 조건별 결과", "깊이를 5로 고정하면 LLDT의 이점이 커짐");
 s.addChart(pres.charts.BAR, [{ name: "깊이 5 고정", labels: ["LLDT", "RBC_LA", "RBC_LA_Reg"], values: [2.60, 0.64, 0.49] }, { name: "깊이 탐색", labels: ["LLDT", "RBC_LA", "RBC_LA_Reg"], values: [0.87, 0.35, -0.23] }],
   Object.assign({}, AXIS, { x: 0.6, y: 1.7, w: 6.4, h: 5.1, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent3, HEX.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00;-0.00;0.00", dataLabelColor: HEX.dk1,
     showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "+mn-lt", showTitle: true, title: "독립 26종 CART 대비 Macro-F1 (%p)", titleFontSize: 14, titleColor: HEX.dk2, valAxisMinVal: -0.5, valAxisMaxVal: 3.0, valAxisMajorUnit: 0.5, objectName: "depth-chart" }));
 const r11 = [
-  ["깊이 5 고정", "CART 평균이 0.733 → 0.686으로 낮아지고 LLDT 이득은 +2.60%p(23승 3패)로 커짐. 해석을 위해 깊이를 제한하는 현장에 유리"],
+  ["깊이 5 고정", "CART 평균이 0.733 → 0.686으로 낮아지고 LLDT 이득은 +2.60%p(23승 3패)로 커짐. 깊이 하나만 본 결과임"],
   ["설계 데이터 10종", "17개 모델 모두 CART와 유의한 차이 없음(Friedman p = 0.113). LLDT −0.12%p. 계수 결정에 쓴 데이터라 탐색적으로 해석"],
-  ["제조 조건 (결손)", "단일 트리는 결손에 비슷하게 반응. 센서 그룹 고장 하락: CART −0.073, LLDT −0.055"],
+  ["제조 조건 (결손)", "모델 간 유의한 차이 없음(p = 0.579). 센서 그룹 고장 시 하락: CART −0.073, LLDT −0.055"],
 ];
 r11.forEach((r, i) => {
   const y = 1.8 + i * 1.7;
@@ -259,15 +259,15 @@ s.addNotes("깊이를 5로 고정하면 LLDT의 이득이 2.6%p로 커집니다.
 
 // ---------- 12. Ablation ----------
 pres.addSection({ title: "Ablation Study" });
-s = content("Ablation Study", "Ablation Study", "한 요소만 다른 두 모델의 Macro-F1 차이 (독립 26종, %p). 성능 차이는 후보를 고르는 기준에서 나옴");
-const ab = [["자식 이득으로 선택 (LLDT − ASPT)", 0.68], ["무작위 분할 추가 (ASPT_LLDT − LLDT)", -0.10], ["하위 트리 평가 (RBC_LA − RBC-CART)", 0.24], ["탐색 후보 제한 (ASPT − Adaptive)", 0.94], ["노드별 탐색 확률 (Adaptive − SPT)", -0.05], ["잎 수 벌점 (RBC_LA_Reg − RBC_LA)", -0.58], ["성장 중 벌점 (RBC_LA_Reg − CART_Reg)", 0.24]];
+s = content("Ablation Study", "Ablation Study", "구성 요소를 바꾼 두 모델의 Macro-F1 차이 (독립 26종, %p, p는 보정 전)");
+const ab = [["자식 이득으로 선택* (LLDT − ASPT)", 0.68], ["무작위 분할 추가 (ASPT_LLDT − LLDT)", -0.10], ["하위 트리 평가 (RBC_LA − RBC-CART)", 0.24], ["탐색 후보 제한 (ASPT − Adaptive)", 0.94], ["노드별 탐색 확률 (Adaptive − SPT)", -0.05], ["잎 수 벌점 (RBC_LA_Reg − RBC_LA)", -0.58], ["벌점을 Look-ahead에 반영 (RBC_LA_Reg − RBC_CART_Reg)", 0.32]];
 s.addChart(pres.charts.BAR, [{ name: "차이(%p)", labels: ab.map((a) => a[0]).reverse(), values: ab.map((a) => a[1]).reverse() }],
   Object.assign({ x: 0.6, y: 1.7, w: 7.9, h: 5.15, barDir: "bar", chartColors: [HEX.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00;-0.00;0.00", dataLabelColor: HEX.dk1,
     valAxisMinVal: -1.0, valAxisMaxVal: 1.25, valAxisMajorUnit: 0.5, objectName: "ablation-chart" }, AXIS, { catAxisLabelFontSize: 11 }));
 const abn = [
-  ["고르는 기준", "같은 고이득 후보를 자식 이득으로 고르면 무작위보다 +0.68%p (p = 0.020). 무작위를 다시 섞으면 이득 없음"],
+  ["고르는 기준", "이득 상위 후보를 자식 이득으로 고르면 확률적으로 고를 때보다 +0.68%p (p = 0.020). *후보 범위도 일부 다름"],
   ["탐색의 양", "노드별 확률 배분은 효과 없음(p = 0.96). SPT 탐색 확률을 0.5·0.7·1.0으로 높이면 −3.7 / −6.3 / −15.5%p (평가 7종)"],
-  ["잎 수 벌점", "정확도 −0.58%p 대신 잎 절반 이하. 성장 후 가지치기보다 +0.24%p"],
+  ["잎 수 벌점", "정확도 −0.58%p 대신 잎 절반 이하. 같은 벌점의 사후 가지치기보다 +0.32%p (p = 0.053, 비유의)"],
 ];
 abn.forEach((n, i) => {
   const y = 1.8 + i * 1.72;
@@ -309,10 +309,10 @@ s.addNotes("AI는 코드, 분석 스크립트, 문서 초안에 썼습니다. �
 pres.addSection({ title: "Conclusion" });
 s = content("Conclusion", "결론", "연구 질문별 답: 단일 트리에서는 무작위성을 더하기보다 위쪽 분할을 그 결과까지 보고 고르는 것이 효과적");
 const con = [
-  ["RQ1", "성능", "독립 26종에서 CART 대비 +0.87%p (보정 p = 0.014), 17개 모델 중 유일하게 유의. 설계 10종에서는 차이 없음"],
+  ["RQ1", "성능", "독립 26종에서 CART 대비 +0.87%p (보정 p = 0.015). 보정 후 유의한 모델은 LLDT 계열뿐. 설계 10종에서는 차이 없음"],
   ["RQ2", "복잡도·비용", "깊이·seed 편차는 CART와 같은 수준, 잎 1.15배, 학습 시간 1.75배. 잎을 줄이려면 RBC_LA_Reg (0.45배)"],
   ["RQ3", "구성 요소", "자식 이득으로 고르는 기준이 핵심 (+0.68%p). 무작위 분할 추가, 노드별 탐색 확률은 효과 없음"],
-  ["RQ4", "제조 조건", "결손 시 하락은 CART와 비슷하거나 작음. 드문 불량의 FNR ≥ 0.90은 단일 트리 공통 한계"],
+  ["RQ4", "제조 조건", "결손 시 하락은 CART와 유의한 차이 없음. 드문 불량의 FNR ≥ 0.90은 단일 트리 공통 한계"],
 ];
 con.forEach((c, i) => {
   const y = 1.75 + i * 1.28;
@@ -322,7 +322,7 @@ con.forEach((c, i) => {
   txt(s, c[1], { x: 1.8, y: y + 0.12, w: 1.9, h: 0.88, fontSize: 17, bold: true, color: C.text2, valign: "middle" });
   txt(s, c[2], { x: 3.7, y: y + 0.12, w: 8.8, h: 0.88, fontSize: 15, valign: "middle" });
 });
-s.addNotes("정리하면, 적은 비용으로 자식 노드의 결과를 반영하는 LLDT를 제안했고, 설계에 쓰지 않은 데이터에서 유일하게 CART보다 유의하게 높았습니다. 깊이와 안정성은 CART와 같은 수준이며, 해석성을 우선하면 잎 수 벌점 변형을 쓸 수 있습니다.");
+s.addNotes("정리하면, 적은 비용으로 자식 노드의 결과를 반영하는 LLDT를 제안했고, 설계에 쓰지 않은 데이터에서 보정 후에도 CART보다 유의하게 높았습니다. 깊이와 안정성은 CART와 같은 수준이며, 해석성을 우선하면 잎 수 벌점 변형을 쓸 수 있습니다.");
 
 // ---------- 14. Limitations ----------
 s = content("Conclusion", "한계 및 향후 연구", "");
@@ -357,7 +357,7 @@ s.addNotes("17개 모델 전체 순위입니다. ASPT_LLDT는 순위는 1위지�
 
 s = content("부록", "부록 B. Adaptive SPS의 탐색 확률", "비교 모델 Adaptive SPS가 노드마다 탐색 확률을 정하는 방법과 실제 탐색 빈도");
 card(s, 0.6, 1.75, 6.3, 5.05, HEX.lt2, "ad-f");
-txt(s, "m = (G₁ − G₂) / G₁", { x: 0.85, y: 1.95, w: 5.8, h: 0.75, fontSize: 30, bold: true, color: C.text2, fontFace: "Cambria Math" });
+txt(s, "m = clip((G₁ − G₂) / G₁, 0, 1)", { x: 0.85, y: 1.95, w: 5.8, h: 0.75, fontSize: 30, bold: true, color: C.text2, fontFace: "Cambria Math" });
 txt(s, "p_node = p_max × (1 − m)", { x: 0.85, y: 2.75, w: 5.8, h: 0.75, fontSize: 30, bold: true, color: C.text2, fontFace: "Cambria Math" });
 txt(s, [
   { text: "G₁, G₂: ", options: { bold: true } }, { text: "1위·2위 변수의 최고 지니 이득", options: { breakLine: true } },
