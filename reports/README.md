@@ -9,6 +9,7 @@
 | [exp2_matched](exp2_matched/report.md) | jmk0925 | 2026-12-08 20:45:17 +0900 | 5544a89 | 실험 2 탐색량 통제 (Mac 실행, Hydraulic 기준 파일 적용, 성능 지표만 사용) |
 | [exp3_robustness](exp3_robustness/report.md) | jmk0926 | 2026-12-15 17:48:57 +0900 | 1581d82 | 자동 실행(run_queue) |
 | [exp_all_search_ind_b](exp_all_search_ind_b/report.md) | jmk0926 | 2026-12-16 18:15:03 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 b) |
+| [exp_all_search_ind_c](exp_all_search_ind_c/report.md) | jmk0926 | 2026-12-16 18:23:50 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 c) |
 | [exp_all_search_ind_d](exp_all_search_ind_d/report.md) | jmk0926 | 2026-12-16 18:10:01 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 d) |
 | [exp_all_search_ind_e](exp_all_search_ind_e/report.md) | jmk0926 | 2026-12-16 18:02:32 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 e) |
 | [exp_all_search_ind_f](exp_all_search_ind_f/report.md) | jmk0926 | 2026-12-16 17:54:23 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 f) |
