@@ -1,0 +1,5 @@
+experiment: exp_all_search_ind_b
+published_by: jmk0926
+published_at: 2026-12-16 18:15:03 +0900
+code_commit: 97f967f  (main 브랜치의 이 커밋 코드로 실행)
+note: 모든 모델 탐색 조건 순위 (독립 26종, 묶음 b)
