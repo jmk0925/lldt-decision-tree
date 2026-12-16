@@ -1,0 +1,5 @@
+experiment: exp_all_fixed_ind
+published_by: jmk0926
+published_at: 2026-12-16 19:19:17 +0900
+code_commit: b00e0ef  (main 브랜치의 이 커밋 코드로 실행)
+note: 깊이 고정 독립 26종 (서버 재실행)
