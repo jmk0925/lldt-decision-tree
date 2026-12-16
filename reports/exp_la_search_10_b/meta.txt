@@ -1,0 +1,5 @@
+experiment: exp_la_search_10_b
+published_by: jmk0926
+published_at: 2026-12-16 18:59:26 +0900
+code_commit: 0bb1c2c  (main 브랜치의 이 커밋 코드로 실행)
+note: Look-ahead 계열 10종 탐색 조건 (묶음 b)

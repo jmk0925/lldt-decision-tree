@@ -1,0 +1,11 @@
+dataset,gini_la_reg,rbc_la_reg
+breast_cancer,2.0,1.0
+diabetic_retinopathy,2.0,1.0
+hydraulic,1.0,2.0
+ionosphere,1.0,2.0
+qsar_biodeg,1.0,2.0
+secom,2.0,1.0
+seismic_bumps,1.0,2.0
+sonar,1.0,2.0
+steel,1.0,2.0
+wine_quality,1.0,2.0
