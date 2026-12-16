@@ -101,6 +101,18 @@ class RBCLAReg(VectorizedLookaheadCART):
         super().__init__(**_la_common(candidate_score, leaf_lambda, random_state))
 
 
+class RBCLATunable(RBCLAReg):
+    """RBCLAReg 에 깊이·최소 잎을 인자로 받게 한 것 (하이퍼파라미터 탐색 조건용). 알고리즘은 같고,
+    노트북 TREE_CONFIG 로 정해지는 트리 크기만 생성 후 덮어쓴다. 기본값(5, 2, 2)이면 RBCLAReg 와 같다."""
+
+    def __init__(self, max_depth=5, min_samples_leaf=2, min_samples_split=2, candidate_score="rbc",
+                 leaf_lambda=0.0, random_state=None):
+        super().__init__(candidate_score=candidate_score, leaf_lambda=leaf_lambda, random_state=random_state)
+        self.max_depth = int(max_depth)
+        self.min_samples_leaf = int(min_samples_leaf)
+        self.min_samples_split = int(min_samples_split)
+
+
 class _PrunedMixin:
     """탐욕 트리를 다 키운 뒤 같은 비용 J = E/N + λ·리프 수 로 사후 가지치기 (노트북 fit_ablation_model)."""
 
