@@ -151,7 +151,7 @@ txt(s, [
 s.addNotes("LLDT는 세 단계로 분할을 고릅니다. 이득 상위 3개 후보를 남기고, 각 후보로 나눴을 때 두 자식에서 얻을 수 있는 최고 이득을 구한 뒤, 현재 이득과 자식 이득을 자식 크기로 가중해 더한 점수로 고릅니다. 첫 후보가 CART의 선택이므로 자식 평가가 그것을 지지하면 CART와 같은 분할이 됩니다. 기존 CART와의 차이는 현재 노드만이 아니라 한 단계 아래 노드까지 본다는 점입니다.");
 
 // ---------- 6. Worked example ----------
-s = content("Proposed Method", "계산 예시: 지폐 진위 데이터의 루트 노드", "OpenML 1462 (1,372개, 변수 4개) — CART는 V1, LLDT는 V2를 고른다");
+s = content("Proposed Method", "계산 예시: OpenML 1462 데이터셋의 루트 노드", "1,372개, 변수 4개 — CART는 V1, LLDT는 V2를 고른다");
 const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, align: "center" } });
 const cell = (t, o) => ({ text: t, options: Object.assign({ align: "center" }, o || {}) });
 s.addTable([
@@ -310,9 +310,9 @@ pres.addSection({ title: "Conclusion" });
 s = content("Conclusion", "결론", "연구 질문별 답: 단일 트리에서는 무작위성을 더하기보다 위쪽 분할을 그 결과까지 보고 고르는 것이 효과적");
 const con = [
   ["RQ1", "성능", "독립 26종에서 CART 대비 +0.87%p (보정 p = 0.015). 보정 후 유의한 모델은 LLDT 계열뿐. 설계 10종에서는 차이 없음"],
-  ["RQ2", "복잡도·비용", "깊이·seed 편차는 CART와 같은 수준, 잎 1.15배, 학습 시간 1.75배. 잎을 줄이려면 RBC_LA_Reg (0.45배)"],
+  ["RQ2", "복잡도·비용", "깊이·seed 편차는 CART와 비슷, 잎 1.15배, 학습 시간 중앙값 1.75배. 잎을 줄이려면 RBC_LA_Reg (0.45배)"],
   ["RQ3", "구성 요소", "자식 이득으로 고르는 기준이 핵심 (+0.68%p). 무작위 분할 추가, 노드별 탐색 확률은 효과 없음"],
-  ["RQ4", "제조 조건", "결손 시 하락은 CART와 유의한 차이 없음. 드문 불량의 FNR ≥ 0.90은 단일 트리 공통 한계"],
+  ["RQ4", "제조 조건", "결손·불균형에서 CART와 유의한 차이 없음. 드문 불량의 FNR ≥ 0.90은 단일 트리 공통 한계"],
 ];
 con.forEach((c, i) => {
   const y = 1.75 + i * 1.28;
@@ -322,7 +322,7 @@ con.forEach((c, i) => {
   txt(s, c[1], { x: 1.8, y: y + 0.12, w: 1.9, h: 0.88, fontSize: 17, bold: true, color: C.text2, valign: "middle" });
   txt(s, c[2], { x: 3.7, y: y + 0.12, w: 8.8, h: 0.88, fontSize: 15, valign: "middle" });
 });
-s.addNotes("정리하면, 적은 비용으로 자식 노드의 결과를 반영하는 LLDT를 제안했고, 설계에 쓰지 않은 데이터에서 보정 후에도 CART보다 유의하게 높았습니다. 깊이와 안정성은 CART와 같은 수준이며, 해석성을 우선하면 잎 수 벌점 변형을 쓸 수 있습니다.");
+s.addNotes("정리하면, 적은 비용으로 자식 노드의 결과를 반영하는 LLDT를 제안했고, 설계에 쓰지 않은 데이터에서 보정 후에도 CART보다 유의하게 높았습니다. 깊이와 안정성은 CART와 비슷하며, 해석성을 우선하면 잎 수 벌점 변형을 쓸 수 있습니다.");
 
 // ---------- 14. Limitations ----------
 s = content("Conclusion", "한계 및 향후 연구", "");
