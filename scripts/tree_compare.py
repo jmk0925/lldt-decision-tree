@@ -32,10 +32,10 @@ from aspt_bench.runner import model_seed              # noqa: E402
 from aspt_bench.splits import get_folds               # noqa: E402
 
 MODELS = ["cart", "spt", "adaptive_spt", "selective_spt", "aspt"]
-LABEL = {"cart": "CART", "spt": "SPT", "adaptive_spt": "Adaptive v1",
-         "selective_spt": "Selective", "aspt": "ASPT v1", "adaptive_v2": "Adaptive v2", "aspt_v2": "ASPT v2",
-         "reg_cart": "정규화 CART", "reg_spt": "정규화 SPT", "reg_aspt_v2": "정규화 ASPT v2",
-         "shrink_cart": "축소 CART", "shrink_selective": "축소 Selective",
+LABEL = {"cart": "CART", "spt": "SPT", "adaptive_spt": "Adaptive SPT",
+         "selective_spt": "Selective SPT", "aspt": "ASPT", "adaptive_v2": "Adaptive v2", "aspt_v2": "ASPT v2",
+         "reg_cart": "λ-정규화 CART", "reg_spt": "정규화 SPT", "reg_aspt_v2": "정규화 ASPT v2",
+         "shrink_cart": "축소 이득 CART", "shrink_selective": "축소 Selective",
          "vte": "VTE (무작위)", "topk_vte": "Top-k VTE"}
 COLOR = {"same": "#c9c9c9", "differ": "#4c78a8", "random": "#e45756", "leaf": "#ffffff"}
 DESIGN = ["breast_cancer", "secom", "wine_quality"]
