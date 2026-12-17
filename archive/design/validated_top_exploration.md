@@ -1,6 +1,6 @@
 # 설계: 검증 기반 상위 탐색 SPS (Validated Top Exploration, VTE)
 
-작성 2026-12-11. 트리 구조 비교 결과([docs/analysis/tree_compare](../analysis/tree_compare/README.md))를 근거로 한 설계안. 구현 전 검토용.
+작성 2026-12-11. 트리 구조 비교 결과([docs/analysis/tree_compare](../../docs/analysis/tree_compare/README.md))를 근거로 한 설계안. 구현 전 검토용.
 
 ## 1. 출발점 (분석 결과)
 - 무작위 분할은 대부분 깊은 곳(깊이 4 이상 약 65%)에서 일어나고, 그곳에서는 예측이 거의 바뀌지 않음 → **아래쪽 탐색은 효과 없음.**

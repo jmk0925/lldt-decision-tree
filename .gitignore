@@ -9,5 +9,5 @@ __pycache__/
 .results_branch/
 .venv/
 docs/analysis/tree_compare/.cache.pkl
-docs/analysis/tree_compare_latest/.cache.pkl
-docs/analysis/tree_compare_vte/.cache.pkl
+archive/analysis/tree_compare_latest/.cache.pkl
+archive/analysis/tree_compare_vte/.cache.pkl

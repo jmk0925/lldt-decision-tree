@@ -19,7 +19,7 @@ import pandas as pd
 import yaml
 from scipy.stats import wilcoxon
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # archive/scripts/ → 저장소 루트
 sys.path.insert(0, str(ROOT / "src"))
 
 from aspt_bench.datasets import load_dataset            # noqa: E402
@@ -45,7 +45,7 @@ LABEL = {"shrink_sel": "축소 CART (γ 선택)", "reg_sel": "정규화 CART (λ
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", required=True)
-    ap.add_argument("--out", default=str(ROOT / "docs/analysis/depth_matched"))
+    ap.add_argument("--out", default=str(ROOT / "archive/analysis/depth_matched"))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

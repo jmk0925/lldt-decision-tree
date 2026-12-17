@@ -1,4 +1,4 @@
-"""검증 기반 상위 탐색 SPS (Validated Top Exploration, VTE). 설계: docs/design/validated_top_exploration.md
+"""검증 기반 상위 탐색 SPS (Validated Top Exploration, VTE). 설계: archive/design/validated_top_exploration.md
 
 1. 학습 데이터를 학습용(1 - val_size)과 검증용(val_size)으로 층화 분할한다.
 2. 후보 0 = CART, 후보 1~K = 깊이 < d_top 에서만 확률 p_top 으로 무작위 분할(후보는 C_α)하고

@@ -1,4 +1,4 @@
-# VTE 1단계: 변형 선정 (설계용 3종, 내부 검증만). 설계: docs/design/validated_top_exploration.md
+# VTE 1단계: 변형 선정 (설계용 3종, 내부 검증만). 설계: archive/design/validated_top_exploration.md
 # 분석 계획: docs/ANALYSIS_PLAN.md 'VTE' 절. 네 변형 모두 깊이 3 × 최소 잎 3 = 9개 조합으로 CART와 탐색 예산이 같다.
 experiment:
   name: vte_select

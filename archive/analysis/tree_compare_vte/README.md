@@ -1,6 +1,6 @@
 # 트리 구조 비교: VTE (검증 기반 상위 탐색)
 
-VTE 2단계(exp_vte_final)의 트리를 같은 fold의 CART와 비교한 분석임. 2026-12-11. 방법은 [tree_compare](../tree_compare/README.md)와 같음.
+VTE 2단계(exp_vte_final)의 트리를 같은 fold의 CART와 비교한 분석임. 2026-12-11. 방법은 [tree_compare](../../../docs/analysis/tree_compare/README.md)와 같음.
 
 - 재현 확인: 다시 학습한 450개 트리의 시험 Macro-F1이 서버 DB 값과 모두 같음(450/450).
 - VTE의 최종 트리에는 무작위 분할이 없음. 위쪽 분할은 검증으로 고른 후보를 고정한 것이고, 그 아래는 탐욕적 분할임. 그래서 그림에서 빨강(무작위)은 없고, CART와 다른 분할은 파랑으로 표시됨.

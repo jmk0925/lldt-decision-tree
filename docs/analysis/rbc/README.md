@@ -42,7 +42,7 @@ $$S(s) = \text{Gini}(s)\cdot R_\gamma(s) - \eta\,\hat B(s),\qquad \hat B = w_L w
 | RBC_G5 vs CART | +0.46%p (4승 3패, p = 0.578) | +0.56%p (7승 3패, p = 0.160) |
 | RBC_G5 vs 축소 CART | +0.12%p (4승 3패, p = 0.688) | +0.27%p (7승 3패, p = 0.322) |
 | 보조: RBC(γ 탐색) vs CART | +0.58%p (5승 2패, p = 0.078) | +0.55%p (8승 2패, p = 0.010) |
-| 보조: 깊이 맞춤 RBC vs CART ([depth_matched](../depth_matched/README.md)) | +0.60%p (5승 2패, p = 0.297) | +0.43%p (7승 3패) |
+| 보조: 깊이 맞춤 RBC vs CART ([depth_matched](../../../archive/analysis/depth_matched/README.md)) | +0.60%p (5승 2패, p = 0.297) | +0.43%p (7승 3패) |
 
 ### 데이터셋별 (RBC_G5 − CART, 평가 7종)
 | Sonar | Diabetic | Seismic | Hydraulic | Steel | QSAR | Ionosphere |

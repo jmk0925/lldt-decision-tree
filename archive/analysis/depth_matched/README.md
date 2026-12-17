@@ -1,12 +1,12 @@
 # 깊이를 맞춘 정규화 비교: 정규화 항 자체의 효과는 얼마인가
 
-트리 비교([tree_compare_latest](../tree_compare_latest/README.md))에서 정규화 모델의 차이 일부가 "내부 검증이 다른 깊이를 고른 효과"로 보였음. 그 효과를 빼고 정규화 항 자체의 효과만 보려는 분석임. 2026-12-11. 판단 기준은 실행 전에 [ANALYSIS_PLAN](../../ANALYSIS_PLAN.md)에 적음.
+트리 비교([tree_compare_latest](../tree_compare_latest/README.md))에서 정규화 모델의 차이 일부가 "내부 검증이 다른 깊이를 고른 효과"로 보였음. 그 효과를 빼고 정규화 항 자체의 효과만 보려는 분석임. 2026-12-11. 판단 기준은 실행 전에 [ANALYSIS_PLAN](../../../docs/ANALYSIS_PLAN.md)에 적음.
 
 ## 방법
 - fold마다 최종 비교(exp_final)의 CART가 고른 **깊이·최소 잎을 그대로** 쓰고, 정규화 값만 바꿈.
 - 정규화 값은 러너와 같은 내부 검증 분할로 고름(γ, λ ∈ {0, 1, 5}). 값을 5로 고정한 경우도 봄.
 - 같은 fold의 CART와 시험 Macro-F1을 비교함(데이터셋 10종 × 15 run).
-- 코드: [`scripts/depth_matched.py`](../../../scripts/depth_matched.py), run 단위 결과: [`per_run.csv`](per_run.csv)
+- 코드: [`scripts/depth_matched.py`](../../scripts/depth_matched.py), run 단위 결과: [`per_run.csv`](per_run.csv)
 
 ## 결과
 | 모델 (깊이·최소 잎은 CART와 같음) | 평가 7종: CART 대비 | 평가 7종: 승-패 | 평가 7종: p | 10종: CART 대비 | 10종: 승-패 | 10종: p | 바뀐 run | CART보다 높은 run | CART보다 낮은 run |

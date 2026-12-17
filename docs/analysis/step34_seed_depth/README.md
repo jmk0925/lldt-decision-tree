@@ -31,13 +31,13 @@
 
 ## 3. 서버 분석과의 비교
 ### Seed (34-2)
-- 서버 트리 비교([tree_compare_latest](../tree_compare_latest/README.md))와 같은 결론임. 서버에서도 v2 모델의 분할 노드 중 CART와 같은 것은 54∼57%, 시험 예측 일치는 92.5∼94.0%였음.
+- 서버 트리 비교([tree_compare_latest](../../../archive/analysis/tree_compare_latest/README.md))와 같은 결론임. 서버에서도 v2 모델의 분할 노드 중 CART와 같은 것은 54∼57%, 시험 예측 일치는 92.5∼94.0%였음.
 - 두 환경 모두 "seed는 정상이고 구조는 달라지지만 예측은 거의 같음"을 보임 → 교수님 질문(seed 문제 아닌가)에 대한 답으로 충분함.
 
 ### 깊이별 탐색 (34-3, 34-4)
 - 보고서 결론("위쪽 탐색이 아래쪽보다 낫다")은 서버의 **시험 성능** 결과와 방향이 다름.
   - 서버 10종, 시험 Macro-F1: 루트가 무작위인 run −1.19%p, 깊이 1 −0.79%p, 깊이 2 이상 ≈ 0 ([tree_compare](../tree_compare/README.md))
-  - 위쪽 탐색을 검증으로 받아들이는 VTE도 평가 7종 시험에서 CART와 차이 없음([tree_compare_vte](../tree_compare_vte/README.md))
+  - 위쪽 탐색을 검증으로 받아들이는 VTE도 평가 7종 시험에서 CART와 차이 없음([tree_compare_vte](../../../archive/analysis/tree_compare_vte/README.md))
 - 차이의 원인으로 보이는 점
   - **SECOM 의존**: Upper-only의 ASPT v2 대비 우위(+0.19%p)는 SECOM(+1.82%p)에서만 나옴. SECOM을 빼면 −0.63%p(1승 2패). SECOM 내부 검증 Macro-F1은 0.53 안팎으로 기준선 근처라 변동이 큼.
   - **실제 무작위 분할 수가 적음**: Upper-only는 45회 중 24건. 소수의 큰 변화가 평균을 좌우할 수 있음.

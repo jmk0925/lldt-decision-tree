@@ -585,7 +585,7 @@ V-A∼C에서 노드별 탐색은 CART와 성능이 비슷했다. 무작위로 �
 
 **정규화는 루트를 두고 중간 깊이의 분할을 바꾸었다.** 정규화된 분할 점수를 쓴 두 CART는 무작위 분할 없이도 분할 노드의 약 26%가 CART와 달랐다. CART와 처음 달라진 노드는 대부분 깊이 1∼3이었고, 루트가 바뀐 경우는 드물었다(축소 이득 CART 150 run 중 1회). 축소 이득 CART에서 깊이 1∼3부터 달라진 run은 CART보다 평균 +0.49∼+0.71%p 높았고, 그중 50∼64%가 CART보다 나았다. 약 절반의 run은 트리가 CART와 완전히 같았는데, 내부 검증이 정규화 계수 0을 골랐거나 골라도 분할이 바뀌지 않은 경우이다. 그림 2는 그 예이다. λ-정규화 CART와 축소 이득 CART는 루트와 깊이 1은 그대로 둔 채 깊이 2의 분할만 바꾸어 시험 Macro-F1이 0.971에서 0.981로 높아졌고, 같은 fold에서 Adaptive SPT와 ASPT는 루트에서 무작위 분할이 일어나 각각 2.0%p, 1.9%p 낮아졌다.
 
-![Breast Cancer 트리 비교](../../docs/analysis/tree_compare_final/fig_gallery_breast_cancer.png)
+![Breast Cancer 트리 비교](../analysis/tree_compare_final/fig_gallery_breast_cancer.png)
 
 **그림 2.** 같은 학습 데이터(Breast Cancer, seed 2026, fold 4)에서 학습한 CART와 비교 모델의 트리(깊이 4까지). 회색은 CART와 같은 분할, 파랑은 탐욕적이지만 CART와 다른 분할, 빨강은 무작위 분할이다.
 

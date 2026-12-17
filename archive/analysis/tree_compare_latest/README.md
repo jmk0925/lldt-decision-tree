@@ -1,6 +1,6 @@
 # 트리 구조 비교 (최신 모델 포함): v2·정규화 모델의 트리는 CART와 어디서 다른가
 
-[tree_compare](../tree_compare/README.md)(v1 모델 4종)를 최신 모델까지 넓힌 분석임. 2026-12-11.
+[tree_compare](../../../docs/analysis/tree_compare/README.md)(v1 모델 4종)를 최신 모델까지 넓힌 분석임. 2026-12-11.
 
 ## 방법
 - 대상 모델 11종
