@@ -1,6 +1,6 @@
 # 제한적 Look-ahead를 이용한 단일 의사결정나무의 분할 선택
 
-**Split Selection for Single Decision Trees with Limited Look-ahead: A Comparison with Probabilistic Splits**
+**Split Selection for Single Decision Trees with Limited Look-ahead**
 
 김유진, 한지빈, 정고운 (가천대학교 스마트팩토리전공)
 
@@ -10,11 +10,11 @@ YUJIN KIM, JIVIN HAN, AND GOUN JEONG (Smart Factory Major, Gachon University, Se
 
 ## 초록 (ABSTRACT)
 
-CART는 각 노드에서 현재 불순도 감소가 가장 큰 분할을 고르므로, 그 분할이 아래 노드에 남기는 결과를 고려하지 못한다. 이 근시안성을 줄이려는 확률적 분할(SPS)은 무작위 분할을 섞지만, 어떤 분할이 이로운지 가리지 않고 받아들인다. 본 연구는 각 노드에서 이득 상위 3개 후보를 고른 뒤, 각 후보로 나눈 두 자식 노드에서 얻을 수 있는 최고 이득을 더한 2단계 점수로 분할을 고르는 제한적 Look-ahead 의사결정나무(LLDT)를 제안한다. 후보와 자식에서 평가하는 변수를 제한하여 추가 비용을 줄인다. 설계에 쓰지 않은 OpenML 데이터셋 26종에서 LLDT의 Macro-F1은 CART보다 0.87%p 높았다(19승 7패, 비교한 16개 모델 전체로 보정한 p = 0.015). 보정 후 CART보다 유의하게 높은 모델은 LLDT와, LLDT에 무작위 분할을 더한 ASPT_LLDT뿐이었고, ASPT_LLDT는 LLDT보다 높지 않았다. 트리 깊이와 seed 간 편차는 CART와 비슷하였고, 잎 수는 1.15배, 학습 시간은 데이터셋별 중앙값 1.75배였다. 고정 확률 SPS와 노드별 확률을 쓰는 Adaptive SPS는 CART보다 각각 0.70%p, 0.75%p 낮았고, 최고 이득에 가까운 후보로 탐색을 제한해도 CART보다 유의하게 높지 않았다. 이득이 높은 후보를 무작위가 아니라 자식의 이득으로 고르는 것이 0.68%p의 차이를 만들었다. 트리 구조를 CART와 비교하면, LLDT가 루트 분할을 바꾼 run은 74%가 CART보다 높았지만 확률적 분할이 루트를 바꾼 run은 47%였다. 잎 수 벌점을 더한 변형(RBC_LA_Reg)은 잎을 CART의 0.45배로 줄이면서 CART와 유의한 차이가 없었다.
+본 연구의 목표는 단일 의사결정나무에서 CART보다 예측 성능을 높이는 것이다. CART는 각 노드에서 현재 불순도 감소가 가장 큰 분할을 고르지만, 현재 노드에서의 최적 분할이 전체 트리에서도 최적이라는 보장은 없다. 모든 분할 조합을 탐색하기에는 계산 비용이 너무 크므로, 본 연구는 한 단계 아래의 분할 결과까지 고려하는 Look-ahead를 제한된 범위에서 적용한 의사결정나무(LLDT)를 구성한다. LLDT는 각 노드에서 이득 상위 3개 후보를 고른 뒤, 각 후보로 나눈 두 자식 노드에서 얻을 수 있는 최고 이득을 더한 2단계 점수로 분할을 고르며, 자식에서는 상위 약 $\sqrt{d}$개 변수만 평가하여 추가 비용을 줄인다. 설계에 쓰지 않은 OpenML 데이터셋 26종에서 LLDT의 Macro-F1은 CART보다 0.87%p 높았다(19승 7패, 비교한 16개 모델 전체로 보정한 p = 0.015). LLDT는 77%의 run에서 루트나 깊이 1의 분할을 CART와 다르게 골랐고, 루트를 바꾼 run의 74%가 CART보다 높아, CART가 현재 노드에서 고른 최적 분할이 전체 트리에서는 최선이 아닌 경우가 적지 않았다. 확률적 분할(SPS)을 포함해 비교한 17개 모델 가운데 보정 후 CART보다 유의하게 높은 것은 LLDT와 그 변형(ASPT_LLDT)뿐이었다. 이득이 높은 후보를 무작위가 아니라 자식의 이득으로 고르는 것이 ASPT 대비 0.68%p의 차이를 만들었고, 확률적 분할이 루트를 바꾼 run은 47%만 CART보다 높았다. 트리 깊이와 seed 간 편차는 CART와 비슷하였고, 잎 수는 1.15배, 학습 시간은 데이터셋별 중앙값 1.75배였다. 잎 수 벌점을 더한 변형(RBC_LA_Reg)은 잎을 CART의 0.45배로 줄이면서 CART와 유의한 차이가 없었다.
 
 **INDEX TERMS** 의사결정나무, Look-ahead, 분할 선택, 확률적 분할, 해석 가능한 모델
 
-**ABSTRACT (English)** CART chooses the split with the largest immediate impurity decrease at each node and therefore ignores what the split leaves for the nodes below. Probabilistic splits (SPS) mix in random splits to reduce this myopia, but accept them without judging whether they help. We propose a limited look-ahead decision tree (LLDT) that takes the top three candidate splits at each node and selects the one with the largest two-step score: its own gain plus the best gains attainable in its two children. Restricting the candidates and the features evaluated in the children limits the extra cost. On 26 OpenML datasets unused in design, LLDT improved Macro-F1 over CART by 0.87 pp (19 wins, 7 losses; p = 0.015 after correcting for all 16 comparisons). After correction, only LLDT and ASPT_LLDT, which adds random splits to LLDT, were significantly better than CART, and ASPT_LLDT was not better than LLDT. Its tree depth and seed-to-seed variation were similar to CART, with 1.15 times the leaves and a median of 1.75 times the training time. Fixed-probability SPS and Adaptive SPS, which sets the probability per node, were 0.70 pp and 0.75 pp below CART, and restricting exploration to near-best candidates did not make them significantly better than CART. Choosing among high-gain candidates by their children's gains rather than at random accounted for a 0.68 pp difference. In a node-level comparison with CART, 74% of the runs in which LLDT changed the root split outperformed CART, against 47% for probabilistic splits. A variant with a leaf penalty (RBC_LA_Reg) reduced the number of leaves to 0.45 times that of CART without a significant loss in Macro-F1.
+**ABSTRACT (English)** The goal of this study is to improve on CART with a single decision tree. CART chooses the split with the largest immediate impurity decrease at each node, but a split that is best at the current node is not guaranteed to be best for the whole tree, and searching all split combinations is too costly. We therefore apply look-ahead within a limited range. The limited look-ahead decision tree (LLDT) takes the top three candidate splits at each node and selects the one with the largest two-step score, its own gain plus the best gains attainable in its two children, evaluating only about $\sqrt{d}$ features in the children to limit the extra cost. On 26 OpenML datasets unused in design, LLDT improved Macro-F1 over CART by 0.87 pp (19 wins, 7 losses; p = 0.015 after correcting for all 16 comparisons). LLDT chose a different root or depth-1 split from CART in 77% of the runs, and 74% of the runs in which it changed the root outperformed CART, showing that the split CART finds best at the current node is often not the best for the whole tree. Among the 17 models compared, including probabilistic splits (SPS), only LLDT and its variant ASPT_LLDT were significantly better than CART after correction. Choosing among high-gain candidates by their children's gains rather than at random accounted for a 0.68 pp difference over ASPT, and only 47% of the runs in which probabilistic splits changed the root outperformed CART. Tree depth and seed-to-seed variation were similar to CART, with 1.15 times the leaves and a median of 1.75 times the training time. A variant with a leaf penalty (RBC_LA_Reg) reduced the number of leaves to 0.45 times that of CART without a significant loss in Macro-F1.
 
 **INDEX TERMS** Decision trees, look-ahead, split selection, probabilistic splitting, interpretable models
 
@@ -22,24 +22,23 @@ CART는 각 노드에서 현재 불순도 감소가 가장 큰 분할을 고르�
 
 ## I. 서론 (INTRODUCTION)
 
-정형 데이터에서는 여전히 트리 기반 모델이 딥러닝과 대등하거나 더 나은 성능을 보인다 [1], [2]. 그 가운데 단일 의사결정나무는 예측 근거를 분할 규칙의 경로로 보여 주고 추론 비용이 작아, 판정 근거를 사람이 확인해야 하는 제조 품질관리 같은 분야에 적합하다 [3], [4]. CART [4]는 각 노드에서 불순도를 가장 많이 줄이는 분할을 고르는 탐욕적 알고리즘이다. 최적 트리를 찾는 문제는 NP-Hard이므로 [5] 이 방식은 실용적이지만, 지금 가장 좋은 분할이 아래 노드까지 고려하면 최선이 아닐 수 있다.
+정형 데이터에서는 여전히 트리 기반 모델이 딥러닝과 대등하거나 더 나은 성능을 보인다 [1], [2]. 그 가운데 단일 의사결정나무는 예측 근거를 분할 규칙의 경로로 보여 주고 추론 비용이 작아, 판정 근거를 사람이 확인해야 하는 제조 품질관리 같은 분야에 적합하다 [3], [4]. CART [4]는 각 노드에서 불순도를 가장 많이 줄이는 분할, 즉 현재 노드에서 최적인 분할을 고르는 탐욕적 알고리즘이다. 그러나 현재 노드에서의 최적 분할이 전체 트리에서도 최적이라는 보장은 없다. 지금은 이득이 작은 분할이 아래 노드에서 더 좋은 분할을 가능하게 할 수 있기 때문이다. 그렇다고 모든 분할 조합을 탐색하여 최적 트리를 찾는 문제는 NP-Hard [5]이고, 데이터와 변수가 많아지면 계산 비용이 너무 크다.
 
-이 근시안성을 줄이는 방법은 크게 둘이다. 하나는 무작위성을 섞어 탐욕적 선택에서 벗어나는 것이다. Choi et al. [6]의 Sparse Probabilistic Split(SPS)은 각 노드에서 확률 $p$로 무작위 분할을 하며, 그 앙상블은 제조 데이터에서 경쟁력 있는 성능을 보였다. 그러나 같은 연구에서 단일 트리(SPT)는 세 데이터셋 중 한 곳에서만 CART보다 나았고, 일관된 개선은 앙상블에서 나타났다 [6]. 다른 하나는 분할의 결과를 미리 내다보는 Look-ahead이다 [7], [8]. 무작위 분할은 어떤 분할이 이로운지 판단하지 않고, 전면적인 Look-ahead나 최적 트리 탐색 [9]∼[11]은 비용이 크다.
+탐욕적 선택에서 벗어나려는 시도는 여럿 있었다. Choi et al. [6]의 Sparse Probabilistic Split(SPS)은 각 노드에서 확률 $p$로 무작위 분할을 섞으며, 그 앙상블은 제조 데이터에서 경쟁력 있는 성능을 보였다. 그러나 같은 연구에서 단일 트리(SPT)는 세 데이터셋 중 한 곳에서만 CART보다 나았고, 일관된 개선은 앙상블에서 나타났다 [6]. 무작위 분할은 어떤 분할이 이로운지 판단하지 않는다. 분할의 결과를 아래 단계까지 미리 내다보고 고르는 Look-ahead도 기존에 있는 방법이다 [7], [8]. 다만 모든 후보 분할마다 자식의 분할을 평가하면 비용이 후보 수만큼 커지고, 더 멀리 볼수록 경우의 수가 급격히 늘어 최적 트리 탐색 [9]∼[11]과 같은 비용 문제에 이른다.
 
-본 연구는 두 방식의 중간에 해당하는 제한적 Look-ahead 의사결정나무(LLDT)를 제안한다. LLDT는 각 노드에서 이득 상위 몇 개 후보만 남기고, 각 후보로 나눈 자식 노드에서 얻을 수 있는 최고 이득까지 더해 분할을 고른다. 연구질문은 다음과 같다.
+본 연구의 목표는 단일 트리에서 CART보다 예측 성능을 높이는 것이다. 이를 위해 현재 노드의 이득뿐 아니라 한 단계 아래 자식 노드의 분할 결과까지 고려하되, 기존 Look-ahead의 평가 범위를 이득 상위 3개 후보와 자식의 상위 약 $\sqrt{d}$개 변수로 제한한 제한적 Look-ahead 의사결정나무(LLDT)를 적용하고, CART보다 예측 성능이 개선되는지 실험으로 검증한다. 연구질문은 다음과 같다.
 
-- **RQ1**: LLDT는 CART와 확률적 분할 방법보다 일반화 성능이 높은가?
-- **RQ2**: LLDT는 트리 크기, 깊이, 학습 비용, 학습 안정성에서 CART와 어떻게 다른가?
-- **RQ3**: 자식 노드 평가, 후보 제한, 무작위 탐색 등 각 구성 요소는 성능에 어떤 영향을 주는가?
-- **RQ4**: 결손과 불균형이 있는 제조 조건에서도 성능을 유지하는가?
+- **RQ1**: CART가 현재 노드에서 고른 최적의 분할은 전체 트리에서도 최적인가?
+- **RQ2**: 현재 노드의 분할 이득이 작더라도 자식 노드의 분할 이득까지 고려하면 전체 트리의 예측 성능을 개선할 수 있는가?
+- **RQ3**: 그 대가로 트리 크기, 깊이, 학습 비용, 학습 안정성은 어떻게 달라지는가?
 
-본 연구의 기여는 다음과 같다. 첫째, 후보와 평가 변수를 제한하여 학습 시간 중앙값 CART의 1.75배로 자식 노드의 결과를 반영하는 분할 선택 방법을 제안하였다. 둘째, 설계에 쓰지 않은 데이터셋 26종에서 확률적 분할 방법과 분할 점수 정규화를 포함한 17개 모델과 같은 조건으로 비교하여, 보정 후 CART보다 유의하게 높은 모델은 LLDT와 그 변형(ASPT_LLDT)뿐임을 보였다. 셋째, 절제 연구로 성능 차이가 탐색의 양이 아니라 후보를 고르는 기준에서 온다는 것을 보였다. 넷째, 트리 구조를 CART와 노드 단위로 비교하여, 개선이 주로 루트 분할을 바꾼 경우에서 나왔음을 보이고 탐욕적 선택의 근시안성이 트리 위쪽에서 문제가 됨을 확인하였다.
+본 연구의 기여는 다음과 같다. 첫째, 트리를 CART와 노드 단위로 비교하여, 현재 노드의 최적 분할이 전체 트리에서는 최선이 아닌 경우가 적지 않으며 그 영향이 루트 등 트리 위쪽에서 크다는 것을 보였다. 둘째, 후보와 평가 변수를 제한하여 학습 시간 중앙값 CART의 1.75배로 자식 노드의 결과를 반영하는 분할 선택 방법(LLDT)을 구성하였다. 셋째, 설계에 쓰지 않은 데이터셋 26종에서 확률적 분할 방법과 분할 점수 정규화를 포함한 17개 모델과 같은 조건으로 비교하여, 보정 후 CART보다 유의하게 높은 모델은 LLDT와 그 변형(ASPT_LLDT)뿐임을 보였다. 넷째, 절제 연구로 성능 차이가 무작위 탐색의 양이 아니라 후보를 자식의 결과로 고르는 데서 온다는 것을 보였다.
 
 ---
 
 ## II. 연구 동기 및 관련 연구 (MOTIVATION AND RELATED WORK)
 
-**루트 근처 분할의 영향.** 트리의 위쪽 분할은 아래의 모든 노드가 받는 데이터를 정하므로, 같은 한 번의 분할이라도 위치에 따라 영향이 크게 다르다. 단일 트리에서 무작위 분할의 효과가 일정하지 않았던 이유 [6]도 이 위치에 있는지 확인하려고, 확률적 분할 모델 4종의 트리 600개를 같은 fold의 CART 트리와 노드 단위로 비교하였다. 무작위 분할은 분할 노드의 15∼21%에서 일어났지만, 노드가 많은 깊이 4 이상에 약 65%가 몰려 있었고 루트는 2%뿐이었다(그림 1). 그 결과 시험 예측은 92∼93%가 CART와 같았다.
+**현재 노드의 최적 분할과 트리 전체.** 트리의 위쪽 분할은 아래의 모든 노드가 받는 데이터를 정하므로, 위쪽에서 CART와 다른 분할을 고르면 트리 전체가 달라진다. CART와 다른 위쪽 분할이 실제로 더 나은 트리를 만드는 경우가 있는지 보려고, CART와 다른 분할을 무작위로 섞는 확률적 분할 모델 4종의 트리 600개를 같은 fold의 CART 트리와 노드 단위로 비교하였다. 무작위 분할은 분할 노드의 15∼21%에서 일어났지만, 노드가 많은 깊이 4 이상에 약 65%가 몰려 있었고 루트는 2%뿐이었다(그림 1). 그 결과 시험 예측은 92∼93%가 CART와 같았다.
 
 ![무작위 분할의 깊이 분포](../analysis/tree_compare/fig1_random_depth.png)
 
@@ -55,7 +54,7 @@ CART는 각 노드에서 현재 불순도 감소가 가장 큰 분할을 고르�
 | 깊이 3 이상 | 141 | +0.16%p | 95.0% |
 | 없음 | 57 | −0.12%p | 99.1% |
 
-루트나 깊이 1의 분할이 바뀌면 트리 구조가 거의 다 바뀌었고 평균 성능은 낮아졌다(표 1). 그러나 이런 run 233개 중 40%는 CART보다 높았다(이 run들의 평균 +2.08%p). 즉 위쪽에는 탐욕적 선택보다 나은 분할이 있는 경우가 적지 않지만, 무작위 선택은 이를 가려내지 못한다. 위쪽 분할을 고를 때 그 결과를 미리 평가하는 방법이 필요한 이유이다.
+루트나 깊이 1의 분할이 바뀌면 트리 구조가 거의 다 바뀌었고 평균 성능은 낮아졌다(표 1). 그러나 이런 run 233개 중 40%는 CART보다 높았다(이 run들의 평균 +2.08%p). 즉 CART가 현재 노드에서 고른 최적 분할보다 트리 전체로는 더 나은 위쪽 분할이 있는 경우가 적지 않지만, 무작위 선택은 이를 가려내지 못한다. 위쪽 분할을 고를 때 한 단계 아래의 결과까지 평가하는 방법이 필요한 이유이다.
 
 **관련 연구.** Random Forest [12]와 Extra Trees [13]는 무작위성을 앙상블의 다양성에 쓰며, SPS [6]도 일관된 개선은 앙상블에서 나타났다. Look-ahead는 후속 분할까지 보고 분할을 고르지만, 한 단계 더 보는 것이 항상 나은 트리를 만들지는 않으며 [7], 후보 수와 탐색 깊이가 늘수록 비용이 커진다. 계산 예산에 따라 탐색 범위를 조절하는 방법 [8]과 위쪽 몇 단계만 집중 탐색하는 SPLIT [14]이 있고, 혼합정수계획 [9]과 분기한정·동적계획법 [10], [11]은 최적 트리를 찾지만 비용이 크다. Born-Again Tree Ensembles [15]는 앙상블과 같은 출력을 내는 단일 트리를 동적계획법으로 구할 수 있음을 보여, 성능 좋은 단일 트리가 있어도 탐욕적 학습이 찾지 못한다는 문제의식을 본 연구와 공유한다. 분할 점수 쪽에서는 작은 자식의 지니 이득이 과대추정되는 편향을 보정하는 방법 [16]∼[18]과, 이득을 표본 수로 정규화하는 부스팅의 방식 [19], [20]이 있다. 기존 한 단계 Look-ahead [7]가 모든 후보 분할에 대해 자식의 분할을 평가하는 것과 달리, LLDT는 이득 상위 3개 후보와 자식의 상위 약 $\sqrt{d}$개 변수만 평가하고, 첫 후보가 항상 CART의 선택이므로 CART의 분할을 포함한 범위에서만 바꾼다. 본 연구는 후보와 평가 변수를 제한한 한 단계 Look-ahead를 단일 트리에 적용하고, 이를 확률적 분할 및 분할 점수 정규화와 같은 조건에서 비교한다.
 
@@ -152,7 +151,7 @@ $$\text{Gain}_{\gamma,\eta} = \Delta(j, s)\left(\frac{n_R}{n}\cdot\frac{n_L}{n_L
 
 ## V. 실험 결과 (RESULTS)
 
-### A. 예측 성능 (RQ1)
+### A. 예측 성능 (RQ2)
 
 **표 4. 독립 데이터셋 26종의 성능과 복잡도 (탐색 조건, 평균 순위는 17개 모델 기준)**
 
@@ -214,19 +213,19 @@ Selective SPT(−0.23%p), ASPT_LLDT(−0.09%p), 축소 이득 CART(+0.29%p) 등 
 
 깊이를 5로 묶으면 CART의 평균이 4.7%p 낮아지고 LLDT의 이득은 +2.60%p로 커졌다(표 6). 잎 수 벌점의 $\lambda$는 깊이 5에서 정한 값이며, 깊이 8을 허용하면 잎이 0.45배로 더 줄고 차이가 −0.23%p로 바뀌었다.
 
-### B. 복잡도 · 비용 · 안정성 (RQ2)
+### B. 복잡도 · 비용 · 안정성 (RQ3)
 
 표 4의 오른쪽 열에서 LLDT의 실제 트리 깊이는 CART와 비슷하였고(6.86 vs 7.03), 깊이 8을 고른 비율도 비슷하였다(LLDT 69%, CART 74%). 따라서 LLDT의 개선은 더 깊은 트리를 고른 결과가 아니다. 잎 수는 1.15배로 조금 많았다. seed 간 편차는 CART보다 작았지만(0.82 vs 1.00%p, 14/26 데이터셋) 유의하지 않았고(p = 0.394), 고정 확률 SPT는 CART보다 유의하게 컸다(p = 0.010). 학습 시간은 데이터셋별 중앙값 1.75배(최대 2.41배, 26종 중 4종이 2배 초과)로, 추가 비용은 자식 평가에서 온다. 해석성을 우선하는 경우 RBC_LA_Reg는 잎을 CART의 0.45배로 줄이면서 Macro-F1이 CART와 유의하게 다르지 않았고(−0.23%p), 같은 RBC 점수와 벌점으로 탐욕적으로 키운 뒤 가지치기한 RBC_CART_Reg보다 0.32%p 높았지만 유의하지 않았다(17승 9패, p = 0.053). 사전에 정한 변형 RBC_SLA_Reg는 가상 하위 트리의 변수 선별 때문에 RBC_LA_Reg보다 낮아(표 7), 선별을 뺀 RBC_LA_Reg를 복잡도 감소 대안으로 제시한다. 17개 모델의 성능과 트리 크기를 함께 보면, LLDT는 잎이 조금 많은 대신 가장 높은 성능을 냈고, 잎 수 벌점 모델들은 잎을 절반 이하로 줄였으며, 그 가운데 RBC_LA_Reg가 성능 손실이 가장 작았다.
 
-### C. 제조 조건 (RQ4)
+### C. 추가 분석: 제조 조건
 
 결손 조건(제조·산업 5종)에서 단일 트리는 비슷하게 반응하였다(Friedman p = 0.579). 결손 없음 대비 평균 Macro-F1 변화는 CART −0.065, LLDT −0.061이었고, 센서 그룹 고장에서는 LLDT 계열의 하락이 가장 작았다(CART −0.073, LLDT −0.055, ASPT_LLDT −0.049). 학습 불균형(이진 4종 × 5%·2%)에서도 LLDT를 포함한 단일 트리 8종의 차이는 유의하지 않았다(Friedman p = 0.646; LLDT는 CART 대비 Macro-F1 +0.30%p, 5승 3패, p = 0.547). 불량이 드문 SECOM과 Seismic Bumps의 FNR은 모든 단일 트리에서 0.90 이상이었다.
 
 ---
 
-## VI. 절제 연구 (ABLATION STUDY, RQ3)
+## VI. 절제 연구 (ABLATION STUDY, RQ2)
 
-각 구성 요소의 영향(RQ3)을 보기 위해 한 요소씩 바꾼 두 모델을 비교하였다(표 7). 자식 항을 빼면 LLDT의 점수는 현재 이득만 남아 CART와 같은 분할을 고르므로, CART 대비 비교(표 4)가 곧 같은 조건에서 Look-ahead만 켜고 끈 비교이다.
+개선이 자식 노드의 이득을 고려한 데서 왔는지(RQ2) 보기 위해 한 요소씩 바꾼 두 모델을 비교하였다(표 7). 자식 항을 빼면 LLDT의 점수는 현재 이득만 남아 CART와 같은 분할을 고르므로, CART 대비 비교(표 4)가 곧 같은 조건에서 Look-ahead만 켜고 끈 비교이다.
 
 **표 7. 구성 요소별 비교 (시험 Macro-F1 차이)**
 
@@ -258,9 +257,9 @@ Selective SPT(−0.23%p), ASPT_LLDT(−0.09%p), 축소 이득 CART(+0.29%p) 등 
 
 ## VII. 논의 (DISCUSSION)
 
-서론에서 제기한 물음, 즉 탐욕적 선택의 근시안성이 실제로 어디서 성능을 낮추는지, 무작위 분할은 왜 이를 줄이지 못하는지, 근시안성을 줄이려면 얼마나 멀리 보아야 하는지, 그리고 그 결과가 해석이 필요한 제조 현장에 어떤 의미가 있는지를 앞의 결과에 비추어 해석한다.
+현재 노드의 최적 분할이 전체 트리에서는 최선이 아닌 경우가 어디서 나타나는지(RQ1), 무작위 분할은 왜 이를 고치지 못하는지, 얼마나 멀리 보아야 하는지, 그리고 그 결과가 해석이 필요한 제조 현장에 어떤 의미가 있는지를 앞의 결과에 비추어 해석한다.
 
-**A. 근시안성은 어디서 나타나는가.** 서론에서 지금 가장 좋은 분할이 아래 노드까지 고려하면 최선이 아닐 수 있다고 하였다. 이것이 실제로 어디서 나타나는지 보려고, 독립 26종에서 LLDT와 확률적 분할 모델 4종의 트리를 같은 fold의 CART 트리와 노드 단위로 비교하였다(표 8). LLDT는 77%의 run에서 루트나 깊이 1부터 CART와 달랐고, 분할 노드 가운데 CART와 같은 노드는 13%뿐이었다. 루트부터 달라진 167개 run은 CART보다 평균 1.27%p 높았고 74%가 CART를 앞섰다. 같은 루트 변경이 확률적 분할 모델에서는 평균 −0.03%p, CART를 앞선 비율 47%였다. 즉 CART의 위쪽 선택이 근시안적인 경우는 적지 않았고(II장의 40%), 이를 자식의 결과로 판단해 바꾸면 이득이 되었다. 깊이를 5로 고정했을 때 이득이 2.60%p로 커진 것(표 6)도, 트리가 얕을수록 위쪽 분할 하나가 차지하는 비중이 커지기 때문으로 해석된다.
+**A. 현재 노드의 최적 분할은 전체 트리에서도 최적인가 (RQ1).** 서론에서 현재 노드의 최적 분할이 전체 트리에서도 최적이라는 보장은 없다고 하였다. 이것이 실제로 어디서 나타나는지 보려고, 독립 26종에서 LLDT와 확률적 분할 모델 4종의 트리를 같은 fold의 CART 트리와 노드 단위로 비교하였다(표 8). LLDT는 77%의 run에서 루트나 깊이 1부터 CART와 달랐고, 분할 노드 가운데 CART와 같은 노드는 13%뿐이었다. 루트부터 달라진 167개 run은 CART보다 평균 1.27%p 높았고 74%가 CART를 앞섰다. 같은 루트 변경이 확률적 분할 모델에서는 평균 −0.03%p, CART를 앞선 비율 47%였다. 즉 CART가 현재 노드에서 고른 최적 분할이 전체 트리에서는 최선이 아닌 경우가 적지 않았고(II장의 40%), 이를 자식의 결과로 판단해 바꾸면 이득이 되었다. 깊이를 5로 고정했을 때 이득이 2.60%p로 커진 것(표 6)도, 트리가 얕을수록 위쪽 분할 하나가 차지하는 비중이 커지기 때문으로 해석된다.
 
 **표 8. CART와 처음 달라진 깊이별 성능 (독립 26종, 모델별 385 run)**
 
@@ -285,7 +284,7 @@ Selective SPT(−0.23%p), ASPT_LLDT(−0.09%p), 축소 이득 CART(+0.29%p) 등 
 
 ## VIII. 결론 (CONCLUSION)
 
-본 연구는 각 노드에서 이득 상위 3개 후보를 자식 노드의 최고 이득까지 더한 2단계 점수로 비교하는 제한적 Look-ahead 의사결정나무(LLDT)를 제안하였다. 설계에 쓰지 않은 데이터셋 26종에서 LLDT는 CART보다 Macro-F1이 0.87%p 높았고(보정 p = 0.015), Look-ahead 없이 확률적 분할만 쓰는 방법 가운데 가장 높은 ASPT보다도 0.68%p 높았다. 보정 후 CART보다 유의하게 높은 모델은 LLDT와 그 변형(ASPT_LLDT)뿐이었고, 깊이를 5로 고정하면 개선은 2.60%p로 커졌지만 설계 데이터 10종에서는 유의한 차이가 없었다(RQ1). 트리 깊이와 seed 간 편차는 CART와 비슷하였고 잎 수는 1.15배, 학습 시간은 중앙값 1.75배였으며, 해석성을 우선할 때는 잎 수 벌점을 더한 RBC_LA_Reg가 잎을 0.45배로 줄이면서 CART와 유의한 성능 차이가 없었다(RQ2). 절제 연구와 트리 구조 비교에서 성능 차이는 무작위 탐색의 양이 아니라 이득이 높은 후보를 자식의 이득으로 고르는 데서 왔고, LLDT가 루트를 바꾼 run의 74%가 CART보다 높았다. 무작위 분할을 더하거나 탐색 확률을 노드별로 배분하거나 높이는 것은 효과가 없었다(RQ3). 결손과 학습 불균형 조건에서는 단일 트리 간 유의한 차이가 없었고, 불량이 드문 데이터에서 FNR이 0.90 이상인 것은 분할 선택만으로 해결되지 않는 공통 한계였다(RQ4). 단일 트리에서는 무작위성을 더하기보다 위쪽 분할을 그 결과까지 보고 고르는 것이 일반화에 효과적이다.
+본 연구는 단일 트리에서 CART보다 예측 성능을 높이기 위해, 현재 노드의 이득뿐 아니라 한 단계 아래 자식 노드의 분할 이득까지 고려하는 제한적 Look-ahead 의사결정나무(LLDT)를 적용하였다. LLDT는 각 노드에서 이득 상위 3개 후보만 자식의 상위 약 $\sqrt{d}$개 변수까지 평가하여 기존 Look-ahead의 비용을 줄인다. 트리를 CART와 노드 단위로 비교하면 LLDT는 77%의 run에서 루트나 깊이 1의 분할을 바꾸었고 루트를 바꾼 run의 74%가 CART보다 높아, CART가 현재 노드에서 고른 최적 분할이 전체 트리에서는 최선이 아닌 경우가 적지 않았다(RQ1). 설계에 쓰지 않은 데이터셋 26종에서 LLDT는 CART보다 Macro-F1이 0.87%p 높았고(보정 p = 0.015), 비교한 17개 모델 가운데 보정 후 CART보다 유의하게 높은 것은 LLDT와 그 변형(ASPT_LLDT)뿐이었다. 같은 범위의 후보를 확률적으로 고른 ASPT보다 0.68%p 높았고 무작위 분할을 더해도 효과가 없어, 개선은 무작위 탐색이 아니라 후보를 자식의 이득으로 고르는 데서 왔다. 깊이를 5로 고정하면 개선은 2.60%p로 커졌지만 설계 데이터 10종에서는 유의한 차이가 없었다(RQ2). 트리 깊이와 seed 간 편차는 CART와 비슷하였고 잎 수는 1.15배, 학습 시간은 중앙값 1.75배였으며, 해석성을 우선할 때는 잎 수 벌점을 더한 RBC_LA_Reg가 잎을 0.45배로 줄이면서 CART와 유의한 성능 차이가 없었다(RQ3). 결손과 학습 불균형 조건에서는 단일 트리 간 유의한 차이가 없었고, 불량이 드문 데이터에서 FNR이 0.90 이상인 것은 분할 선택만으로 해결되지 않는 공통 한계였다. 단일 트리에서는 현재 노드의 이득만 보기보다 위쪽 분할을 한 단계 아래의 결과까지 보고 고르는 것이 일반화에 효과적이다.
 
 ---
 
