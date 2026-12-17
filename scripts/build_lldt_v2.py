@@ -15,8 +15,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIG = json.loads((ROOT / "LLDT_Research.ipynb").read_text(encoding="utf-8"))["cells"]
-V2 = json.loads((ROOT / "LLDT_v2_Research.ipynb").read_text(encoding="utf-8"))["cells"]
+ORIG = json.loads((ROOT / "archive" / "notebooks" / "LLDT_Research.ipynb").read_text(encoding="utf-8"))["cells"]
+V2 = json.loads((ROOT / "archive" / "notebooks" / "LLDT_v2_Research.ipynb").read_text(encoding="utf-8"))["cells"]
 
 
 def src(cells, i):

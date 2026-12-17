@@ -96,10 +96,11 @@ Gini 통일, Wine 중복 제거, SECOM 전진 시간 분할·결측률 50% 기�
 - 서버 사용 규칙(공용 계정): [docs/TEAM_SERVER.md](docs/TEAM_SERVER.md)
 - 실험 결과: [results 브랜치의 reports/](https://github.com/jmk0925/p-/tree/results/reports) (서버에서 `scripts/publish_results.sh <실험이름>`으로 올림)
 
-## 노트북 (저장소 기존 파일)
+## 최종 산출물과 보관 파일
 
-- `01_SPT_Baseline.ipynb`: SPT 기준 실험 (Colab)
-- `노드_분석.ipynb`: 노드 분석 (Colab)
+- 최종 논문: [docs/paper/final.md](docs/paper/final.md)
+- 발표 준비: [docs/presentation/](docs/presentation/)
+- 개발 과정의 노트북·내보내기 zip, 이전 원고, 이전 발표 자료: [archive/](archive/README.md)
 
 ## 실행 환경 확인
 
