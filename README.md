@@ -1,6 +1,39 @@
-# Adaptive SPS — 공통 데이터 전처리·평가 환경
+# LLDT: 제한적 Look-ahead를 이용한 단일 의사결정나무의 분할 선택
 
-계획서 9장(공통 실험 조건)·10장(실험 자동화)에 따른 공통 실행 환경. 모든 모델은 **같은 fold, 같은 전처리, 같은 결손 마스크, 같은 지표**로 평가된다.
+**LLDT**(Limited Look-ahead Decision Tree)는 각 노드에서 이득 상위 $K_c = 3$개 분할 후보를 고르고, 각 후보로 나눈 두 자식 노드에서 얻을 수 있는 최고 지니 이득을 표본 비율로 가중해 더한 2단계 점수로 분할을 고른다. 자식에서는 $q = \min(d, \max(3, \lceil\sqrt{d}\thinspace\rceil))$개 변수만 평가한다.
+
+- 최종 논문: [docs/paper/final.md](docs/paper/final.md)
+- 구현: `src/aspt/spt.py`의 `ASPT_LLDT`에서 `p_max = 0`, `parent_k = 3`, `use_lookahead = true`로 둔 모델이 LLDT이다. CART, SPT, Adaptive SPT, Selective SPT, ASPT 등 비교 모델도 같은 구현체에서 분할 선택만 바꾼다.
+
+## 주요 결과 (설계에 쓰지 않은 OpenML 데이터셋 26종)
+
+| 항목 | LLDT vs CART |
+|---|---|
+| Macro-F1 | 0.7415 vs 0.7328, 평균 +0.87%p (95% bootstrap CI [+0.42, +1.32]%p) |
+| 승패 | 19승 7패, 16개 모델 비교로 Bonferroni 보정한 p = 0.015 |
+| 잎 수 | CART 대비 데이터셋별 중앙값 1.15배 |
+| 트리 깊이 | 6.86 vs 7.03 |
+| 학습 시간 | CART 대비 데이터셋별 중앙값 1.75배 |
+
+## 결과 재현
+
+공식 수치는 학과 서버(AMD Ryzen 9 9950X, 단일 스레드)에서 얻었다. 독립 26종은 `sklearn.datasets.fetch_openml`로 내려받는다.
+
+```bash
+pip install -r requirements.txt
+python3 -m pytest -q
+./run.sh configs/exp_all_search_ind_c.yaml     # LLDT 포함 묶음 (모델 순위 비교는 exp_all_search_ind_a∼f)
+./run.sh configs/exp_full_la_ind_a.yaml        # 전체 후보 Look-ahead 비교 (a∼h)
+./run.sh configs/exp_lldt_sens_ind_a.yaml      # K_c, q 민감도 (a, b)
+```
+
+실행 결과는 `results/*.sqlite`에 저장되며, 보고서용 표는 `report` 명령으로 만든다.
+
+---
+
+# 공통 데이터 전처리·평가 환경
+
+모든 모델은 **같은 fold, 같은 전처리, 같은 결손 마스크, 같은 지표**로 평가된다.
 
 ## 빠른 시작
 
@@ -94,7 +127,7 @@ Gini 통일, Wine 중복 제거, SECOM 전진 시간 분할·결측률 50% 기�
 ## 학과 서버 · 결과 공유
 
 - 서버 사용 규칙(공용 계정): [docs/TEAM_SERVER.md](docs/TEAM_SERVER.md)
-- 실험 결과: [results 브랜치의 reports/](https://github.com/jmk0925/p-/tree/results/reports) (서버에서 `scripts/publish_results.sh <실험이름>`으로 올림)
+- 실험 결과: [results 브랜치의 reports/](https://github.com/jmk0925/lldt-decision-tree/tree/results/reports) (서버에서 `scripts/publish_results.sh <실험이름>`으로 올림)
 
 ## 최종 산출물과 보관 파일
 

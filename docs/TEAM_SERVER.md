@@ -13,7 +13,7 @@
 
 ```bash
 mkdir -p ~/work/<이름> && cd ~/work/<이름>
-git clone https://github.com/jmk0925/p-.git adaptive_sps && cd adaptive_sps
+git clone https://github.com/jmk0925/lldt-decision-tree.git adaptive_sps && cd adaptive_sps
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ln -s ~/adaptive_sps/data/raw data/raw          # 원본 데이터는 공식 폴더 것을 같이 씀
 PYTHONPATH=src python -m aspt_bench build-cache
@@ -34,7 +34,7 @@ tmux new -s <이름>-exp5                           # SSH 가 끊겨도 계속 �
 
 ## 결과 보기
 
-- 서버에 접속하지 않아도 됩니다. GitHub의 `results` 브랜치를 보세요: https://github.com/jmk0925/p-/tree/results/reports
+- 서버에 접속하지 않아도 됩니다. GitHub의 `results` 브랜치를 보세요: https://github.com/jmk0925/lldt-decision-tree/tree/results/reports
 - 실험이 끝나면 돌린 사람이 결과를 올립니다:
 
   ```bash

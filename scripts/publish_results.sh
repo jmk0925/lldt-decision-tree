@@ -8,7 +8,7 @@
 # 올리는 것 : report.md, 요약 CSV, (결손 실험이면) 대시보드용 robust.csv·scenarios.csv, meta.txt
 # 올리지 않는 것 : SQLite 원본(기본값, 용량이 커서 git 기록이 불어남), 로그, 원본 데이터
 #   팀원이 노드 로그 등 원본이 필요하면 WITH_DB=1 로 <실험이름>.sqlite.gz 를 함께 올린다 (GitHub 한도 100MB).
-# 보는 곳 : https://github.com/jmk0925/p-/tree/results/reports
+# 보는 곳 : https://github.com/jmk0925/lldt-decision-tree/tree/results/reports
 #
 # 서버(공용 계정)에서는 ~/.ssh/p_deploy_key (이 저장소 전용 배포 키)로 푸시한다.
 # 키가 없으면 origin 의 기존 인증(개인 Mac 의 gh 로그인 등)을 쓴다.
@@ -22,7 +22,7 @@ DB="results/${NAME}.sqlite"
 BRANCH=results
 WT=.results_branch
 KEY=${PUBLISH_SSH_KEY:-$HOME/.ssh/p_deploy_key}
-SSH_URL=git@github.com:jmk0925/p-.git
+SSH_URL=git@github.com:jmk0925/lldt-decision-tree.git
 
 [ -d "$REPORT" ] || { echo "없음: $REPORT  (./run.sh 로 실험을 먼저 돌리세요)"; exit 1; }
 if [ "$WHO" = unknown ]; then
@@ -104,4 +104,4 @@ git -C "$WT" -c user.name="${GIT_AUTHOR_NAME:-$(git config user.name || echo asp
   -c user.email="${GIT_AUTHOR_EMAIL:-$(git config user.email || echo aspt-server@localhost)}" \
   commit -q -m "results: $NAME by $WHO${NOTE:+ — $NOTE}"
 git -C "$WT" push -q "$REMOTE" "$BRANCH:$BRANCH"
-echo "올림: https://github.com/jmk0925/p-/tree/$BRANCH/reports/$NAME"
+echo "올림: https://github.com/jmk0925/lldt-decision-tree/tree/$BRANCH/reports/$NAME"
