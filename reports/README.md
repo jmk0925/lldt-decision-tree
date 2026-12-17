@@ -50,3 +50,4 @@
 | [timing_all_search_ind_a](timing_all_search_ind_a/report.md) | jmk0926 | 2026-12-17 18:37:56 +0900 | 295f5ec | 학습 시간 재측정(단독 실행) a |
 | [timing_all_search_ind_b](timing_all_search_ind_b/report.md) | jmk0926 | 2026-12-17 18:38:03 +0900 | 295f5ec | 학습 시간 재측정(단독 실행) b |
 | [timing_all_search_ind_c](timing_all_search_ind_c/report.md) | jmk0926 | 2026-12-17 18:38:11 +0900 | 295f5ec | 학습 시간 재측정(단독 실행) c |
+| [timing_all_search_ind_d](timing_all_search_ind_d/report.md) | jmk0926 | 2026-12-17 18:38:18 +0900 | 295f5ec | 학습 시간 재측정(단독 실행) d |

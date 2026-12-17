@@ -1,0 +1,5 @@
+experiment: timing_all_search_ind_d
+published_by: jmk0926
+published_at: 2026-12-17 18:38:18 +0900
+code_commit: 295f5ec  (main 브랜치의 이 커밋 코드로 실행)
+note: 학습 시간 재측정(단독 실행) d
