@@ -1,0 +1,61 @@
+# exp3_robustness(결손 6종·학습 불균형 5%·2%, 제조 5종)에 RBC_LA 계열을 추가한 실험. 논문 한계 다섯째 확인용.
+# 분할·전처리·시나리오·탐색 범위는 exp3_robustness 와 같고, 모델 정의는 exp_all_search_ind_d/e 와 같음.
+# cart·lldt 는 같은 DB 안에서 바로 비교하려고 다시 포함(결정적이라 exp3_robustness 결과와 같아야 함).
+experiment:
+  name: exp3_robustness_rbcla
+  db: results/exp3_robustness_rbcla.sqlite
+
+datasets: [secom, wine_quality, seismic_bumps, hydraulic, steel]
+
+models:
+  - name: cart
+    class: aspt.spt:CART
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: lldt
+    class: aspt.spt:ASPT_LLDT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.0, alpha: 0.8, epsilon: 1.0e-6,
+             parent_k: 3, lldt_alpha: 1.0, gain_tol: 1.0e-12, use_lookahead: true, stop_zero_gain: false}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: rbc_cart
+    class: aspt.rbc_la:RBCCARTRegTunable
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, leaf_lambda: 0.0}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: rbc_la
+    class: aspt.rbc_la:RBCLATunable
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, candidate_score: rbc, leaf_lambda: 0.0}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: rbc_la_reg
+    class: aspt.rbc_la:RBCLATunable
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, candidate_score: rbc, leaf_lambda: 0.001}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+
+validation:
+  strategy: stratified
+  folds: 5
+  seeds: [42, 123, 2026]
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+  overrides:
+    secom: {strategy: forward}
+
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+
+imbalance: [null, 0.05, 0.02]      # 학습 데이터 양성 비율 (null = 원래 비율)
+
+robustness:
+  - {mode: cell, rates: [0.05, 0.10, 0.20, 0.30]}           # 값이 무작위로 빠짐
+  - {mode: column, rates: [0.10, 0.20, 0.30]}               # 변수(센서) 통째로 빠짐
+  - {mode: block, rates: [0.10, 0.30], col_frac: 0.3}      # 시간 구간 장애 (secom·hydraulic·seismic_bumps)
+  - {mode: mnar, rates: [0.05, 0.10]}                       # 큰 값이 측정되지 않음
+  - {mode: informative, rates: [0.05, 0.10]}                # 중요한 변수가 고장
+  - {mode: group, rates: [0.10, 0.20]}                      # 같은 장비 센서 묶음 고장 (hydraulic·seismic_bumps)
+
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true
