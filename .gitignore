@@ -11,3 +11,8 @@ __pycache__/
 docs/analysis/tree_compare/.cache.pkl
 archive/analysis/tree_compare_latest/.cache.pkl
 archive/analysis/tree_compare_vte/.cache.pkl
+
+# 비공개 문서 (지도교수 미팅 기록, 발표 질의응답 준비)
+docs/meetings/
+docs/presentation/presenter_prep.md
+archive/paper/qa_prep.md
