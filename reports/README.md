@@ -32,6 +32,7 @@
 | [exp_la_search_10_c](exp_la_search_10_c/report.md) | jmk0926 | 2026-12-16 18:56:57 +0900 | 0bb1c2c | Look-ahead 계열 10종 탐색 조건 (묶음 c) |
 | [exp_la_search_ind](exp_la_search_ind/report.md) | unknown | 2026-12-16 17:38:50 +0900 | c781534 | Look-ahead 확인 (탐색 조건) |
 | [exp_lldt_sens_ind_a](exp_lldt_sens_ind_a/report.md) | jmk0926 | 2026-12-17 17:23:34 +0900 | 295f5ec | 기존 Look-ahead/민감도 lldt_sens_ind_a |
+| [exp_lldt_sens_ind_b](exp_lldt_sens_ind_b/report.md) | jmk0926 | 2026-12-17 17:23:40 +0900 | 295f5ec | 기존 Look-ahead/민감도 lldt_sens_ind_b |
 | [exp_rbc_final](exp_rbc_final/report.md) | yujin | 2026-12-11 17:03:14 +0900 | e521e04 | 자동 실행(run_queue) |
 | [exp_rbc_la_independent](exp_rbc_la_independent/report.md) | jmk0926 | 2026-12-16 17:05:20 +0900 | 71fb072 | RBC Look-ahead 독립 26종 |
 | [exp_reg_final](exp_reg_final/report.md) | yujin | 2026-12-11 12:04:12 +0900 | 1ff3ae2 | 자동 실행(run_queue) |
