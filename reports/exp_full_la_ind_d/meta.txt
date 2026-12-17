@@ -1,5 +1,5 @@
 experiment: exp_full_la_ind_d
 published_by: jmk0926
-published_at: 2026-12-17 17:23:07 +0900
+published_at: 2026-12-17 17:24:08 +0900
 code_commit: 295f5ec  (main 브랜치의 이 커밋 코드로 실행)
 note: 기존 Look-ahead/민감도 full_la_ind_d
