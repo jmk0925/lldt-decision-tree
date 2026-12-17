@@ -19,6 +19,7 @@
 | [exp_full_la_ind_b](exp_full_la_ind_b/report.md) | jmk0926 | 2026-12-17 17:22:57 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_b |
 | [exp_full_la_ind_c](exp_full_la_ind_c/report.md) | jmk0926 | 2026-12-17 17:23:02 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_c |
 | [exp_full_la_ind_d](exp_full_la_ind_d/report.md) | jmk0926 | 2026-12-17 17:23:07 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_d |
+| [exp_full_la_ind_e](exp_full_la_ind_e/report.md) | jmk0926 | 2026-12-17 17:23:12 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_e |
 | [exp_h4](exp_h4/report.md) | jmk0926 | 2026-12-15 17:20:41 +0900 | 1581d82 |  |
 | [exp_highp](exp_highp/report.md) | jmk0926 | 2026-12-15 18:32:36 +0900 | 46edfbf | 자동 실행(run_queue) |
 | [exp_independent_fixed](exp_independent_fixed/report.md) | yujin | 2026-12-11 18:10:57 +0900 | 5735378 | 자동 실행(run_queue) |
