@@ -1,6 +1,6 @@
 """논문 결과 그림 3종 (그림 3∼5).
 
-그림 3 (RQ1): 데이터셋별 LLDT − CART 시험 Macro-F1 차이, 정렬 막대 (탐색 조건 / 깊이 5 고정)
+그림 3 (RQ1): 데이터셋별 CART Macro-F1 vs LLDT − CART 차이 (탐색 조건, 이진/다중 클래스 구분)\n그림 4·5는 최종 논문에서 뺐지만 참고용으로 계속 만든다.
 그림 4 (RQ2): 17개 모델의 잎 수 비 (CART 대비 중앙값) vs Macro-F1 차이
 그림 5 (RQ3): 절제 비교의 평균 차이와 데이터셋 bootstrap 95% 신뢰구간 (독립 26종)
 
@@ -54,22 +54,35 @@ fixed_db = next(p for p in [os.path.join(DB_DIR, "exp_all_fixed_ind.sqlite"), os
                 if os.path.exists(p))
 Q = f1(fixed_db).groupby(["dataset", "model"]).f1.mean().unstack()
 
-# ---------------- 그림 3: 데이터셋별 차이 (정렬 막대) ----------------
-fig, axes = plt.subplots(1, 2, figsize=(3.5, 1.7), sharey=False)
-for ax, T, title in [(axes[0], P, "깊이·최소 잎 탐색"), (axes[1], Q, "깊이 5·최소 잎 2 고정")]:
-    d = ((T.lldt - T.cart) * 100).sort_values()
-    w, l = int((d > 0).sum()), int((d < 0).sum())
-    x = np.arange(len(d))
-    ax.bar(x, d.values, width=0.75, color=[GREEN if v > 0 else RED for v in d.values], linewidth=0)
-    ax.axhline(0, color="black", lw=0.6)
-    ax.axhline(d.mean(), color=GRAY, lw=0.8, ls="--")
-    ax.text(0.5, d.mean(), f"평균 {d.mean():+.2f}", color="#555", fontsize=6.5, va="bottom", ha="left")
-    ax.set_title(f"{title}  ({w}승 {l}패)", pad=4)
-    ax.set_xticks([]); ax.set_xlim(-0.8, len(d) - 0.2)
-    ax.set_xlabel("데이터셋 26종 (차이 순)")
-    ax.spines[["top", "right", "bottom"]].set_visible(False)
-axes[0].set_ylabel("LLDT − CART (%p)")
-fig.tight_layout(w_pad=1.2)
+# ---------------- 그림 3: 데이터셋별 차이 (CART 수준 vs 차이, 이진/다중 클래스) ----------------
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from aspt_bench.datasets import load_dataset  # noqa: E402
+
+C_UP, C_DN = "#009E73", "#D55E00"
+d = (P.lldt - P.cart) * 100
+base = P.cart * 100
+ncls = pd.Series({ds: load_dataset(ds).n_classes for ds in d.index})
+w, l = int((d > 0).sum()), int((d < 0).sum())
+fig, ax = plt.subplots(figsize=(3.4, 2.35))
+for multi, mk in [(False, "o"), (True, "^")]:
+    sel = (ncls > 2) == multi
+    ax.scatter(base[sel], d[sel], marker=mk, s=16, linewidths=0,
+               c=[C_UP if v > 0 else C_DN for v in d[sel]], zorder=3)
+ax.axhline(0, color="black", lw=0.6)
+ax.axhline(d.mean(), color="#555", lw=0.8, ls="--")
+ax.text(0.98, 0.97, f"LLDT가 높음  {w}/26", transform=ax.transAxes, ha="right", va="top",
+        color=C_UP, fontweight="bold", fontsize=7)
+ax.text(0.98, 0.87, f"CART가 높음  {l}/26", transform=ax.transAxes, ha="right", va="top",
+        color=C_DN, fontweight="bold", fontsize=7)
+ax.text(0.98, 0.77, f"평균 차이 {d.mean():+.2f}%p (점선)", transform=ax.transAxes, ha="right", va="top",
+        color="#555", fontsize=6.5)
+ax.set_xlabel("CART의 Macro-F1 (%)")
+ax.set_ylabel("LLDT − CART (%p)")
+ax.set_ylim(d.min() - 0.6, d.max() + 1.6)
+ax.spines[["top", "right"]].set_visible(False)
+h = [plt.Line2D([], [], marker=m, ls="", color="#666", markersize=4.5, label=t)
+     for m, t in [("o", f"이진 분류 ({int((ncls == 2).sum())}종)"), ("^", f"다중 클래스 ({int((ncls > 2).sum())}종)")]]
+ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, frameon=False, fontsize=6.5)
 fig.savefig(os.path.join(OUT, "fig3_rq1_by_dataset.png"))
 plt.close(fig)
 
