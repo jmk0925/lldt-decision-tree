@@ -16,6 +16,7 @@
 | [exp_all_search_ind_e](exp_all_search_ind_e/report.md) | jmk0926 | 2026-12-16 18:02:32 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 e) |
 | [exp_all_search_ind_f](exp_all_search_ind_f/report.md) | jmk0926 | 2026-12-16 17:54:23 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 f) |
 | [exp_final](exp_final/report.md) | jmk0925 | 2026-12-09 18:51:53 +0900 | a0fdd86 | 자동 실행(run_queue) |
+| [exp_full_la_ind_a](exp_full_la_ind_a/report.md) | jmk0926 | 2026-12-17 17:33:11 +0900 | 295f5ec | 기존 Look-ahead a |
 | [exp_full_la_ind_b](exp_full_la_ind_b/report.md) | jmk0926 | 2026-12-17 17:23:58 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_b |
 | [exp_full_la_ind_c](exp_full_la_ind_c/report.md) | jmk0926 | 2026-12-17 17:24:03 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_c |
 | [exp_full_la_ind_d](exp_full_la_ind_d/report.md) | jmk0926 | 2026-12-17 17:24:08 +0900 | 295f5ec | 기존 Look-ahead/민감도 full_la_ind_d |
