@@ -47,3 +47,4 @@
 | [tau_diagnostic](tau_diagnostic/report.md) | jmk0925 | 2026-12-08 20:59:15 +0900 | 62ff2cb | τ 진단 실험 (Mac 실행, 성능 지표만 사용) |
 | [tau_select](tau_select/report.md) | jmk0925 | 2026-12-08 20:59:10 +0900 | 62ff2cb | τ 진단 실험 (Mac 실행, 성능 지표만 사용) |
 | [threshold_analysis](threshold_analysis/report.md) | jmk0925 | 2026-12-04 19:11:17 +0900 | fbc2b1f | 불량 판정 임계값 보조 분석 |
+| [timing_all_search_ind_a](timing_all_search_ind_a/report.md) | jmk0926 | 2026-12-17 18:37:56 +0900 | 295f5ec | 학습 시간 재측정(단독 실행) a |
