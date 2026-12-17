@@ -69,7 +69,7 @@ CART는 각 노드에서 현재 불순도 감소가 가장 큰 분할을 고르�
 
 $$\Delta(j, s) = \mathrm{Gini}(S) - \frac{n_L}{n}\mathrm{Gini}(S_L) - \frac{n_R}{n}\mathrm{Gini}(S_R) \tag{1}$$
 
-$S_L$, $S_R$는 분할로 생기는 왼쪽·오른쪽 자식, $n_L$, $n_R$는 그 표본 수이다. 변수 $j$의 최적 분할을 $s_j^{\ast}$, 그 이득을 $G_j = \Delta(j, s_j^{\ast})$라 한다. CART는 $G_j$가 가장 큰 변수의 분할을 고른다.
+$\mathrm{Gini}(S) = 1 - \sum_{k} p_k^2$는 지니 불순도로, $p_k$는 $S$에서 클래스 $k$의 비율이다(한 클래스만 있으면 0). $S_L$, $S_R$는 분할로 생기는 왼쪽·오른쪽 자식, $n_L$, $n_R$는 그 표본 수이다. 변수 $j$의 최적 분할을 $s_j^{\ast}$, 그 이득을 $G_j = \Delta(j, s_j^{\ast})$라 한다. CART는 $G_j$가 가장 큰 변수의 분할을 고른다.
 
 ### B. 제한적 Look-ahead 의사결정나무 (LLDT)
 
