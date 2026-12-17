@@ -1,0 +1,2 @@
+model_a,model_b,n_datasets,a_higher,mean_diff,p_mean,a_lower_std,p_std_seed
+lldt,lldt_full,5,1,-0.0029941857023713546,0.3125,3,0.8125
