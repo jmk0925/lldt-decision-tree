@@ -585,3 +585,36 @@ for _i in OPENML_MULTI_IDS:
     _REGISTRY[f"oml_{_i}_bin"] = _openml_binarized(_i)
 for _i in OPENML_WIDE_IDS:
     _REGISTRY[f"oml_{_i}_p16"] = _openml_feature_subset(_i)
+
+
+# ── 새 독립 검증용: Grinsztajn 외 [1] 수치형 분류 벤치마크 (OpenML suite 337) ──
+# 기존 설계 10종·독립 26종과 겹치지 않음. 실행 전에 고정한 규칙:
+#   표본이 10,000개를 넘으면 클래스 비율을 유지해 10,000개를 무작위 추출(seed = OpenML id).
+TABULAR_BENCH_IDS = [44089, 44120, 44121, 44122, 44123, 44125, 44126, 44128,
+                     44129, 44130, 45019, 45020, 45021, 45022, 45026, 45028]
+TABULAR_BENCH_CAP = 10_000
+
+
+def _openml_capped(did: int, cap: int = TABULAR_BENCH_CAP) -> Callable[[], Dataset]:
+    def load() -> Dataset:
+        base = _openml(did)()
+        n = len(base.y)
+        if n <= cap:
+            idx = np.arange(n)
+        else:
+            rng = np.random.default_rng(did)
+            parts = []
+            for c in np.unique(base.y):
+                ci = np.flatnonzero(base.y == c)
+                parts.append(rng.choice(ci, size=int(round(cap * len(ci) / n)), replace=False))
+            idx = np.sort(np.concatenate(parts))
+        X = base.X.iloc[idx].reset_index(drop=True)
+        return Dataset(name=f"tb_{did}", X=X, y=base.y[idx], class_names=base.class_names,
+                       positive_class=base.positive_class, domain="general",
+                       description=base.description + (f" [stratified {len(idx)} of {n}]" if n > cap else ""),
+                       groups=exact_predictor_groups(X.to_numpy(dtype=np.float64)))
+    return load
+
+
+for _i in TABULAR_BENCH_IDS:
+    _REGISTRY[f"tb_{_i}"] = _openml_capped(_i)

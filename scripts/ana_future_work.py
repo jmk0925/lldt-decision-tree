@@ -141,6 +141,22 @@ def main():
     else:
         print("\n(exp_ablation_limits_ind 결과 없음)")
 
+    tb = read(r, "exp_tabbench_val", "macro_f1_by_dataset.csv")
+    if tb is not None:
+        tb = tb.set_index("dataset")
+        print("\n## 5. 새 독립 검증 (벤치마크 16종, 사전 고정 가설: LLDT − CART > 0)\n" + HEAD)
+        d = compare(tb["lldt"], tb["cart"], "LLDT − CART (새 16종)")
+        nz = d[d != 0]
+        p1 = stats.wilcoxon(nz, alternative="greater").pvalue if len(nz) > 0 else float("nan")
+        print(f"  확증 검정(사전 고정, 단측 Wilcoxon): p = {p1:.4f} → {'지지' if p1 < 0.05 else '지지 안 됨'} (α = 0.05)")
+        res = read(r, "exp_tabbench_val", "summary_resources.csv")
+        if res is not None:
+            res = res[res["imbalance"] == "none"].pivot(index="dataset", columns="model", values="fit_wall_s")
+            ratio = res["lldt"] / res["cart"]
+            print(f"  학습 시간 LLDT/CART 중앙값 {ratio.median():.2f}배 (최소 {ratio.min():.2f}, 최대 {ratio.max():.2f})")
+    else:
+        print("\n(exp_tabbench_val 결과 없음)")
+
 
 if __name__ == "__main__":
     main()
