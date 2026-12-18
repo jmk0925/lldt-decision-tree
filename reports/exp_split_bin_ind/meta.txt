@@ -1,0 +1,5 @@
+experiment: exp_split_bin_ind
+published_by: jmk0926
+published_at: 2026-12-18 14:20:55 +0900
+code_commit: 02a956d  (main 브랜치의 이 커밋 코드로 실행)
+note: 자동 실행(run_queue)

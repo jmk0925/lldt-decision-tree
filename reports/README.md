@@ -41,6 +41,7 @@
 | [exp_rbc_la_independent](exp_rbc_la_independent/report.md) | jmk0926 | 2026-12-16 17:05:20 +0900 | 71fb072 | RBC Look-ahead 독립 26종 |
 | [exp_reg_final](exp_reg_final/report.md) | yujin | 2026-12-11 12:04:12 +0900 | 1ff3ae2 | 자동 실행(run_queue) |
 | [exp_shrink_final](exp_shrink_final/report.md) | yujin | 2026-12-11 12:42:24 +0900 | 0acb7ba | 자동 실행(run_queue) |
+| [exp_split_bin_ind](exp_split_bin_ind/report.md) | jmk0926 | 2026-12-18 14:20:55 +0900 | 02a956d | 자동 실행(run_queue) |
 | [exp_synthetic](exp_synthetic/report.md) | jmk0926 | 2026-12-15 17:48:08 +0900 | 1581d82 | 자동 실행(run_queue) |
 | [exp_tabbench_val](exp_tabbench_val/report.md) | jmk0926 | 2026-12-18 14:10:49 +0900 | 02a956d | 자동 실행(run_queue) |
 | [exp_v2_final](exp_v2_final/report.md) | yujin | 2026-12-11 11:36:13 +0900 | 1ff3ae2 |  |
