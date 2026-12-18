@@ -65,14 +65,15 @@ def main():
     else:
         print("\n(exp_entropy_ind 결과 없음)")
 
-    sp = read(r, "exp_split_ind", "macro_f1_by_dataset.csv")
-    if sp is not None:
+    for sp_exp in ("exp_split_bin_ind", "exp_split_ind"):
+      sp = read(r, sp_exp, "macro_f1_by_dataset.csv")
+      if sp is not None:
         sp = sp.set_index("dataset")["licketysplit"]
-        print("\n## 2. LicketySPLIT 비교\n" + HEAD)
+        print(f"\n## 2. LicketySPLIT 비교 ({sp_exp})\n" + HEAD)
         compare(lldt, sp, "LLDT − LicketySPLIT")
         compare(sp, cart, "LicketySPLIT − CART")
         print(f"\n평균 Macro-F1: LicketySPLIT {sp.mean():.4f}, LLDT {lldt.mean():.4f}, CART {cart.mean():.4f}")
-        res_s = read(r, "exp_split_ind", "summary_resources.csv")
+        res_s = read(r, sp_exp, "summary_resources.csv")
         res_a = read(r, "exp_all_search_ind_a", "summary_resources.csv")
         res_c = read(r, "exp_all_search_ind_c", "summary_resources.csv")
         if res_s is not None and res_a is not None and res_c is not None:
@@ -83,8 +84,8 @@ def main():
             print(f"평균 깊이: CART {depth(res_a, 'cart').mean():.2f}, LLDT {depth(res_c, 'lldt').mean():.2f}, "
                   f"LicketySPLIT {depth(res_s, 'licketysplit').mean():.2f}")
             print("학습 시간은 구현 언어(C++ 대 Python)가 달라 비교하지 않음")
-    else:
-        print("\n(exp_split_ind 결과 없음)")
+      else:
+        print(f"\n({sp_exp} 결과 없음)")
 
     cf = read(r, "exp_cls_feat_ind", "macro_f1_by_dataset.csv")
     if cf is not None:
