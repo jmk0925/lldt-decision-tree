@@ -8,6 +8,7 @@
 | [exp1](exp1/report.md) | jmk0925 | 2026-12-04 18:26:28 +0900 | d67d409 | 실험1 최종본 (SECOM은 내부 검증 수정 후 재실행분) |
 | [exp2_matched](exp2_matched/report.md) | jmk0925 | 2026-12-08 20:45:17 +0900 | 5544a89 | 실험 2 탐색량 통제 (Mac 실행, Hydraulic 기준 파일 적용, 성능 지표만 사용) |
 | [exp3_robustness](exp3_robustness/report.md) | jmk0926 | 2026-12-15 17:48:57 +0900 | 1581d82 | 자동 실행(run_queue) |
+| [exp_ablation_limits_ind](exp_ablation_limits_ind/report.md) | jmk0926 | 2026-12-18 13:22:08 +0900 | dafbc4a | 자동 실행(run_queue) |
 | [exp_all_fixed_ind](exp_all_fixed_ind/report.md) | jmk0926 | 2026-12-16 19:19:17 +0900 | b00e0ef | 깊이 고정 독립 26종 (서버 재실행) |
 | [exp_all_search_ind_a](exp_all_search_ind_a/report.md) | jmk0926 | 2026-12-16 18:24:42 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 a) |
 | [exp_all_search_ind_b](exp_all_search_ind_b/report.md) | jmk0926 | 2026-12-16 18:15:03 +0900 | 97f967f | 모든 모델 탐색 조건 순위 (독립 26종, 묶음 b) |
