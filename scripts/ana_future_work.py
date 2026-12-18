@@ -105,6 +105,42 @@ def main():
     else:
         print("\n(exp_cls_feat_ind 결과 없음)")
 
+    ab = read(r, "exp_ablation_limits_ind", "macro_f1_by_dataset.csv")
+    if ab is not None:
+        ab = ab.set_index("dataset")
+        full_f1, full_res = [], []
+        for b in "abcdefgh":
+            f = read(r, f"exp_full_la_ind_{b}", "macro_f1_by_dataset.csv")
+            s = read(r, f"exp_full_la_ind_{b}", "summary_resources.csv")
+            if f is not None:
+                full_f1.append(f.set_index("dataset"))
+            if s is not None:
+                full_res.append(s)
+        full = pd.concat(full_f1)["lldt_full"]
+        print("\n## 4. 부모 후보 제한·자식 변수 제한 Ablation (Macro-F1)\n" + HEAD)
+        compare(full, cart, "전체 Look-ahead − CART (자식 이득 효과)")
+        compare(ab["lldt_parent_only"], full, "부모 후보만 제한 − 전체")
+        compare(ab["lldt_child_only"], full, "자식 변수만 제한 − 전체")
+        compare(ab["lldt"], ab["lldt_parent_only"], "LLDT − 부모 후보만 제한")
+        compare(ab["lldt"], ab["lldt_child_only"], "LLDT − 자식 변수만 제한")
+        compare(ab["lldt"], cart, "LLDT(이번 실행) − CART")
+        res_ab = read(r, "exp_ablation_limits_ind", "summary_resources.csv")
+        res_a = read(r, "exp_all_search_ind_a", "summary_resources.csv")
+        if res_ab is not None and res_a is not None:
+            col = lambda df, m, c: df[df.model == m].set_index("dataset")[c]
+            fr = pd.concat(full_res)
+            ev_c = col(res_a, "cart", "split_eval_count")
+            print("\n분할 평가 수(CART 대비 데이터셋별 중앙값)와 학습 시간(같은 실험의 LLDT 대비 중앙값)")
+            for m in ("lldt", "lldt_parent_only", "lldt_child_only"):
+                ev = np.median(col(res_ab, m, "split_eval_count") / ev_c)
+                tm = np.median(col(res_ab, m, "fit_wall_s") / col(res_ab, "lldt", "fit_wall_s"))
+                print(f"  {m}: 분할 평가 {ev:.2f}배, 시간 LLDT 대비 {tm:.2f}배")
+            ev_f = np.median(col(fr, "lldt_full", "split_eval_count") / ev_c)
+            tm_f = np.median(col(fr, "lldt_full", "fit_wall_s") / col(fr, "lldt", "fit_wall_s"))
+            print(f"  lldt_full: 분할 평가 {ev_f:.2f}배, 시간 LLDT 대비 {tm_f:.2f}배 (exp_full_la_ind 안의 LLDT 기준)")
+    else:
+        print("\n(exp_ablation_limits_ind 결과 없음)")
+
 
 if __name__ == "__main__":
     main()
