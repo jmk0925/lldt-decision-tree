@@ -1,29 +1,35 @@
-"""향후 연구 점검 실험(12/18) 분석: 엔트로피 기준, LicketySPLIT 비교, 클래스 수·변수 수 분리.
+"""추가 분석: 부모·자식 제한 Ablation, 엔트로피 기준, LicketySPLIT 비교, 클래스 수·변수 수 분리, 새 독립 검증.
 
-서버가 results 브랜치에 올린 reports/<실험>/macro_f1_by_dataset.csv 와 summary_resources.csv 를 읽는다.
-기존 지니 결과는 exp_all_search_ind_a(cart), exp_all_search_ind_c(lldt)를 쓴다.
+docs/analysis/follow_up/<실험>/ 의 macro_f1_by_dataset.csv 와 summary_resources.csv 를 읽는다
+(없으면 results 브랜치의 reports/<실험>/). 지니 기준 결과는 exp_all_search_ind_a(cart), exp_all_search_ind_c(lldt).
 
-    python scripts/ana_future_work.py            # git fetch origin results 후 실행
-    python scripts/ana_future_work.py --ref origin/results
+    python scripts/ana_future_work.py
 
 데이터셋 단위 비교: 평균 차이(%p), 95% bootstrap 신뢰구간(데이터셋 재표집 10,000회, seed 0),
-데이터셋별 차이의 중앙값, 승-패, Wilcoxon 부호 순위 검정(보정 전 p). 모두 탐색적 분석이다.
+데이터셋별 차이의 중앙값, 승-패, Wilcoxon 부호 순위 검정(보정 전 p).
+새 독립 검증의 단측 검정만 사전에 고정한 확증 검정이고, 나머지는 탐색적 분석이다.
 """
 
 import argparse
 import io
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 
 
+LOCAL = Path(__file__).resolve().parent.parent / "docs" / "analysis" / "follow_up"
+
+
 def read(ref, exp, file):
+    """docs/analysis/follow_up/ 에 저장된 결과를 먼저 읽고, 없으면 results 브랜치의 보고서를 읽는다."""
+    local = LOCAL / exp / file
+    if local.exists():
+        return pd.read_csv(local)
     out = subprocess.run(["git", "show", f"{ref}:reports/{exp}/{file}"], capture_output=True, text=True)
-    if out.returncode != 0:
-        return None
-    return pd.read_csv(io.StringIO(out.stdout))
+    return pd.read_csv(io.StringIO(out.stdout)) if out.returncode == 0 else None
 
 
 def compare(a, b, label):
@@ -69,16 +75,19 @@ def main():
       sp = read(r, sp_exp, "macro_f1_by_dataset.csv")
       if sp is not None:
         sp = sp.set_index("dataset")["licketysplit"]
-        print(f"\n## 2. LicketySPLIT 비교 ({sp_exp})\n" + HEAD)
-        compare(lldt, sp, "LLDT − LicketySPLIT")
-        compare(sp, cart, "LicketySPLIT − CART")
-        print(f"\n평균 Macro-F1: LicketySPLIT {sp.mean():.4f}, LLDT {lldt.mean():.4f}, CART {cart.mean():.4f}")
+        ds = sp.index
+        print(f"\n## 2. LicketySPLIT 비교 ({sp_exp}, {len(ds)}종)\n" + HEAD)
+        compare(lldt[ds], sp, "LLDT − LicketySPLIT")
+        compare(sp, cart[ds], "LicketySPLIT − CART")
+        compare(lldt[ds], cart[ds], "LLDT − CART (같은 데이터셋)")
+        print(f"\n평균 Macro-F1: LicketySPLIT {sp.mean():.4f}, LLDT {lldt[ds].mean():.4f}, CART {cart[ds].mean():.4f}")
         res_s = read(r, sp_exp, "summary_resources.csv")
         res_a = read(r, "exp_all_search_ind_a", "summary_resources.csv")
         res_c = read(r, "exp_all_search_ind_c", "summary_resources.csv")
         if res_s is not None and res_a is not None and res_c is not None:
-            leaves = lambda df, m: df[df.model == m].set_index("dataset")["n_leaves"]
-            depth = lambda df, m: df[df.model == m].set_index("dataset")["depth"]
+            pick = lambda df, m, col: df[(df.model == m) & (df.imbalance == "none")].set_index("dataset")[col].reindex(ds)
+            leaves = lambda df, m: pick(df, m, "n_leaves")
+            depth = lambda df, m: pick(df, m, "depth")
             lc, ll, ls = leaves(res_a, "cart"), leaves(res_c, "lldt"), leaves(res_s, "licketysplit")
             print(f"잎 수, CART 대비 데이터셋별 중앙값: LLDT {np.median(ll / lc):.2f}배, LicketySPLIT {np.median(ls / lc):.2f}배")
             print(f"평균 깊이: CART {depth(res_a, 'cart').mean():.2f}, LLDT {depth(res_c, 'lldt').mean():.2f}, "
