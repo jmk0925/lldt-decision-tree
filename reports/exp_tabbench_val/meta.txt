@@ -3,3 +3,7 @@ published_by: jmk0926
 published_at: 2026-12-18 14:10:49 +0900
 code_commit: 02a956d  (main 브랜치의 이 커밋 코드로 실행)
 note: 자동 실행(run_queue)
+corrected_at: 2026-12-19 23:41:10 +0900
+correction: 실행이 겹쳐 108개 학습이 두 번 저장됨(값은 동일). tb_44122 의 일부 fold 가 두 번 집계되어 중복을 제외하고 보고서를 다시 만듦 (집계 코드: main fcecea9). sqlite.gz 는 중복이 포함된 원본 그대로임.
+before: mean +0.00901%p, one-sided p 0.58955, 6-10
+after: mean +0.01076%p, one-sided p 0.55003, 6-10
