@@ -24,7 +24,7 @@
 | ☐ | 15 | 7 | 결론 | 문장 추가 |
 | ☐ | 16 | 7 | FUTURE WORK | 본문 전체 교체 (한계 8개 → 3개) |
 
-**[분량] 8곳 (쪽수를 줄일 때)**
+**[분량] 9곳 (쪽수를 줄일 때)**
 
 | 완료 | 번호 | PDF 쪽 | 위치 | 할 일 |
 |---|---|---|---|---|
@@ -36,6 +36,7 @@
 | ☐ | 7 | 6 | Table 7 | 이미지 교체 |
 | ☐ | 11 | 7 | Ⅶ-C | 교체 |
 | ☐ | 13 | 새 장 | Ⅷ-C, Ⅷ-D | 짧은 본 사용 |
+| ☐ | 17 | 8∼9 | References | 긴 항목 7개 교체, 서식 줄이기 |
 
 ---
 
@@ -209,6 +210,35 @@ LicketySPLIT은 CART보다 1.24%p 높았고(p = 0.009), LLDT보다도 평균 0.3
 > 첫째, 최종 모델은 26종의 결과를 보고 정하였고, 이진·균형 데이터로만 이루어진 새 벤치마크 16종에서는 CART와 차이가 없었다(Ⅷ-E). 따라서 LLDT의 개선은 모든 데이터가 아니라 다중 클래스이거나 변수가 많은 데이터를 중심으로 해석해야 한다. 둘째, 26종으로는 0.1∼0.3%p의 작은 차이를 확정하기 어렵고, 하이퍼파라미터를 단일 검증 분할로 골라 작은 데이터에서는 선택의 변동이 컸다. 셋째, 최적 트리 [9]∼[11]와는 비교하지 않았다.
 >
 > 향후에는 다중 클래스와 변수가 많은 새 데이터에서 LLDT의 효과를 다시 검증하고, 2단계 점수에 오분류 비용을 반영하여 불량이 드문 제조 데이터로 확장한다. 또 잎 수 벌점을 더한 LLDT와, LLDT를 기본 학습기로 쓰는 앙상블을 검토할 수 있다.
+
+---
+
+## 8∼9쪽. References
+
+### 17. [분량] 참고문헌 줄이기
+번호는 바뀌지 않으므로 본문의 [n]은 고치지 않는다.
+
+**(1) 아래 7개 항목을 통째로 교체한다.** 저자가 6명을 넘는 [11], [20], [21]은 "et al."로 줄이고, [6], [17], [18], [19]는 끝의 DOI를 지운 것이다.
+
+> [6] J. Choi, Y. Lee, E. Yun, and G. Lee, "Sparse probabilistic splits for tree ensembles: A tunable regularizer for stable generalization on tabular data," IEEE Access, vol. 14, pp. 7430–7442, 2026.
+
+> [11] E. Demirović et al., "MurTree: Optimal decision trees via dynamic programming and search," J. Mach. Learn. Res., vol. 23, no. 26, pp. 1–47, 2022.
+
+> [17] C. Strobl, A.-L. Boulesteix, and T. Augustin, "Unbiased split selection for classification trees based on the Gini index," Comput. Statist. Data Anal., vol. 52, no. 1, pp. 483–501, 2007.
+
+> [18] T. Hothorn, K. Hornik, and A. Zeileis, "Unbiased recursive partitioning: A conditional inference framework," J. Comput. Graph. Statist., vol. 15, no. 3, pp. 651–674, 2006.
+
+> [19] T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min., 2016, pp. 785–794.
+
+> [20] G. Ke et al., "LightGBM: A highly efficient gradient boosting decision tree," in Adv. Neural Inf. Process. Syst., vol. 30, 2017, pp. 3146–3154.
+
+> [21] B. Bischl et al., "OpenML benchmarking suites," in Proc. NeurIPS Datasets Benchmarks Track, 2021.
+
+UCI 데이터([22], [24], [26], [28])의 DOI는 출처를 찾는 정보이므로 지우지 않는다.
+
+**(2) 서식을 줄인다.** 보고서 양식에 규정이 있으면 그것을 따른다.
+- 글자를 본문보다 1pt 작게 하고, 줄 간격을 줄이고, 항목 사이 간격을 0으로 한다.
+- 새 쪽에서 시작하지 않고 Ⅹ장 바로 뒤에 이어 붙인다.
 
 ---
 
